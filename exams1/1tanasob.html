@@ -698,6 +698,8 @@
                 cheatLogs.style.display = "block";
             } else { cheatLogs.style.display = "none"; }
 
+            if (typeof reportExamResult === 'function') { reportExamResult(scoreEarned, 20); }
+
             compileDetailedReviewPanel();
         }
 
@@ -752,5 +754,6 @@
             document.getElementById("username").value = "";
         }
     </script>
+    <script src="../exam-report.js"></script>
 </body>
 </html>
