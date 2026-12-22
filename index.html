@@ -558,6 +558,7 @@
     window.addEventListener('message', (e) => {
         if (e.origin === location.origin && e.data && e.data.type === 'exam_result') applyExamResult(e.data);
     });
+    window.addEventListener('pageshow', () => checkPendingExamResult());
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkPendingExamResult(); });
 
     // ---------- إشعار الدروس الجديدة ----------
