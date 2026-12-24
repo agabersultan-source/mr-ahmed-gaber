@@ -754,6 +754,7 @@
 
             document.getElementById("display-student-name").innerText = "الطالب: " + verifiedStudentName;
             document.getElementById("raw-score-string").innerText = `${totalAcquiredScore} / ${quizDatabase.length * 2}`;
+            if (typeof reportExamResult === 'function') { reportExamResult(totalAcquiredScore, quizDatabase.length * 2); }
             document.getElementById("count-correct-node").innerText = correctAnswersCount;
             document.getElementById("count-wrong-node").innerText = wrongAnswersCount;
 
@@ -855,5 +856,6 @@
             document.getElementById("start-screen").classList.add("active");
         }
     </script>
+    <script src="../exam-report.js"></script>
 </body>
 </html>
