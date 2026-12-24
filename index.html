@@ -222,6 +222,10 @@
         .gp-box p { color:var(--text-muted); font-weight:700; font-size:0.9rem; line-height:1.7; margin-bottom:18px; }
         .gp-btn { display:block; width:100%; margin-bottom:10px; padding:14px; border:2px solid #cbd5e1; background:white; color:#0f172a; border-radius:14px; font-size:1.05rem; font-weight:800; cursor:pointer; font-family:inherit; }
         .gp-btn:hover { border-color:#2563eb; background:#eff6ff; }
+        .gp-btn.selected { border-color:#2563eb; background:#dbeafe; }
+        .login-step { font-weight:800; font-size:0.95rem; text-align:right; margin:4px 0 10px 0; }
+        #login-overlay .login-box { max-height:92vh; overflow-y:auto; }
+        .app-ver { margin-top:12px; font-size:0.7rem; color:#94a3b8; }
         .gp-cancel { background:none; border:none; color:var(--text-muted); font-weight:700; cursor:pointer; margin-top:6px; font-family:inherit; }
         .grade-card.grade-locked { opacity: 0.55; filter: grayscale(0.7); }
         .grade-lock-tag { display:inline-block; background:#fee2e2; color:#b91c1c; font-size:0.75rem; font-weight:800; padding:3px 12px; border-radius:50px; margin-bottom:8px; }
@@ -366,9 +370,13 @@
         <button class="close-login-btn" onclick="closeLoginModal()">✕</button>
         <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" style="width: 55px; height: 55px; margin-bottom: 15px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
         <h2>بوابة المؤسس التعليمية 🏰</h2>
-        <p>هذا الدرس حصري للمشتركين! الرجاء إدخال كود الاشتراك لفتح كل الدروس:</p>
+        <p>هذا الدرس حصري للمشتركين! اختر صفك ثم أدخل كود الاشتراك:</p>
+        <div class="login-step">1️⃣ اختر صفك الدراسي:</div>
+        <div id="login-grade-list" style="margin-bottom:14px;"></div>
+        <div class="login-step">2️⃣ أدخل كود الاشتراك:</div>
         <input type="text" id="student-code-input" placeholder="🔐 أدخل الكود هنا (مثال: Mo_4321)..." style="text-align: center; font-size: 1.1rem; margin-bottom: 20px;">
         <button class="btn btn-login" onclick="checkStudent()">🚀 تفعيل وفتح المنصة الآن</button>
+        <div class="app-ver" id="app-ver"></div>
     </div>
 </div>
 
@@ -715,12 +723,48 @@
         }
     }
 
-    function openLoginModal() { document.getElementById('login-overlay').style.display = 'flex'; }
+    const APP_VERSION = 'v2026.12.25-a';
+    let loginPickedGrade = null;
+
+    function gradeTitleById(id) { const g = gradesConfig.find(x => x.id === id); return g ? g.title : id; }
+
+    function renderLoginGrades() {
+        const box = document.getElementById('login-grade-list');
+        if (!box) return;
+        box.style.display = gradesConfig.length > 1 ? 'block' : 'none';
+        box.innerHTML = gradesConfig.map(g => `<button type="button" class="gp-btn ${loginPickedGrade === g.id ? 'selected' : ''}" data-id="${esc(g.id)}">${esc(g.title)}</button>`).join('');
+        box.querySelectorAll('.gp-btn').forEach(b => { b.onclick = () => { loginPickedGrade = b.dataset.id; renderLoginGrades(); }; });
+    }
+
+    function bindOrValidateGrade(code, student) {
+        if (gradesConfig.length <= 1) return null;
+        if (!loginPickedGrade) return '📚 اختر صفك الدراسي أولاً من القائمة أعلى خانة الكود.';
+        const adminG = Array.isArray(student.grades) ? student.grades.map(String).filter(Boolean) : [];
+        if (adminG.length) {
+            if (!adminG.includes(loginPickedGrade)) return `❌ هذا الكود مخصص لـ: ${adminG.map(gradeTitleById).join(' و ')}.\nاختر صفك الصحيح ثم أعد المحاولة.`;
+            return null;
+        }
+        const saved = readChosenGrade(code, student);
+        if (saved) {
+            if (saved !== loginPickedGrade) return `❌ هذا الكود مرتبط بـ ${gradeTitleById(saved)} ولا يمكن استخدامه في صف آخر.\nلتغيير الصف تواصل مع مستر أحمد جابر.`;
+            return null;
+        }
+        localStorage.setItem('chosen_grade_' + code, JSON.stringify({ grade: loginPickedGrade, at: student.resetAt || 0 }));
+        return null;
+    }
+
+    function openLoginModal() {
+        loginPickedGrade = null;
+        renderLoginGrades();
+        document.getElementById('app-ver').innerText = APP_VERSION;
+        document.getElementById('login-overlay').style.display = 'flex';
+    }
     function closeLoginModal() { document.getElementById('login-overlay').style.display = 'none'; }
 
     async function checkStudent(forcedCode = null, isAutoLoad = false) {
         const code = forcedCode ? forcedCode : document.getElementById('student-code-input').value.trim();
         if(!code) { if(!isAutoLoad) alert("برجاء إدخال كود الاشتراك الخاص بك! 🔑"); return; }
+        if(!isAutoLoad && !forcedCode && gradesConfig.length > 1 && !loginPickedGrade) { alert('📚 اختر صفك الدراسي أولاً من القائمة أعلى خانة الكود.'); return; }
 
         try {
             const response = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
@@ -731,6 +775,10 @@
             if (data.allowedCodes && data.allowedCodes[code]) {
                 const student = data.allowedCodes[code];
                 if (student.status === 'active') {
+                    if (!isAutoLoad) {
+                        const gradeErr = bindOrValidateGrade(code, student);
+                        if (gradeErr) { alert(gradeErr); return; }
+                    }
                     let isWarningCleared = localStorage.getItem('warning_cleared_' + code);
                     if (isWarningCleared || isAutoLoad) {
                         proceedToPlatform(code, data.lessons, student.name, student);

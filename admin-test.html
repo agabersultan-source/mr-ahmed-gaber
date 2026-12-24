@@ -223,6 +223,15 @@
                     <button class="btn" style="background: #475569; padding: 0 15px; font-size: 0.9rem; white-space: nowrap;" onclick="generateRandomCode()">توليد كود</button>
                 </div>
             </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:14px; margin-bottom:15px;">
+                <div style="font-weight:800; margin-bottom:8px; color:#1e293b;">🎓 الصف الدراسي <span style="font-weight:600; color:#64748b; font-size:0.85rem;">(اتركه فارغاً ليختار الطالب صفه بنفسه عند أول دخول)</span>:</div>
+                <div id="student-grades-boxes" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;"></div>
+                <div style="font-weight:800; margin-bottom:8px; color:#1e293b;">📅 الترمات المشمولة في اشتراكه:</div>
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <label style="display:flex; align-items:center; gap:6px; font-weight:700; background:white; border:1px solid #cbd5e1; padding:6px 14px; border-radius:50px; cursor:pointer;"><input type="checkbox" id="student-term-1" value="1" style="width:auto;" checked> الترم الأول</label>
+                    <label style="display:flex; align-items:center; gap:6px; font-weight:700; background:white; border:1px solid #cbd5e1; padding:6px 14px; border-radius:50px; cursor:pointer;"><input type="checkbox" id="student-term-2" value="2" style="width:auto;" checked> الترم الثاني</label>
+                </div>
+            </div>
             <button id="save-student-btn" class="btn" style="background: linear-gradient(135deg, #059669, #10b981); width: 100%; margin-bottom: 25px;" onclick="addStudent()">
                 ☁️ إضافة الطالب لقائمة المشتركين وتحديث السيرفر
             </button>
@@ -230,11 +239,23 @@
             <!-- إضافة جماعية -->
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 16px; margin-bottom: 25px;">
                 <h4 style="font-weight: 800; margin-bottom: 8px; color: #1e293b;">📋 إضافة مجموعة طلاب دفعة واحدة (Bulk Import):</h4>
-                <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 12px;">انسخ العشرات من الأسماء والصقها هنا، كل اسم في سطر مفرد (يمكن وضع الفاصلة والكود اختياري، وإذا لم تضع كوداً سينشئه النظام تلقائياً):</p>
+                <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 12px;">انسخ العشرات من الأسماء والصقها هنا، الصف والترم المحددان في الخانات أعلاه سيُطبَّقان على كل الأسماء (وإن لم تحدد صفاً سيختاره كل طالب بنفسه). كل اسم في سطر مفرد (يمكن وضع الفاصلة والكود اختياري، وإذا لم تضع كوداً سينشئه النظام تلقائياً):</p>
                 <textarea id="bulk-students-input" rows="4" placeholder="مثال:&#10;أحمد محمد علي, Mo_101&#10;محمود حسن&#10;زياد أحمد, Mo_102"></textarea>
                 <button class="btn" style="background: #0284c7; width: 100%; margin-top: 12px;" onclick="addBulkStudents()">
                     ☁️ استيراد ومزامنة مجموعة الطلاب فوراً
                 </button>
+            </div>
+
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:16px; margin-bottom:20px;">
+                <div style="font-weight:800; margin-bottom:10px; color:#1e293b;">🚦 التحكم العام في فتح الترمات (لجميع الطلاب):</div>
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <button id="term-switch-1" class="btn" onclick="toggleTermOpen('1')"></button>
+                    <button id="term-switch-2" class="btn" onclick="toggleTermOpen('2')"></button>
+                </div>
+                <div style="margin-top:14px;">
+                    <button class="btn" style="background:linear-gradient(135deg,#6d28d9,#8b5cf6);" onclick="resetAllGrades()">🔄 إعادة اختيار الصف للجميع</button>
+                </div>
+                <div style="font-size:0.82rem; color:#64748b; margin-top:8px;">الترم المغلق تظهر دروسه للطلاب مقفولة 🔒 ولا يفتحها أي كود حتى تعيد فتحه.</div>
             </div>
 
             <div class="preview-section" style="margin-top: 25px; box-shadow: none; padding: 0;">
@@ -257,6 +278,7 @@
                                 <th style="width: 40px; text-align: center;">#</th>
                                 <th>اسم الطالب</th>
                                 <th>الكود الخاص به</th>
+                                <th>الاشتراك</th>
                                 <th>الحالة</th>
                                 <th>العمليات</th>
                             </tr>
@@ -324,6 +346,7 @@
     let students = {};
     let editIndex = -1;
     let editStudentOldCode = null;
+    let termsOpen = {};
     let draggedIndices = []; 
     let isDirty = false; // لمتابعة وجود تغييرات غير محفوظة
 
@@ -376,7 +399,8 @@
         const contentObj = {
             lessons: lessons,
             allowedCodes: students,
-            gradesConfig: gradesConfig
+            gradesConfig: gradesConfig,
+            termsOpen: termsOpen
         };
         const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(contentObj, null, 2));
         const downloadAnchor = document.createElement('a');
@@ -412,6 +436,7 @@
                 lessons = content.lessons || [];
                 students = content.allowedCodes || {};
                 gradesConfig = content.gradesConfig || defaultGradesConfig;
+                termsOpen = content.termsOpen || {};
                 return true;
             } else if (response.status === 404) {
                 return true;
@@ -434,7 +459,8 @@
         const contentObj = {
             lessons: lessons,
             allowedCodes: students,
-            gradesConfig: gradesConfig
+            gradesConfig: gradesConfig,
+            termsOpen: termsOpen
         };
         
         const contentBase64 = encodeBase64UTF8(JSON.stringify(contentObj, null, 2));
@@ -670,7 +696,100 @@
         document.getElementById('student-code').value = `Mo_${rand}`;
     }
 
+    function renderStudentGradeBoxes() {
+        const box = document.getElementById('student-grades-boxes');
+        if (!box) return;
+        const checked = new Set([...box.querySelectorAll('input:checked')].map(i => i.value));
+        box.innerHTML = gradesConfig.map(g => `<label style="display:flex; align-items:center; gap:6px; font-weight:700; background:white; border:1px solid #cbd5e1; padding:6px 14px; border-radius:50px; cursor:pointer;"><input type="checkbox" value="${g.id}" style="width:auto;" ${checked.has(g.id) ? 'checked' : ''}> ${g.title}</label>`).join('');
+    }
+
+    function getStudentAccess() {
+        const grades = [...document.querySelectorAll('#student-grades-boxes input:checked')].map(i => i.value);
+        const terms = ['1', '2'].filter(t => document.getElementById('student-term-' + t).checked);
+        return { grades, terms };
+    }
+
+    function setStudentAccessBoxes(s) {
+        renderStudentGradeBoxes();
+        const gs = new Set((s.grades || []).map(String));
+        document.querySelectorAll('#student-grades-boxes input').forEach(i => { i.checked = gs.has(i.value); });
+        const ts = (s.terms && s.terms.length) ? s.terms.map(String) : ['1', '2'];
+        ['1', '2'].forEach(t => { document.getElementById('student-term-' + t).checked = ts.includes(t); });
+    }
+
+    function clearStudentAccessBoxes() {
+        document.querySelectorAll('#student-grades-boxes input').forEach(i => { i.checked = false; });
+        ['1', '2'].forEach(t => { document.getElementById('student-term-' + t).checked = true; });
+    }
+
+    function accessSummary(s) {
+        const t0 = (Array.isArray(s.terms) ? s.terms : ['1', '2']).map(String);
+        const termText = t0.length === 2 ? 'الترمين' : (t0.length === 0 ? 'بدون ترم' : (t0[0] === '1' ? 'الترم الأول' : 'الترم الثاني'));
+        if (!s.grades || !s.grades.length) return `<span style="color:#7c3aed;">🧑‍🎓 يختار صفه بنفسه</span><br><span style="color:#64748b;">${termText}</span>`;
+        const names = s.grades.map(id => { const g = gradesConfig.find(x => x.id === id); return g ? g.title.replace('الصف ', '') : id; }).join(' + ');
+        return `${names}<br><span style="color:#64748b;">${termText}</span>`;
+    }
+
+    function renderTermSwitches() {
+        ['1', '2'].forEach(t => {
+            const b = document.getElementById('term-switch-' + t);
+            if (!b) return;
+            const open = termsOpen[t] !== false;
+            const name = t === '1' ? 'الترم الأول' : 'الترم الثاني';
+            b.innerText = open ? `🟢 ${name}: مفتوح للجميع (اضغط للإغلاق)` : `🔴 ${name}: مغلق للجميع (اضغط للفتح)`;
+            b.style.background = open ? 'linear-gradient(135deg, #059669, #10b981)' : 'linear-gradient(135deg, #b91c1c, #ef4444)';
+        });
+    }
+
+    async function toggleTermOpen(t) {
+        const open = termsOpen[t] !== false;
+        const name = t === '1' ? 'الترم الأول' : 'الترم الثاني';
+        if (!confirm(open ? `هل تريد إغلاق ${name} على جميع الطلاب؟` : `هل تريد فتح ${name} لجميع الطلاب؟`)) return;
+        termsOpen[t] = !open;
+        renderTermSwitches();
+        await syncWithGitHub();
+    }
+
+    async function resetAllGrades() {
+        const codes = Object.keys(students);
+        if (!codes.length) return alert('لا يوجد طلاب بعد.');
+        if (!confirm(`سيُطلب من جميع الطلاب (${codes.length}) اختيار صفوفهم من جديد عند دخولهم القادم.\nسيتم أيضاً مسح أي صف حددته لهم يدوياً.\n\nهل أنت متأكد؟`)) return;
+        const now = Date.now();
+        codes.forEach(c => { delete students[c].grades; students[c].resetAt = now; });
+        refreshStudentsTable();
+        await syncWithGitHub();
+    }
+
+    function studentHasTerm(s, t) { return !Array.isArray(s.terms) || s.terms.includes(t); }
+
+    async function toggleStudentTerm(code, t) {
+        const s = students[code]; if (!s) return;
+        let terms = Array.isArray(s.terms) ? s.terms.slice() : ['1', '2'];
+        terms = terms.includes(t) ? terms.filter(x => x !== t) : terms.concat(t);
+        s.terms = terms.sort();
+        refreshStudentsTable();
+        await syncWithGitHub();
+    }
+
+    async function resetStudentGrade(code) {
+        const s = students[code]; if (!s) return;
+        if (!confirm(`إعادة ضبط صف الطالب "${s.name}"؟\nسيُطلب منه اختيار صفه من جديد عند دخوله القادم.`)) return;
+        delete s.grades;
+        s.resetAt = Date.now();
+        refreshStudentsTable();
+        await syncWithGitHub();
+    }
+
+    function buildStudent(name, status, access, old) {
+        const o = { name: name, status: status, terms: access.terms };
+        if (access.grades.length) o.grades = access.grades;
+        if (old && old.resetAt) o.resetAt = old.resetAt;
+        return o;
+    }
+
     function refreshStudentsTable() {
+        renderTermSwitches();
+        renderStudentGradeBoxes();
         const tbody = document.querySelector("#admin-students-table tbody");
         tbody.innerHTML = "";
         
@@ -682,7 +801,7 @@
         }
 
         if(keys.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">لا يوجد طلاب مطابقين للبحث.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">لا يوجد طلاب مطابقين للبحث.</td></tr>`;
             return;
         }
 
@@ -697,8 +816,12 @@
                     <td style="text-align: center; font-weight: 800; color: #64748b;">${index + 1}</td>
                     <td><strong>${s.name}</strong></td>
                     <td><code style="background:#f1f5f9; padding:4px 8px; border-radius:6px; font-family:monospace; font-weight:700;">${code}</code></td>
+                    <td style="font-size:0.85rem; font-weight:700;">${accessSummary(s)}</td>
                     <td>${statusText}</td>
                     <td>
+                        <button class="action-btn" style="${studentHasTerm(s,'1') ? 'background:#d1fae5; color:#059669;' : 'background:#e2e8f0; color:#64748b;'}" onclick="toggleStudentTerm('${code}','1')">الترم الأول ${studentHasTerm(s,'1') ? '✓' : '✗'}</button>
+                        <button class="action-btn" style="${studentHasTerm(s,'2') ? 'background:#d1fae5; color:#059669;' : 'background:#e2e8f0; color:#64748b;'}" onclick="toggleStudentTerm('${code}','2')">الترم الثاني ${studentHasTerm(s,'2') ? '✓' : '✗'}</button>
+                        <button class="action-btn" style="background:#ede9fe; color:#6d28d9;" onclick="resetStudentGrade('${code}')">إعادة ضبط الصف</button>
                         <button class="action-btn btn-edit" onclick="editStudent('${code}')">تعديل</button>
                         <button class="action-btn" style="${btnColor}" onclick="toggleStudentStatus('${code}')">${toggleBtnText}</button>
                         <button class="action-btn btn-delete" onclick="deleteStudent('${code}')">حذف نهائي</button>
@@ -712,6 +835,7 @@
             editStudentOldCode = code;
             document.getElementById('student-name').value = students[code].name;
             document.getElementById('student-code').value = code;
+            setStudentAccessBoxes(students[code]);
             document.getElementById('save-student-btn').innerHTML = "☁️ حفظ تعديلات الطالب وتحديث السيرفر";
             document.getElementById('student-name').focus();
         }
@@ -721,24 +845,28 @@
         const name = document.getElementById('student-name').value.trim();
         const code = document.getElementById('student-code').value.trim();
         if(!name || !code) return alert("برجاء إدخال اسم الطالب والكود معاً!");
+        const access = getStudentAccess();
+        if(!access.terms.length) return alert("اختر ترماً واحداً على الأقل لهذا الطالب! 📅");
 
         if(editStudentOldCode) {
-            const oldStatus = students[editStudentOldCode] ? students[editStudentOldCode].status : 'active';
+            const oldObjRef = students[editStudentOldCode];
+            const oldStatus = oldObjRef ? oldObjRef.status : 'active';
             if (editStudentOldCode !== code) {
                 delete students[editStudentOldCode];
             }
-            students[code] = { name: name, status: oldStatus };
+            students[code] = buildStudent(name, oldStatus, access, oldObjRef);
             editStudentOldCode = null;
             document.getElementById('save-student-btn').innerHTML = "☁️ إضافة الطالب لقائمة المشتركين وتحديث السيرفر";
         } else {
             if(students[code]) {
                 if(!confirm("هذا الكود موجود مسبقاً! هل تريد تحديث بياناته؟")) return;
             }
-            students[code] = { name: name, status: 'active' };
+            students[code] = buildStudent(name, 'active', access, students[code]);
         }
 
         document.getElementById('student-name').value = "";
         document.getElementById('student-code').value = "";
+        clearStudentAccessBoxes();
         refreshStudentsTable();
         
         await syncWithGitHub();
@@ -747,6 +875,8 @@
     async function addBulkStudents() {
         const text = document.getElementById('bulk-students-input').value.trim();
         if(!text) return alert("الرجاء كتابة أو لصق أسماء الطلاب أولاً!");
+        const access = getStudentAccess();
+        if(!access.terms.length) return alert("اختر ترماً واحداً على الأقل!");
 
         const lines = text.split('\n');
         let count = 0;
@@ -756,7 +886,7 @@
             if(parts[0]) {
                 const name = parts[0];
                 let code = parts[1] || `Mo_${Math.floor(1000 + Math.random() * 9000)}`;
-                students[code] = { name: name, status: 'active' };
+                students[code] = buildStudent(name, 'active', access, null);
                 count++;
             }
         });
