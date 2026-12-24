@@ -215,10 +215,24 @@
         .filter-btn:hover { border-color: #f59e0b; color: #f59e0b; }
         .filter-btn.active { background: #f59e0b; border-color: #f59e0b; color: white; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); }
 
+        .gp-overlay { position:fixed; inset:0; background:rgba(15,23,42,0.92); display:none; align-items:center; justify-content:center; z-index:30000; padding:20px; }
+        .gp-box { background:white; border-radius:24px; padding:28px 22px; width:100%; max-width:460px; max-height:90vh; overflow:auto; text-align:center; }
+        body.dark-mode .gp-box { background:#1e293b; color:#f1f5f9; }
+        .gp-box h3 { font-size:1.4rem; font-weight:900; margin-bottom:8px; }
+        .gp-box p { color:var(--text-muted); font-weight:700; font-size:0.9rem; line-height:1.7; margin-bottom:18px; }
+        .gp-btn { display:block; width:100%; margin-bottom:10px; padding:14px; border:2px solid #cbd5e1; background:white; color:#0f172a; border-radius:14px; font-size:1.05rem; font-weight:800; cursor:pointer; font-family:inherit; }
+        .gp-btn:hover { border-color:#2563eb; background:#eff6ff; }
+        .gp-cancel { background:none; border:none; color:var(--text-muted); font-weight:700; cursor:pointer; margin-top:6px; font-family:inherit; }
+        .grade-card.grade-locked { opacity: 0.55; filter: grayscale(0.7); }
+        .grade-lock-tag { display:inline-block; background:#fee2e2; color:#b91c1c; font-size:0.75rem; font-weight:800; padding:3px 12px; border-radius:50px; margin-bottom:8px; }
+        .access-banner { background:#fef3c7; border:2px solid #f59e0b; color:#92400e; padding:16px 18px; border-radius:16px; font-weight:800; line-height:1.8; margin-bottom:20px; text-align:center; }
+        .access-banner a { display:inline-block; margin-top:10px; background:#25d366; color:white; padding:10px 22px; border-radius:50px; text-decoration:none; font-weight:900; }
         .term-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
         .term-btn { padding: 14px 10px; border: 2px solid #e2e8f0; background: white; color: var(--text-dark); border-radius: 16px; font-weight: 800; font-size: 1.05rem; cursor: pointer; box-shadow: var(--card-shadow); }
         body.dark-mode .term-btn { background: #1e293b; border-color: #334155; }
         .term-btn.active { background: linear-gradient(135deg, #1c2541, #2563eb); border-color: #2563eb; color: white; }
+        .done-status { font-size: 0.8rem; font-weight: 800; padding: 6px 14px; border-radius: 50px; background: #dcfce7; color: #15803d; }
+        .done-status.pending { background: rgba(100,116,139,0.12); color: var(--text-muted); }
         .meta-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: -5px 0 15px 0; }
         .meta-chip { background: rgba(100,116,139,0.12); color: var(--text-muted); font-size: 0.8rem; font-weight: 800; padding: 3px 12px; border-radius: 50px; }
         .meta-chip.score { background: #dcfce7; color: #15803d; }
@@ -372,6 +386,7 @@
 
 <div id="wm-container"></div>
 <div id="toast"></div>
+<div id="grade-pick-overlay" class="gp-overlay"></div>
 
 <!-- المحتوى الرئيسي للمنصة -->
 <div id="main-content">
@@ -421,6 +436,8 @@
                     العودة للمراحل الدراسية
                 </button>
             </div>
+
+            <div id="access-banner"></div>
 
             <div class="term-tabs">
                 <button class="term-btn active" id="term-1" onclick="selectTerm('1')">📘 الترم الأول</button>
@@ -509,6 +526,7 @@
         if (!key) return;
         const l = lessons.find(x => `${x.grade}_${x.title}` === key);
         if (!l) return;
+        if (isLoggedIn && !hasSubAccess(l.grade, l.term || '1')) return;
         box.innerHTML = `<button class="continue-btn" onclick="continueLearning()"><span>▶️</span><span>كمّل من حيث وقفت<small>${esc(l.title)}</small></span></button>`;
     }
 
@@ -576,6 +594,54 @@
     }
     let isLoggedIn = false;
 
+    // حالة فتح الترمات العامة (من لوحة الإدارة): غير المكتوب = مفتوح
+    let termsOpen = {};
+    try { termsOpen = JSON.parse(localStorage.getItem('math_terms_open') || '{}') || {}; } catch (e) { termsOpen = {}; }
+    function isTermOpen(t) { return termsOpen[String(t)] !== false; }
+    function applyTermsOpen(data) {
+        termsOpen = (data && data.termsOpen) || {};
+        localStorage.setItem('math_terms_open', JSON.stringify(termsOpen));
+        normalizeSelectedTerm();
+    }
+    function normalizeSelectedTerm() {
+        const ok = (t) => isTermOpen(t) && (!isLoggedIn || !accessTerms || accessTerms.includes(t));
+        if (!ok(selectedTerm)) {
+            const other = selectedTerm === '1' ? '2' : '1';
+            if (ok(other)) { selectedTerm = other; localStorage.setItem('math_term', other); }
+        }
+    }
+
+    // رقم واتساب مستر أحمد بصيغة دولية بدون + (مثال: 201012345678). اتركه فارغاً لإخفاء زر الواتساب.
+    const SUPPORT_WHATSAPP = '';
+
+    // صلاحيات الاشتراك الحالي (null = بدون قيود، للأكواد القديمة التي لا تحتوي صفوفاً محددة)
+    let accessGrades = null;
+    let accessTerms = null;
+
+    function hasSubAccess(gradeId, term) {
+        if (!isTermOpen(term)) return false;
+        if (!isLoggedIn) return false;
+        if (accessGrades && !accessGrades.includes(String(gradeId))) return false;
+        if (accessTerms && !accessTerms.includes(String(term))) return false;
+        return true;
+    }
+
+    function whatsappLink() {
+        return SUPPORT_WHATSAPP ? `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent('السلام عليكم، أريد الاشتراك في صف/ترم إضافي على منصة المؤسس')}` : '';
+    }
+
+    function showNoAccess() {
+        const msg = '🔒 هذا الصف غير مشمول في اشتراكك الحالي.\nللاشتراك فيه تواصل مع مستر أحمد جابر.';
+        const wa = whatsappLink();
+        if (wa) { if (confirm(msg + '\n\nهل تريد التواصل عبر واتساب الآن؟')) window.open(wa, '_blank'); }
+        else alert(msg);
+    }
+
+    function handleLockedClick() {
+        if (!isTermOpen(selectedTerm)) { alert('⏳ هذا الترم لم يُفتح بعد، سيتم فتحه قريباً. ترقّبوا الإعلان! 🚀'); return; }
+        if (!isLoggedIn) openLoginModal(); else showNoAccess();
+    }
+
     let defaultGradesConfig = [
         { id: "6", title: "الصف السادس الابتدائي", desc: "تأسيس هندسي وحسابي متين وبداية طريق الأذكياء", img: "https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=600&q=80", colorClass: "border-yellow" },
         { id: "1_prep", title: "الصف الأول الاعدادي", desc: "أهلاً بك في عالم المفاهيم الجبرية والتحليلات الهندسية الفاخرة", img: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80", colorClass: "border-purple" },
@@ -592,6 +658,8 @@
             const response = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
             if (response.ok) {
                 const data = await response.json();
+                applyTermsOpen(data);
+                updateTermUI();
                 if (data.gradesConfig && data.gradesConfig.length) {
                     gradesConfig = data.gradesConfig;
                     localStorage.setItem('math_grades_config', JSON.stringify(gradesConfig));
@@ -658,15 +726,16 @@
             const response = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
             if(!response.ok) throw new Error("الملف غير موجود");
             const data = await response.json();
+            applyTermsOpen(data);
 
             if (data.allowedCodes && data.allowedCodes[code]) {
                 const student = data.allowedCodes[code];
                 if (student.status === 'active') {
                     let isWarningCleared = localStorage.getItem('warning_cleared_' + code);
                     if (isWarningCleared || isAutoLoad) {
-                        proceedToPlatform(code, data.lessons, student.name);
+                        proceedToPlatform(code, data.lessons, student.name, student);
                     } else {
-                        window.tempStudentData = { code: code, lessons: data.lessons, name: student.name };
+                        window.tempStudentData = { code: code, lessons: data.lessons, name: student.name, student: student };
                         document.getElementById('login-overlay').style.display = 'none';
                         document.getElementById('security-modal').style.display = 'flex';
                     }
@@ -688,12 +757,53 @@
             const s = window.tempStudentData;
             localStorage.setItem('warning_cleared_' + s.code, 'true');
             document.getElementById('security-modal').style.display = 'none';
-            proceedToPlatform(s.code, s.lessons, s.name);
+            proceedToPlatform(s.code, s.lessons, s.name, s.student);
         }
     }
 
-    function proceedToPlatform(code, dataLessons, studentName) {
+    function readChosenGrade(code, student) {
+        try {
+            const o = JSON.parse(localStorage.getItem('chosen_grade_' + code) || 'null');
+            if (o && o.at === (student.resetAt || 0) && gradesConfig.some(x => x.id === o.grade)) return o.grade;
+        } catch (e) {}
+        return null;
+    }
+
+    function showGradePicker(code, student, onPick) {
+        const ov = document.getElementById('grade-pick-overlay');
+        ov.innerHTML = `<div class="gp-box"><h3>🎓 اختر صفك الدراسي</h3><p>اختر صفك بعناية، فلن تستطيع تغييره بعد ذلك إلا بالتواصل مع مستر أحمد جابر.</p>` +
+            gradesConfig.map(g => `<button class="gp-btn" data-id="${esc(g.id)}">${esc(g.title)}</button>`).join('') +
+            `<button class="gp-cancel" id="gp-cancel">إلغاء</button></div>`;
+        ov.style.display = 'flex';
+        ov.querySelectorAll('.gp-btn').forEach(btn => {
+            btn.onclick = () => {
+                const id = btn.dataset.id;
+                const g = gradesConfig.find(x => x.id === id);
+                if (!confirm(`هل تؤكد اختيار: ${g ? g.title : id}؟\nلن تستطيع تغييره لاحقاً إلا عن طريق المدرس.`)) return;
+                localStorage.setItem('chosen_grade_' + code, JSON.stringify({ grade: id, at: student.resetAt || 0 }));
+                ov.style.display = 'none';
+                onPick(id);
+            };
+        });
+        document.getElementById('gp-cancel').onclick = () => { ov.style.display = 'none'; localStorage.removeItem('user_code'); };
+    }
+
+    function proceedToPlatform(code, dataLessons, studentName, student) {
+        student = student || {};
+        let g = Array.isArray(student.grades) ? student.grades.map(String).filter(Boolean) : [];
+        if (!g.length) { const saved = readChosenGrade(code, student); if (saved) g = [saved]; }
+        if (!g.length && gradesConfig.length > 1) {
+            showGradePicker(code, student, (grade) => finishLogin(code, dataLessons, studentName, student, [grade]));
+            return;
+        }
+        finishLogin(code, dataLessons, studentName, student, g);
+    }
+
+    function finishLogin(code, dataLessons, studentName, student, g) {
         isLoggedIn = true;
+        accessGrades = g.length ? g : null;
+        accessTerms = Array.isArray(student.terms) ? student.terms.map(String) : null;
+        normalizeSelectedTerm();
         localStorage.setItem('user_code', code);
         if(dataLessons) { lessons = dataLessons; localStorage.setItem('math_lessons', JSON.stringify(lessons)); }
         closeLoginModal();
@@ -708,6 +818,12 @@
         document.getElementById('header-logout-btn').style.display = 'flex';
 
         initWatermark(studentName, code);
+        renderGradeCards();
+        renderContinueBox();
+        if (accessGrades && accessGrades.length === 1) {
+            const gc = gradesConfig.find(x => x.id === accessGrades[0]);
+            if (gc) { viewGrade(gc.id, gc.title); return; }
+        }
         renderLessons();
     }
 
@@ -716,6 +832,7 @@
         if(confirm("هل أنت متأكد أنك تريد تسجيل الخروج؟ سيتم إغلاق الدروس الحصرية وتطلب كوداً جديداً.")) {
             localStorage.removeItem('user_code');
             isLoggedIn = false;
+            accessGrades = null; accessTerms = null;
             
             // إعادة زر تسجيل الدخول لشكله الأصلي
             const headerBtn = document.getElementById('header-login-btn');
@@ -730,6 +847,8 @@
             document.getElementById('student-code-input').value = "";
             
             // إعادة قفل الدروس
+            renderGradeCards();
+            renderContinueBox();
             renderLessons();
         }
     }
@@ -754,15 +873,17 @@
         const view = document.getElementById('grades-view');
         view.innerHTML = "";
         gradesConfig.forEach(g => {
+            const locked = isLoggedIn && accessGrades && !accessGrades.includes(String(g.id));
             view.innerHTML += `
-                <div class="grade-card ${g.colorClass}" onclick="viewGrade('${g.id}', '${g.title}')">
+                <div class="grade-card ${g.colorClass} ${locked ? 'grade-locked' : ''}" onclick="viewGrade('${g.id}', '${g.title}')">
                     <div class="grade-img-wrapper"><img class="grade-img" src="${g.img}" alt="${g.title}"></div>
-                    <div class="grade-content"><h3>${g.title}</h3><p>${g.desc}</p></div>
+                    <div class="grade-content">${locked ? '<span class="grade-lock-tag">🔒 خارج اشتراكك</span>' : ''}<h3>${g.title}</h3><p>${g.desc}</p></div>
                 </div>`;
         });
     }
 
     function viewGrade(gradeId, gradeTitle) {
+        if (isLoggedIn && accessGrades && !accessGrades.includes(String(gradeId))) { showNoAccess(); return; }
         selectedGradeId = gradeId;
         currentBranchFilter = 'all';
         document.getElementById('search-input').value = '';
@@ -779,6 +900,9 @@
     function updateTermUI() {
         document.getElementById('term-1').classList.toggle('active', selectedTerm === '1');
         document.getElementById('term-2').classList.toggle('active', selectedTerm === '2');
+        const lockT = (t) => !isTermOpen(t) || (isLoggedIn && accessTerms && !accessTerms.includes(t));
+        document.getElementById('term-1').innerText = (lockT('1') ? '🔒 ' : '📘 ') + 'الترم الأول';
+        document.getElementById('term-2').innerText = (lockT('2') ? '🔒 ' : '📗 ') + 'الترم الثاني';
     }
 
     function selectTerm(t) {
@@ -838,6 +962,15 @@
     function renderLessons() {
         const grid = document.getElementById('lessons-grid'); grid.innerHTML = "";
         if (!selectedGradeId) return;
+        const termClosed = !isTermOpen(selectedTerm);
+        const canView = hasSubAccess(selectedGradeId, selectedTerm);
+        const banner = document.getElementById('access-banner');
+        if (termClosed) {
+            banner.innerHTML = `<div class="access-banner">⏳ ${selectedTerm === '1' ? 'الترم الأول' : 'الترم الثاني'} لم يُفتح بعد.<br>سيتم فتحه قريباً، ترقّبوا الإعلان! 🚀</div>`;
+        } else if (isLoggedIn && !canView) {
+            const wa = whatsappLink();
+            banner.innerHTML = `<div class="access-banner">🔒 هذا الترم غير مشمول في اشتراكك الحالي.<br>للاشتراك فيه تواصل مع مستر أحمد جابر.${wa ? `<br><a href="${wa}" target="_blank">💬 تواصل عبر واتساب</a>` : ''}</div>`;
+        } else { banner.innerHTML = ''; }
         const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
         
         const allGradeLessons = lessons.filter(l => l.grade === selectedGradeId && String(l.term || '1') === selectedTerm);
@@ -893,12 +1026,12 @@
 
             const safeLessonKey = l.lessonKey.replace(/'/g, "\\'");
 
-            if (!isLoggedIn && !l.isFree) {
+            if (termClosed || (!canView && !l.isFree)) {
                 grid.innerHTML += `
-                    <div class="card is-locked" onclick="openLoginModal()">
+                    <div class="card is-locked" onclick="handleLockedClick()">
                         <div class="lock-overlay">
                             <div class="lock-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:20px; height:20px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
-                            <span class="lock-text">🔐 حصري للمشتركين (اضغط لفتح المنصة)</span>
+                            <span class="lock-text">${termClosed ? '⏳ لم يُفتح بعد' : (isLoggedIn ? '🔒 خارج اشتراكك الحالي' : '🔐 حصري للمشتركين (اضغط لفتح المنصة)')}</span>
                         </div>
                         <div class="card-img-wrapper"><img class="card-img" src="${finalImgSrc}"></div>
                         <div class="card-content">
@@ -915,9 +1048,9 @@
                         </div>
                     </div>`;
             }
-            else if (isLoggedIn && l.isLockedSeq && !l.isFree) {
+            else if (canView && l.isLockedSeq && !l.isFree) {
                 grid.innerHTML += `
-                    <div class="card is-locked" onclick="alert('🔒 عذراً يا بطل! هذا الدرس مغلق. يجب عليك مذاكرة الدرس السابق وحل امتحانه ثم الضغط على (تحديد كمنجز) لفتح هذا الدرس تلقائياً! 🎯')">
+                    <div class="card is-locked" onclick="alert('🔒 عذراً يا بطل! هذا الدرس مغلق. يجب عليك مذاكرة الدرس السابق وحل امتحانه التفاعلي، وبعدها سيُفتح هذا الدرس تلقائياً! 🎯')">
                         <div class="lock-overlay">
                             <div class="lock-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:20px; height:20px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
                             <span class="lock-text">🔒 مغلق حتى إنجاز الدرس السابق</span>
@@ -946,7 +1079,8 @@
                 if (sc) chips.push(`<span class="meta-chip score">🏆 ${sc.score}/${sc.total}</span>`);
                 const chipsHtml = chips.length ? `<div class="meta-chips">${chips.join('')}</div>` : '';
                 const isNew = l.added && ((Date.now() - new Date(l.added).getTime()) / 86400000) <= 7;
-                const showDoneBtn = !urlExam || openedExams.includes(l.lessonKey) || l.isCompleted;
+                const showDoneBtn = !urlExam;
+                const autoStatus = urlExam ? (l.isCompleted ? `<span class="done-status">✅ تم الإنجاز</span>` : `<span class="done-status pending">📝 يُسجَّل تلقائياً بعد حل الامتحان</span>`) : '';
 
                 grid.innerHTML += `
                     <div class="card" data-key="${esc(l.lessonKey)}">
@@ -961,7 +1095,7 @@
                                 ${showDoneBtn ? `
                                 <button class="done-toggle-btn ${l.isCompleted ? 'completed' : ''}" onclick="toggleLessonProgress('${safeLessonKey}')">
                                     ${l.isCompleted ? '✅ تم الإنجاز' : '📖 تحديد كمنجز'}
-                                </button>` : ''}
+                                </button>` : autoStatus}
                             </div>
                             <h3 class="card-title">${l.title}</h3>
                             ${chipsHtml}
