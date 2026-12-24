@@ -866,6 +866,10 @@
         document.getElementById('header-logout-btn').style.display = 'flex';
 
         initWatermark(studentName, code);
+        try {
+            const gId = accessGrades && accessGrades.length === 1 ? accessGrades[0] : '';
+            localStorage.setItem('student_info', JSON.stringify({ name: studentName, code: code, grade: gId, gradeTitle: gId ? gradeTitleById(gId) : '' }));
+        } catch (e) {}
         renderGradeCards();
         renderContinueBox();
         if (accessGrades && accessGrades.length === 1) {
@@ -879,6 +883,7 @@
     function logoutStudent() {
         if(confirm("هل أنت متأكد أنك تريد تسجيل الخروج؟ سيتم إغلاق الدروس الحصرية وتطلب كوداً جديداً.")) {
             localStorage.removeItem('user_code');
+            localStorage.removeItem('student_info');
             isLoggedIn = false;
             accessGrades = null; accessTerms = null;
             
