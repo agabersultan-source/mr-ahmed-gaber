@@ -2,8 +2,8 @@
 // في صفحة الامتحان: <script src="../exam-report.js"></script> ثم عند الانتهاء: reportExamResult(الدرجة, الدرجة_الكاملة)
 
 // ---- إعدادات استقبال الدرجات (Google Sheets) ----
-var RESULT_ENDPOINT = '';   // الصق هنا رابط Web app الذي ينتجه Apps Script (ينتهي بـ /exec). فارغ = بدون إرسال.
-var RESULT_SECRET = '';     // نفس قيمة SECRET في Apps Script
+var RESULT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz_5GJGHlIiMweQNB68MWGDav5R4Fj80P2Y5FbE3jhVzA8v9QWYFrTermpbgZ2zQlKRrQ/exec';   // الصق هنا رابط Web app الذي ينتجه Apps Script (ينتهي بـ /exec). فارغ = بدون إرسال.
+var RESULT_SECRET = '100100';     // نفس قيمة SECRET في Apps Script
 
 function reportExamResult(score, total) {
   var r = { exam: location.pathname, score: Number(score), total: Number(total), t: Date.now() };
@@ -13,7 +13,7 @@ function reportExamResult(score, total) {
 }
 
 function sendResultToTeacher_(r) {
-  if (!RESULT_ENDPOINT) return;
+  if (!RESULT_ENDPOINT) { try { console.warn('[exam-report] RESULT_ENDPOINT فارغ: لن تُرسل الدرجة للمدرس'); } catch (e) {} return; }
   var guardKey = 'sent_' + r.exam + '_' + r.score + '_' + r.total;
   try {
     var last = Number(sessionStorage.getItem(guardKey) || 0);
@@ -40,6 +40,7 @@ function sendResultToTeacher_(r) {
     total: r.total
   });
 
+  try { console.log('[exam-report] إرسال الدرجة للمدرس...'); } catch (e) {}
   fetch(RESULT_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload, keepalive: true })
     .catch(function () { try { navigator.sendBeacon(RESULT_ENDPOINT, payload); } catch (e) {} });
 }
