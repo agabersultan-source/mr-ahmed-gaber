@@ -747,7 +747,7 @@
                 attHtml = `<button class="acc-btn acc-btn-att" onclick="joinClass(this)">🎥 دخول الحصة الآن${attendanceInfo.alreadyRegistered ? ' (حضورك مسجل ✅)' : ''}</button>`;
             } else {
                 attHtml = `<span class="acc-line">🎥 زرار دخول الحصة هيظهر هنا أول ما مستر أحمد يبدأ الحصة.</span>
-                           <button class="acc-btn" onclick="location.reload()">🔄 تحديث</button>`;
+                           <button class="acc-btn" onclick="refreshClassStatus(this)">🔄 تحديث</button>`;
             }
         }
         box.innerHTML = `<div class="account-card">
@@ -807,6 +807,25 @@
         } catch (e) { alert('❌ تعذر الاتصال، تأكد من الإنترنت وجرّب تاني.'); }
         btn.disabled = false; btn.innerText = 'إرسال الإيصال للمراجعة ✅';
     }
+    async function refreshClassStatus(btn) {
+        if (btn) btn.disabled = true;
+        try {
+            const r = await apiCall({ action: 'login', code: currentCode });
+            if (r.ok) {
+                currentStudent = r.student; accessBlocked = !r.student.accessAllowed;
+                attendanceInfo = r.attendance; pendingPayment = r.pendingPayment;
+                renderAccountBox();
+                if (attendanceInfo && attendanceInfo.classLive) showToast('🎥 الحصة بدأت، اضغط دخول الحصة الآن', 5000);
+            }
+        } catch (e) { /* هنحاول تاني في التحديث التلقائي */ }
+        if (btn) btn.disabled = false;
+    }
+    // تحديث تلقائي كل ٣٠ ثانية عشان زرار الحصة يظهر من غير ما الطالب يعمل حاجة
+    setInterval(() => {
+        if (currentCode && attendanceInfo && attendanceInfo.hasGroup && !attendanceInfo.classLive && !accessBlocked) {
+            refreshClassStatus(null);
+        }
+    }, 30000);
     async function joinClass(btn) {
         // ضغطة واحدة: الحضور يتسجل والحصة تفتح
         const win = window.open('', '_blank');
