@@ -324,7 +324,8 @@
             <button class="btn" style="background:#0284c7;padding:8px 15px;font-size:.85rem" onclick="refreshPhase1()">🔄 تحديث</button>
             <button class="btn" style="background:#059669;padding:8px 15px;font-size:.85rem" onclick="refreshSummarySheet()">📊 تحديث شيت ملخص الطلاب</button>
             <button class="btn" style="background:#7c3aed;padding:8px 15px;font-size:.85rem" onclick="syncWithGitHub()">🛡️ نشر الكتالوج العام الآمن</button>
-            <button class="btn" style="background:#dc2626;padding:8px 15px;font-size:.85rem" onclick="resetStudentsData()">🧹 تصفير بيانات الطلاب (بداية نظيفة)</button></div>
+            <button class="btn" style="background:#dc2626;padding:8px 15px;font-size:.85rem" onclick="resetStudentsData()">🧹 تصفير بيانات الطلاب (بداية نظيفة)</button>
+            <button class="btn" style="background:#0891b2;padding:8px 15px;font-size:.85rem" onclick="restoreLessonsFromLive()">♻️ استعادة الدروس والروابط من المنصة الشغالة</button></div>
             <div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:14px;padding:14px;margin-bottom:16px">
               <div style="font-weight:900;margin-bottom:8px">⚙️ ضبط جماعي للطلاب المرحّلين من غير تاريخ دفع</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -1264,6 +1265,22 @@
         el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;line-height:2">
             <div><strong>الحاضرون (${r.present.length})</strong>${present||'<div>لسه مفيش حد سجل</div>'}</div>
             <div><strong>الغائبون (${r.absent.length})</strong>${absent||'<div>الكل حاضر 🎉</div>'}</div></div>`;
+    }
+    async function restoreLessonsFromLive(){
+        if(!secureMode){ alert('فعّل الوضع الآمن الأول بمفتاح الأدمن.'); return; }
+        if(!confirm('هنستعيد الدروس وروابطها من المنصة الشغالة حالياً ونحفظها في السيرفر الخاص. بيانات الطلاب مش هتتلمس. نكمل؟')) return;
+        try{
+            const res=await fetch('https://raw.githubusercontent.com/architect1010a-source/AHMED_SULTAN/main/data.json?t='+Date.now());
+            if(!res.ok) throw new Error('http '+res.status);
+            const data=await res.json();
+            if(!Array.isArray(data.lessons)||!data.lessons.length) return alert('❌ ما لقيناش دروس في المنصة الشغالة.');
+            lessons=data.lessons;
+            if(Array.isArray(data.gradesConfig)&&data.gradesConfig.length) gradesConfig=data.gradesConfig;
+            if(data.termsOpen) termsOpen=data.termsOpen;
+            ensureLessonIds(); refreshAdminTable(); loadGradeToConfigForm();
+            await syncWithGitHub();
+            alert('✅ تمت استعادة '+lessons.length+' درس بروابطها وحفظها في السيرفر الخاص.');
+        }catch(e){ alert('❌ تعذرت الاستعادة: '+e.message); }
     }
     async function resetStudentsData(){
         if(!secureMode){ alert('فعّل الوضع الآمن الأول بمفتاح الأدمن.'); return; }
