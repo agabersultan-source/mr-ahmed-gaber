@@ -1,9 +1,11 @@
 // ضع هذا الملف في جذر الموقع بجانب index.html
 // في صفحة الامتحان: <script src="../exam-report.js"></script> ثم عند الانتهاء: reportExamResult(الدرجة, الدرجة_الكاملة)
+//
+// المرحلة الأولى: لا يوجد سر مكتوب في هذا الملف. السيرفر يتحقق من كود الطالب
+// المسجل في المنصة، فالدرجة لا تُقبل إلا لطالب موجود فعلاً.
 
-// ---- إعدادات استقبال الدرجات (Google Sheets) ----
-var RESULT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz_5GJGHlIiMweQNB68MWGDav5R4Fj80P2Y5FbE3jhVzA8v9QWYFrTermpbgZ2zQlKRrQ/exec';   // الصق هنا رابط Web app الذي ينتجه Apps Script (ينتهي بـ /exec). فارغ = بدون إرسال.
-var RESULT_SECRET = '100100';     // نفس قيمة SECRET في Apps Script
+// الصق هنا نفس رابط Web app اللي في index.html (ينتهي بـ /exec)
+var PLATFORM_API_URL = 'https://script.google.com/macros/s/AKfycbzCIl3ipjfUy4P_JE92AsrpGaqOI3fRaRBdOYHNz-5D8k5LOV-8R2Mi9lIybYA5T9ZF8A/exec';
 
 function reportExamResult(score, total) {
   var r = { exam: location.pathname, score: Number(score), total: Number(total), t: Date.now() };
@@ -13,16 +15,18 @@ function reportExamResult(score, total) {
 }
 
 function sendResultToTeacher_(r) {
-  if (!RESULT_ENDPOINT) { try { console.warn('[exam-report] RESULT_ENDPOINT فارغ: لن تُرسل الدرجة للمدرس'); } catch (e) {} return; }
+  if (!PLATFORM_API_URL) { try { console.warn('[exam-report] PLATFORM_API_URL فارغ: لن تُرسل الدرجة للمدرس'); } catch (e) {} return; }
+
   var guardKey = 'sent_' + r.exam + '_' + r.score + '_' + r.total;
   try {
     var last = Number(sessionStorage.getItem(guardKey) || 0);
-    if (r.t - last < 5000) return;          // منع الإرسال المكرر بالخطأ
+    if (r.t - last < 5000) return;
     sessionStorage.setItem(guardKey, String(r.t));
   } catch (e) {}
 
   var info = {};
   try { info = JSON.parse(localStorage.getItem('student_info') || '{}') || {}; } catch (e) {}
+  if (!info.code) return; // لازم الطالب يكون داخل المنصة بكوده
 
   var typed = '';
   var el = document.getElementById('display-student-name') || document.getElementById('result-display-name');
@@ -30,9 +34,8 @@ function sendResultToTeacher_(r) {
   if (!typed) { var f = document.getElementById('student-name-field'); if (f) typed = (f.value || '').trim(); }
 
   var payload = JSON.stringify({
-    secret: RESULT_SECRET,
-    name: info.name || '',
-    code: info.code || '',
+    action: 'examResult',
+    code: info.code,
     grade: info.gradeTitle || '',
     exam: (document.title || r.exam).replace(/\s*-\s*مستر.*$/, ''),
     typedName: typed,
@@ -40,7 +43,6 @@ function sendResultToTeacher_(r) {
     total: r.total
   });
 
-  try { console.log('[exam-report] إرسال الدرجة للمدرس...'); } catch (e) {}
-  fetch(RESULT_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload, keepalive: true })
-    .catch(function () { try { navigator.sendBeacon(RESULT_ENDPOINT, payload); } catch (e) {} });
+  fetch(PLATFORM_API_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload, keepalive: true })
+    .catch(function () { try { navigator.sendBeacon(PLATFORM_API_URL, payload); } catch (e) {} });
 }

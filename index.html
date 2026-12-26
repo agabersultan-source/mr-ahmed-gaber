@@ -346,6 +346,27 @@
         .bg-facebook { background: #1877f2; }
         .bg-youtube { background: #ff0000; }
         .bg-tiktok { background: #000000; border: 1px solid #333; }
+
+        /* المرحلة الأولى: حساب الطالب والدفع والحضور */
+        .account-card{background:linear-gradient(135deg,#0b132b,#1d4ed8);color:#fff;border-radius:20px;padding:20px;margin-bottom:20px;box-shadow:var(--card-shadow)}
+        .account-card h3{font-size:1.2rem;font-weight:900;margin-bottom:6px}
+        .account-card .acc-line{font-weight:700;color:#dbeafe;line-height:1.9}
+        .account-card .acc-due-soon{color:#fde68a}.account-card .acc-overdue{color:#fecaca}
+        .acc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+        .acc-btn{border:none;cursor:pointer;font-weight:900;padding:12px 20px;border-radius:50px;font-size:1rem}
+        .acc-btn-pay{background:linear-gradient(135deg,#ffe066,#f59e0b);color:#0b132b}
+        .acc-btn-att{background:#22c55e;color:#fff}
+        .acc-btn-att:disabled{background:#64748b;cursor:default}
+        .att-code-input{padding:11px 14px;border-radius:50px;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font-weight:900;text-align:center;width:170px;font-size:1.05rem}
+        .att-code-input::placeholder{color:#cbd5e1}
+        #pay-overlay{position:fixed;inset:0;background:rgba(11,19,43,.88);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:25000;padding:18px}
+        .pay-box{background:#fff;color:#0f172a;max-width:440px;width:100%;border-radius:22px;padding:26px;border:2px solid #f59e0b;max-height:92vh;overflow:auto}
+        body.dark-mode .pay-box{background:#1e293b;color:#f8fafc}
+        .pay-box h3{font-weight:900;margin-bottom:12px}
+        .pay-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(100,116,139,.12);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-weight:800}
+        .pay-copy{border:none;background:#2563eb;color:#fff;font-weight:900;border-radius:50px;padding:7px 16px;cursor:pointer}
+        .pay-submit{width:100%;border:none;background:linear-gradient(135deg,#059669,#10b981);color:#fff;font-weight:900;font-size:1.05rem;padding:14px;border-radius:14px;cursor:pointer;margin-top:12px}
+        .pay-cancel{width:100%;border:none;background:transparent;color:inherit;font-weight:800;padding:10px;cursor:pointer}
     </style>
 </head>
 <body>
@@ -432,6 +453,7 @@
             <p>تذكر دائما التدريب يصنع الامتياز.. استمتع بالدرس الأول مجاناً في كل مرحلة، وابدأ طريق التفوق! 🚀🏆</p>
         </div>
 
+        <div id="account-box"></div>
         <div id="continue-box"></div>
 
         <div id="grades-view" class="grid"></div>
@@ -493,6 +515,19 @@
     </footer>
 </div>
 
+<!-- نافذة الدفع الشهري -->
+<div id="pay-overlay">
+    <div class="pay-box">
+        <h3>💳 تجديد الاشتراك</h3>
+        <div id="pay-details"></div>
+        <label style="font-weight:800;display:block;margin:14px 0 8px">📸 صورة إيصال التحويل:</label>
+        <input type="file" id="pay-receipt" accept="image/*" style="width:100%">
+        <img id="pay-preview" alt="" style="display:none;width:100%;border-radius:12px;margin-top:12px">
+        <button class="pay-submit" id="pay-submit-btn" onclick="submitPayment()">إرسال الإيصال للمراجعة ✅</button>
+        <button class="pay-cancel" onclick="closePayModal()">إلغاء</button>
+    </div>
+</div>
+
 <!-- الزر العائم للرجوع للخلف -->
 <button id="floating-back-btn" class="floating-back-btn" onclick="showGradesHome()" title="العودة للمراحل الدراسية">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:24px; height:24px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -502,6 +537,17 @@
     // -----------------------------------------------------------
     // إعدادات المنصة الأساسية 
     // -----------------------------------------------------------
+    // ===== إعدادات المرحلة الأولى =====
+    // الصق هنا رابط Web app بعد نشر Code.gs (ينتهي بـ /exec). فارغ = الوضع القديم مؤقتاً.
+    const PLATFORM_API_URL = 'https://script.google.com/macros/s/AKfycbzCIl3ipjfUy4P_JE92AsrpGaqOI3fRaRBdOYHNz-5D8k5LOV-8R2Mi9lIybYA5T9ZF8A/exec';
+    const PAY_NUMBER = '01091768628';
+    const PAY_LABEL = 'المحفظة باسم هند — إنستا باسم أحمد جابر';
+    const GROUPS = {
+        g3a:'تالتة إعدادي — الأحد والأربعاء ٨م', g3b:'تالتة إعدادي — الاثنين والخميس ٨م',
+        g2:'تانية إعدادي — السبت والثلاثاء ٨م', g1:'أولى إعدادي — الأحد والأربعاء ٦م',
+        g6:'سادسة ابتدائي — السبت والثلاثاء ٦م'
+    };
+    let currentStudent = null, currentCode = '', accessBlocked = false, attendanceInfo = null, pendingPayment = null;
     const BUILTIN_LESSONS = []; 
     const BUILTIN_GRADES = [];
 
@@ -514,6 +560,11 @@
     let examScores = JSON.parse(localStorage.getItem('math_scores')) || {};
 
     function esc(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    function lessonKeyOf(l) { return l && l.id ? 'id_' + l.id : `${l.grade}_${l.title}`; }
+    function legacyKeyOf(l) { return `${l.grade}_${l.title}`; }
+    function isLessonDone(l) { return completedLessons.includes(lessonKeyOf(l)) || completedLessons.includes(legacyKeyOf(l)); }
+    function findLessonByKey(key) { return lessons.find(x => lessonKeyOf(x) === key || legacyKeyOf(x) === key); }
 
     function showToast(msg, ms = 4500) {
         const t = document.getElementById('toast');
@@ -532,7 +583,7 @@
         if (selectedGradeId) return;
         const key = localStorage.getItem('math_last');
         if (!key) return;
-        const l = lessons.find(x => `${x.grade}_${x.title}` === key);
+        const l = findLessonByKey(key);
         if (!l) return;
         if (isLoggedIn && !hasSubAccess(l.grade, l.term || '1')) return;
         box.innerHTML = `<button class="continue-btn" onclick="continueLearning()"><span>▶️</span><span>كمّل من حيث وقفت<small>${esc(l.title)}</small></span></button>`;
@@ -540,13 +591,13 @@
 
     function continueLearning() {
         const key = localStorage.getItem('math_last');
-        const l = lessons.find(x => `${x.grade}_${x.title}` === key);
+        const l = findLessonByKey(key);
         if (!l) return;
         const g = gradesConfig.find(x => x.id === l.grade);
         viewGrade(l.grade, g ? g.title : '');
         selectTerm(String(l.term || '1'));
         setTimeout(() => {
-            const el = [...document.querySelectorAll('.card[data-key]')].find(c => c.dataset.key === key);
+            const el = [...document.querySelectorAll('.card[data-key]')].find(c => c.dataset.key === lessonKeyOf(l));
             if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.style.outline = '3px solid #f59e0b'; }
         }, 150);
     }
@@ -559,7 +610,7 @@
         const target = normPath(r.exam);
         const l = lessons.find(x => x.url_exam && normPath(x.url_exam) === target);
         if (!l) return;
-        const key = `${l.grade}_${l.title}`;
+        const key = lessonKeyOf(l);
         examScores[key] = { score: Number(r.score), total: Number(r.total), date: new Date().toISOString() };
         localStorage.setItem('math_scores', JSON.stringify(examScores));
         if (!completedLessons.includes(key)) {
@@ -589,7 +640,7 @@
 
     // ---------- إشعار الدروس الجديدة ----------
     function checkNewLessons() {
-        const keys = lessons.map(l => `${l.grade}_${l.title}`);
+        const keys = lessons.map(l => lessonKeyOf(l));
         const raw = localStorage.getItem('math_seen_keys');
         if (raw) {
             try {
@@ -620,7 +671,7 @@
     }
 
     // رقم واتساب مستر أحمد بصيغة دولية بدون + (مثال: 201012345678). اتركه فارغاً لإخفاء زر الواتساب.
-    const SUPPORT_WHATSAPP = '';
+    const SUPPORT_WHATSAPP = '201223840730';
 
     // صلاحيات الاشتراك الحالي (null = بدون قيود، للأكواد القديمة التي لا تحتوي صفوفاً محددة)
     let accessGrades = null;
@@ -628,7 +679,7 @@
 
     function hasSubAccess(gradeId, term) {
         if (!isTermOpen(term)) return false;
-        if (!isLoggedIn) return false;
+        if (!isLoggedIn || accessBlocked) return false;
         if (accessGrades && !accessGrades.includes(String(gradeId))) return false;
         if (accessTerms && !accessTerms.includes(String(term))) return false;
         return true;
@@ -661,6 +712,121 @@
 
     window.tempStudentData = null;
 
+    async function apiCall(payload) {
+        const res = await fetch(PLATFORM_API_URL, {
+            method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+        });
+        return res.json();
+    }
+    function fmtDateAr(ymd) {
+        if (!ymd) return '';
+        const p = String(ymd).split('-');
+        return p.length === 3 ? `${Number(p[2])}/${Number(p[1])}/${p[0]}` : ymd;
+    }
+    function renderAccountBox() {
+        const box = document.getElementById('account-box');
+        if (!box) return;
+        if (!isLoggedIn || !currentStudent) { box.innerHTML = ''; return; }
+        const st = currentStudent;
+        let dueHtml = '';
+        if (st.nextDueDate) {
+            const cls = st.daysLeft < 0 ? 'acc-overdue' : (st.daysLeft <= 7 ? 'acc-due-soon' : '');
+            const when = st.daysLeft < 0 ? `متأخر ${Math.abs(st.daysLeft)} يوم` :
+                st.daysLeft === 0 ? 'النهاردة آخر يوم' : `باقي ${st.daysLeft} يوم`;
+            dueHtml = `<div class="acc-line ${cls}">💳 ${esc(st.dueType || 'المستحق')}: ${esc(st.dueAmount)} جنيه — الاستحقاق ${fmtDateAr(st.nextDueDate)} (${when})</div>`;
+        }
+        if (pendingPayment) dueHtml += `<div class="acc-line acc-due-soon">⏳ إيصال الدفع وصلنا وهو في المراجعة، هيتفعّل اشتراكك فور الاعتماد.</div>`;
+        if (accessBlocked) dueHtml += `<div class="acc-line acc-overdue">🔒 اشتراكك انتهى والمنصة مقفولة. جدد اشتراكك (${esc(st.dueAmount)} جنيه) من الزرار اللي تحت وارفع الإيصال، وهيتفتح فور الاعتماد.</div>`;
+        let attHtml = '';
+        // طالب المجموعة بس هو اللي يشوف الحصة والحضور؛ طالب المنصة لا
+        if (attendanceInfo && attendanceInfo.hasGroup) {
+            if (accessBlocked) {
+                attHtml = `<span class="acc-line">🔒 دخول الحصة مقفول لحد ما تجدد مصاريف المجموعة.</span>`;
+            } else if (attendanceInfo.classLive) {
+                attHtml = `<button class="acc-btn acc-btn-att" onclick="joinClass(this)">🎥 دخول الحصة الآن${attendanceInfo.alreadyRegistered ? ' (حضورك مسجل ✅)' : ''}</button>`;
+            } else {
+                attHtml = `<span class="acc-line">🎥 زرار دخول الحصة هيظهر هنا أول ما مستر أحمد يبدأ الحصة.</span>
+                           <button class="acc-btn" onclick="location.reload()">🔄 تحديث</button>`;
+            }
+        }
+        box.innerHTML = `<div class="account-card">
+            <h3>👋 أهلاً يا ${esc(String(st.name || '').split(' ')[0])}</h3>
+            ${st.studentType === 'group' && st.groupLabel ? `<div class="acc-line">🎓 مجموعتك: ${esc(st.groupLabel)}</div>` : ''}
+            ${dueHtml}
+            <div class="acc-actions">
+                ${st.dueAmount ? `<button class="acc-btn acc-btn-pay" onclick="openPayModal()">💳 ادفع الآن</button>` : ''}
+                ${attHtml}
+            </div></div>`;
+    }
+    function copyText(t, label) {
+        const done = () => showToast('✅ تم نسخ ' + label);
+        if (navigator.clipboard) navigator.clipboard.writeText(t).then(done).catch(() => prompt('انسخ ' + label, t));
+        else prompt('انسخ ' + label, t);
+    }
+    function openPayModal() {
+        if (!PLATFORM_API_URL) { alert('الدفع من المنصة لسه ما اتفعّلش. تواصل مع مستر أحمد على واتساب.'); return; }
+        const st = currentStudent || {};
+        document.getElementById('pay-details').innerHTML = `
+            <div class="pay-row"><span>المبلغ</span><span>${esc(st.dueAmount)} جنيه <button class="pay-copy" onclick="copyText('${esc(st.dueAmount)}','المبلغ')">نسخ</button></span></div>
+            <div class="pay-row"><span>رقم التحويل</span><span dir="ltr">${PAY_NUMBER} <button class="pay-copy" onclick="copyText('${PAY_NUMBER}','رقم التحويل')">نسخ</button></span></div>
+            <div style="font-weight:700;line-height:1.8">حوّل على الرقم ده (${PAY_LABEL})، وبعدين ارفع صورة الإيصال هنا. هيوصلك التفعيل بعد مراجعة مستر أحمد.</div>`;
+        document.getElementById('pay-overlay').style.display = 'flex';
+    }
+    function closePayModal() { document.getElementById('pay-overlay').style.display = 'none'; }
+    function readReceiptCompressed(file) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+                const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+                const c = document.createElement('canvas');
+                c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+                c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                URL.revokeObjectURL(img.src);
+                resolve(c.toDataURL('image/jpeg', 0.82));
+            };
+            img.onerror = reject;
+            img.src = URL.createObjectURL(file);
+        });
+    }
+    async function submitPayment() {
+        const input = document.getElementById('pay-receipt');
+        if (!input.files || !input.files[0]) { alert('📸 اختر صورة إيصال التحويل الأول'); return; }
+        const btn = document.getElementById('pay-submit-btn');
+        btn.disabled = true; btn.innerText = '⏳ جاري الإرسال...';
+        try {
+            const receiptBase64 = await readReceiptCompressed(input.files[0]);
+            const r = await apiCall({ action: 'submitPayment', code: currentCode, receiptBase64 });
+            if (r.ok) {
+                pendingPayment = { status: 'pending' };
+                closePayModal(); renderAccountBox();
+                showToast('✅ وصلنا الإيصال! هيتراجع ويتفعّل اشتراكك قريباً', 7000);
+            } else if (r.error === 'payment_already_pending') {
+                alert('⏳ عندك إيصال لسه في المراجعة، استنى الاعتماد.');
+            } else { alert('❌ حصلت مشكلة في الإرسال، جرّب تاني أو ابعت الإيصال واتساب.'); }
+        } catch (e) { alert('❌ تعذر الاتصال، تأكد من الإنترنت وجرّب تاني.'); }
+        btn.disabled = false; btn.innerText = 'إرسال الإيصال للمراجعة ✅';
+    }
+    async function joinClass(btn) {
+        // ضغطة واحدة: الحضور يتسجل والحصة تفتح
+        const win = window.open('', '_blank');
+        if (btn) btn.disabled = true;
+        try {
+            const r = await apiCall({ action: 'joinClass', code: currentCode });
+            if (r.ok && r.meetLink) {
+                attendanceInfo.alreadyRegistered = true; renderAccountBox();
+                showToast(r.already ? '✅ حضورك مسجل، الحصة بتفتح' : '✅ تم تسجيل حضورك، الحصة بتفتح', 5000);
+                if (win) win.location.href = r.meetLink; else window.open(r.meetLink, '_blank');
+            } else {
+                if (win) win.close();
+                if (r.error === 'class_not_started') alert('⏳ الحصة لسه ما بدأتش، استنى مستر أحمد يبدأها وحدّث الصفحة.');
+                else if (r.error === 'subscription_not_active') alert('🔒 اشتراكك منتهي، جدّد مصاريف المجموعة عشان تدخل الحصة.');
+                else alert('❌ ما قدرناش ندخّلك الحصة، جرّب تاني.');
+            }
+        } catch (e) { if (win) win.close(); alert('❌ تعذر الاتصال، تأكد من الإنترنت وجرّب تاني.'); }
+        if (btn) btn.disabled = false;
+    }
+
     async function loadPlatformData() {
         try {
             const response = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
@@ -673,9 +839,9 @@
                     localStorage.setItem('math_grades_config', JSON.stringify(gradesConfig));
                     renderGradeCards();
                 }
-                if (data.lessons) {
+                if (data.lessons && !isLoggedIn) {
                     lessons = data.lessons;
-                    localStorage.setItem('math_lessons', JSON.stringify(lessons));
+                    if (!PLATFORM_API_URL) localStorage.setItem('math_lessons', JSON.stringify(lessons));
                     if(selectedGradeId) renderLessons();
                 }
             }
@@ -723,7 +889,7 @@
         }
     }
 
-    const APP_VERSION = 'v2026.12.25-a';
+    const APP_VERSION = 'v2026.12.26-phase1';
     let loginPickedGrade = null;
 
     function gradeTitleById(id) { const g = gradesConfig.find(x => x.id === id); return g ? g.title : id; }
@@ -767,6 +933,34 @@
         if(!isAutoLoad && !forcedCode && gradesConfig.length > 1 && !loginPickedGrade) { alert('📚 اختر صفك الدراسي أولاً من القائمة أعلى خانة الكود.'); return; }
 
         try {
+            if (PLATFORM_API_URL) {
+                const r = await apiCall({ action: 'login', code });
+                if (!r.ok) {
+                    if (isAutoLoad) localStorage.removeItem('user_code');
+                    if (!isAutoLoad) alert('❌ كود الاشتراك غير صحيح! تأكد من كتابته بشكل سليم.');
+                    return;
+                }
+                const student = r.student;
+                if (r.gradesConfig && r.gradesConfig.length) gradesConfig = r.gradesConfig;
+                applyTermsOpen(r);
+                if (!isAutoLoad) {
+                    const gradeErr = bindOrValidateGrade(code, student);
+                    if (gradeErr) { alert(gradeErr); return; }
+                }
+                currentStudent = student; currentCode = code;
+                accessBlocked = !student.accessAllowed;
+                attendanceInfo = r.attendance; pendingPayment = r.pendingPayment;
+                const fullLessons = (r.lessons && r.lessons.length) ? r.lessons : lessons;
+                let cleared = localStorage.getItem('warning_cleared_' + code);
+                if (cleared || isAutoLoad) {
+                    proceedToPlatform(code, fullLessons, student.name, student);
+                } else {
+                    window.tempStudentData = { code, lessons: fullLessons, name: student.name, student };
+                    document.getElementById('login-overlay').style.display = 'none';
+                    document.getElementById('security-modal').style.display = 'flex';
+                }
+                return;
+            }
             const response = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
             if(!response.ok) throw new Error("الملف غير موجود");
             const data = await response.json();
@@ -775,6 +969,7 @@
             if (data.allowedCodes && data.allowedCodes[code]) {
                 const student = data.allowedCodes[code];
                 if (student.status === 'active') {
+                    currentStudent = student; currentCode = code; accessBlocked = false;
                     if (!isAutoLoad) {
                         const gradeErr = bindOrValidateGrade(code, student);
                         if (gradeErr) { alert(gradeErr); return; }
@@ -853,7 +1048,7 @@
         accessTerms = Array.isArray(student.terms) ? student.terms.map(String) : null;
         normalizeSelectedTerm();
         localStorage.setItem('user_code', code);
-        if(dataLessons) { lessons = dataLessons; localStorage.setItem('math_lessons', JSON.stringify(lessons)); }
+        if(dataLessons) { lessons = dataLessons; if (!PLATFORM_API_URL) localStorage.setItem('math_lessons', JSON.stringify(lessons)); }
         closeLoginModal();
         
         const headerBtn = document.getElementById('header-login-btn');
@@ -872,6 +1067,7 @@
         } catch (e) {}
         renderGradeCards();
         renderContinueBox();
+        renderAccountBox();
         if (accessGrades && accessGrades.length === 1) {
             const gc = gradesConfig.find(x => x.id === accessGrades[0]);
             if (gc) { viewGrade(gc.id, gc.title); return; }
@@ -886,6 +1082,9 @@
             localStorage.removeItem('student_info');
             isLoggedIn = false;
             accessGrades = null; accessTerms = null;
+            currentStudent = null; currentCode = ''; accessBlocked = false; attendanceInfo = null; pendingPayment = null;
+            renderAccountBox();
+            loadPlatformData();
             
             // إعادة زر تسجيل الدخول لشكله الأصلي
             const headerBtn = document.getElementById('header-login-btn');
@@ -911,7 +1110,7 @@
         container.innerHTML = "";
         const div = document.createElement('div');
         div.className = 'watermark';
-        div.innerHTML = `${name} - ${code}`;
+        div.textContent = `${name} - ${code}`;
         container.appendChild(div);
     }
 
@@ -928,9 +1127,9 @@
         gradesConfig.forEach(g => {
             const locked = isLoggedIn && accessGrades && !accessGrades.includes(String(g.id));
             view.innerHTML += `
-                <div class="grade-card ${g.colorClass} ${locked ? 'grade-locked' : ''}" onclick="viewGrade('${g.id}', '${g.title}')">
-                    <div class="grade-img-wrapper"><img class="grade-img" src="${g.img}" alt="${g.title}"></div>
-                    <div class="grade-content">${locked ? '<span class="grade-lock-tag">🔒 خارج اشتراكك</span>' : ''}<h3>${g.title}</h3><p>${g.desc}</p></div>
+                <div class="grade-card ${esc(g.colorClass)} ${locked ? 'grade-locked' : ''}" onclick="viewGrade('${esc(g.id)}', gradeTitleById('${esc(g.id)}'))">
+                    <div class="grade-img-wrapper"><img class="grade-img" src="${esc(g.img)}" alt="${esc(g.title)}"></div>
+                    <div class="grade-content">${locked ? '<span class="grade-lock-tag">🔒 خارج اشتراكك</span>' : ''}<h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p></div>
                 </div>`;
         });
     }
@@ -1030,8 +1229,8 @@
         
         let isPrevLessonCompleted = true; 
         const lessonsWithLockStatus = allGradeLessons.map((l, index) => {
-            const lessonKey = `${selectedGradeId}_${l.title}`;
-            const isCompleted = completedLessons.includes(lessonKey);
+            const lessonKey = lessonKeyOf(l);
+            const isCompleted = isLessonDone(l);
             const isFree = (index === 0);
             const isLockedSeq = !isPrevLessonCompleted;
             isPrevLessonCompleted = isCompleted;
@@ -1088,8 +1287,8 @@
                         </div>
                         <div class="card-img-wrapper"><img class="card-img" src="${finalImgSrc}"></div>
                         <div class="card-content">
-                            <div class="student-status-bar"><span class="branch-badge ${branchClass}">${l.branch || 'جبر'}</span></div>
-                            <h3 class="card-title">${l.title}</h3>
+                            <div class="student-status-bar"><span class="branch-badge ${branchClass}">${esc(l.branch || 'جبر')}</span></div>
+                            <h3 class="card-title">${esc(l.title)}</h3>
                             <div class="links-grid">
                                 <span class="link-btn btn-expl" style="opacity:0.5;">${icons.expl} فديو الشرح</span>
                                 <span class="link-btn btn-notes" style="opacity:0.5;">${icons.notes} ورق الشرح</span>
@@ -1110,8 +1309,8 @@
                         </div>
                         <div class="card-img-wrapper"><img class="card-img" src="${finalImgSrc}"></div>
                         <div class="card-content">
-                            <div class="student-status-bar"><span class="branch-badge ${branchClass}">${l.branch || 'جبر'}</span></div>
-                            <h3 class="card-title">${l.title}</h3>
+                            <div class="student-status-bar"><span class="branch-badge ${branchClass}">${esc(l.branch || 'جبر')}</span></div>
+                            <h3 class="card-title">${esc(l.title)}</h3>
                             <div class="links-grid">
                                 <span class="link-btn btn-expl" style="opacity:0.5;">${icons.expl} فديو الشرح</span>
                                 <span class="link-btn btn-notes" style="opacity:0.5;">${icons.notes} ورق الشرح</span>
@@ -1125,7 +1324,7 @@
             } 
             else {
                 const videosCount = [urlExpl, urlSol].filter(Boolean).length;
-                const sc = examScores[l.lessonKey];
+                const sc = examScores[l.lessonKey] || examScores[legacyKeyOf(l)];
                 const chips = [];
                 if (l.duration) chips.push(`<span class="meta-chip">⏱️ ${esc(l.duration)}</span>`);
                 if (videosCount) chips.push(`<span class="meta-chip">🎬 ${videosCount} ${videosCount === 1 ? 'فيديو' : 'فيديوهات'}</span>`);
@@ -1144,13 +1343,13 @@
                         </div>
                         <div class="card-content">
                             <div class="student-status-bar">
-                                <span class="branch-badge ${branchClass}">${l.branch || 'جبر'}</span>
+                                <span class="branch-badge ${branchClass}">${esc(l.branch || 'جبر')}</span>
                                 ${showDoneBtn ? `
                                 <button class="done-toggle-btn ${l.isCompleted ? 'completed' : ''}" onclick="toggleLessonProgress('${safeLessonKey}')">
                                     ${l.isCompleted ? '✅ تم الإنجاز' : '📖 تحديد كمنجز'}
                                 </button>` : autoStatus}
                             </div>
-                            <h3 class="card-title">${l.title}</h3>
+                            <h3 class="card-title">${esc(l.title)}</h3>
                             ${chipsHtml}
                             <div class="links-grid">
                                 ${urlExpl ? `<span onclick="markLast('${safeLessonKey}');openVideoModal('${urlExpl}')" class="link-btn btn-expl">${icons.expl} فديو الشرح</span>` : ''}
@@ -1210,6 +1409,13 @@
         });
     }
 
+    document.addEventListener('change', function(e) {
+        if (e.target && e.target.id === 'pay-receipt' && e.target.files && e.target.files[0]) {
+            const img = document.getElementById('pay-preview');
+            img.src = URL.createObjectURL(e.target.files[0]);
+            img.style.display = 'block';
+        }
+    });
     window.onload = async function() { 
         if(localStorage.getItem('math_theme') === 'dark') { document.body.classList.add('dark-mode'); } 
         updateThemeUI(); 

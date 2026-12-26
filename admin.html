@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المعلم الذكية | منصة المؤسس</title>
+    <link rel="icon" type="image/png" href="logo.jpg">
+    <link rel="apple-touch-icon" href="logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --dark-hero: linear-gradient(135deg, #0b132b, #1c2541);
+            --accent-gold: linear-gradient(135deg, #ffe066, #f59e0b);
+            --bg-body: #f8fafc;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
+        body { background-color: var(--bg-body); color: var(--text-dark); padding: 40px 20px; }
+        
+        #login-screen {
+            max-width: 500px; margin: 100px auto; background: white; padding: 40px; 
+            border-radius: 24px; box-shadow: var(--card-shadow); text-align: center;
+            border-top: 5px solid #f59e0b;
+        }
+        #login-screen h2 { margin-bottom: 10px; font-weight: 900; color: #1c2541; }
+        
+        #admin-workspace { display: none; max-width: 1200px; margin: auto; }
+        
+        .admin-panel { 
+            background: white; padding: 35px; border-radius: 24px; 
+            margin-bottom: 40px; border: 1px solid #e2e8f0; box-shadow: var(--card-shadow);
+        }
+        .admin-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 25px; flex-wrap: wrap; }
+        .admin-header h2 { font-weight: 900; font-size: 1.6rem; color: #1c2541; }
+        
+        .input-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 25px; }
+        .url-input-container { display: flex; gap: 8px; align-items: center; }
+        input, select, textarea { 
+            width: 100%; padding: 14px 18px; border: 2px solid #e2e8f0; border-radius: 12px; 
+            font-size: 0.95rem; font-weight: 600; background: #f8fafc;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #2563eb; background: white; }
+        
+        .btn { 
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 14px 24px; border: none; border-radius: 12px; cursor: pointer; 
+            color: white; font-size: 1rem; font-weight: 700; text-decoration: none; transition: transform 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: linear-gradient(135deg, #1c2541, #2563eb); width: 100%; }
+        
+        /* مؤشر التحميل والمزامنة السحابية */
+        #sync-status {
+            display: none; position: fixed; top: 20px; right: 20px; background: #10b981; 
+            color: white; padding: 12px 25px; border-radius: 50px; font-weight: 800;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4); z-index: 9999;
+        }
+
+        .preview-section { background: white; padding: 30px; border-radius: 24px; box-shadow: var(--card-shadow); margin-bottom: 40px; overflow-x: auto; }
+        .preview-title { font-weight: 800; font-size: 1.3rem; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; text-align: right; margin-top: 15px; min-width: 600px; }
+        th, td { padding: 14px; border-bottom: 1px solid #e2e8f0; font-weight: 600; }
+        th { background: #f1f5f9; color: #1c2541; font-weight: 800; }
+        .action-btn { padding: 6px 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.85rem; margin: 2px;}
+        .btn-edit { background: #e0f2fe; color: #0369a1; }
+        .btn-copy { background: #fef3c7; color: #b45309; }
+        .btn-delete { background: #fee2e2; color: #b91c1c; }
+        .btn-preview-link { background: #e0f2fe; color: #0284c7; padding: 14px 15px; border-radius: 12px; border: none; cursor: pointer; font-weight: bold; }
+
+        /* تنسيقات خاصّة بالسحب والإفلات وتحديد أكثر من صف */
+        tr.draggable-row { transition: background-color 0.2s, opacity 0.2s; }
+        tr.draggable-row.selected-row { background-color: #e0f2fe !important; }
+        tr.draggable-row.dragging { opacity: 0.4; background-color: #f1f5f9; }
+        tr.draggable-row.drag-over { border-top: 3px solid #2563eb !important; background-color: #eff6ff !important; }
+        .drag-handle { cursor: grab; font-size: 1.3rem; color: #64748b; user-select: none; display: inline-block; padding: 4px 8px; }
+        .drag-handle:active { cursor: grabbing; color: #2563eb; }
+        .lesson-checkbox { cursor: pointer; transform: scale(1.3); }
+
+        /* زر السهم لطي وتوسيع القائمة */
+        .toggle-btn {
+            background: #e2e8f0;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #1c2541;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .toggle-btn:hover {
+            background: #cbd5e1;
+        }
+        .toggle-arrow {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        .toggle-arrow.collapsed {
+            transform: rotate(-90deg);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sync-status">⏳ جاري المزامنة مع جيت هب...</div>
+
+    <div id="login-screen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" style="width: 60px; height: 60px; margin-bottom: 15px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        <h2>لوحة إدارة المؤسس السحابية</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px; line-height: 1.6;">GitHub لرفع الكتالوج العام، ومفتاح الأدمن لبيانات الطلاب والدفع والحضور الخاصة.</p>
+        <input type="password" id="admin-pass-input" placeholder="🔑 أدخل مفتاح GitHub Token هنا..." style="text-align: center; margin-bottom: 12px; font-family: monospace;">
+        <input type="password" id="admin-key-input" placeholder="🛡️ مفتاح الأدمن الخاص بالمنصة (من setup في Code.gs)" style="text-align: center; margin-bottom: 20px; font-family: monospace;">
+        <div style="background:#fef3c7; border:1px solid #f59e0b; color:#92400e; padding:12px 14px; border-radius:12px; font-size:0.85rem; font-weight:700; line-height:1.7; margin-bottom:15px; text-align:right;">⚠️ لا تدخل من جهاز عام أو جهاز لا تملكه (كافيه، مدرسة، جهاز صديق). الـ Token يعطي صلاحية كاملة على الموقع. بعد الانتهاء اضغط «تسجيل الخروج».</div>
+        <label style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.9rem; margin-bottom:15px; justify-content:center;"><input type="checkbox" id="remember-token" style="width:auto;"> تذكرني على هذا الجهاز (جهازي الشخصي فقط)</label>
+        <button id="login-btn" class="btn btn-primary" onclick="verifyAdminAccess()">دخول اللوحة الآمنة</button>
+    </div>
+
+    <div id="admin-workspace">
+        <div class="admin-panel">
+            <div class="admin-header">
+                <h2>لوحة تحكم المعلم الذكية ⚙️</h2>
+                <div style="display:flex; gap:10px;">
+                    <button class="btn" style="background: #0284c7; padding: 8px 15px; font-size: 0.85rem;" onclick="downloadBackup()">💾 تحميل نسخة احتياطية</button>
+                    <button class="btn" style="background: #ef4444; padding: 8px 15px; font-size: 0.85rem;" onclick="logout()">تسجيل الخروج</button>
+                </div>
+            </div>
+            
+            <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:12px;">➕ إضافة أو تعديل درس تعليمي:</h3>
+            
+            <!-- خانة البحث السريع عن الدرس -->
+            <div style="margin-bottom: 20px; background: #f1f5f9; padding: 12px 15px; border-radius: 12px; border: 1px solid #cbd5e1;">
+                <input type="text" id="search-lesson-input" list="search-lessons-datalist" placeholder="🔍 ابحث عن اسم الدرس هنا للتعديل الفوري..." oninput="handleLessonSearch(this.value)" style="background: white;">
+                <datalist id="search-lessons-datalist"></datalist>
+            </div>
+
+            <div class="input-group">
+                <select id="lesson-grade">
+                    <option value="6">الصف السادس الابتدائي</option>
+                    <option value="1_prep">الصف الأول الاعدادي</option>
+                    <option value="2_prep">الصف الثاني الاعدادي</option>
+                    <option value="3_prep">الصف الثالث الاعدادي</option>
+                </select>
+                <select id="lesson-term">
+                    <option value="1">الترم الأول</option>
+                    <option value="2">الترم الثاني</option>
+                </select>
+                <select id="lesson-branch">
+                    <option value="جبر">فرع الجبر</option>
+                    <option value="هندسة">فرع الهندسة</option>
+                    <option value="إحصاء">فرع الإحصاء</option>
+                    <option value="مراجعات">فرع المراجعات</option>
+                </select>
+                <input type="text" id="title" placeholder="📚 عنوان الدرس الجديد..." onchange="markUnsaved()">
+                <input type="text" id="img" placeholder="🖼️ اتركها فارغة لغلاف اليوتيوب تلقائياً..." onchange="markUnsaved()">
+                <input type="text" id="duration" placeholder="⏱️ مدة الدرس (مثال: 25 دقيقة)" onchange="markUnsaved()">
+            </div>
+            
+            <div class="input-group" style="margin-top: -10px;">
+                <div class="url-input-container">
+                    <input type="text" id="url_expl" placeholder="▶️ رابط فيديو الشرح الرئيسي" onchange="markUnsaved()">
+                    <button type="button" class="btn-preview-link" onclick="previewUrl('url_expl')" title="معاينة الرابط">👁️</button>
+                </div>
+                <div class="url-input-container">
+                    <input type="text" id="url_notes" placeholder="📝 رابط ورق الشرح (جديد)" onchange="markUnsaved()">
+                    <button type="button" class="btn-preview-link" onclick="previewUrl('url_notes')" title="معاينة الرابط">👁️</button>
+                </div>
+                <div class="url-input-container">
+                    <input type="text" id="url_work" placeholder="📄 رابط ملف واجب الـ PDF" onchange="markUnsaved()">
+                    <button type="button" class="btn-preview-link" onclick="previewUrl('url_work')" title="معاينة الرابط">👁️</button>
+                </div>
+                <div class="url-input-container">
+                    <input type="text" id="url_sol" placeholder="✅ رابط فيديو حل الواجب" onchange="markUnsaved()">
+                    <button type="button" class="btn-preview-link" onclick="previewUrl('url_sol')" title="معاينة الرابط">👁️</button>
+                </div>
+                <div class="url-input-container">
+                    <input type="text" id="url_exam" placeholder="📝 رابط الامتحان التفاعلي" onchange="markUnsaved()">
+                    <button type="button" class="btn-preview-link" onclick="previewUrl('url_exam')" title="معاينة الرابط">👁️</button>
+                </div>
+                <div class="url-input-container">
+                    <input type="text" id="url_essay" placeholder="✍️ رابط الامتحان المقالي (جديد)" onchange="markUnsaved()">
+                    <button type="button" class="btn-preview-link" onclick="previewUrl('url_essay')" title="معاينة الرابط">👁️</button>
+                </div>
+            </div>
+            
+            <button id="save-btn" class="btn btn-primary" onclick="saveLesson()">
+                ☁️ اعتماد وحفظ الدرس ورفعه للمنصة فوراً
+            </button>
+
+            <div style="margin-top: 35px; padding-top: 25px; border-top: 2px dashed #e2e8f0;">
+                <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 12px;">🛠️ تعديل الكروت الرئيسية الأربعة:</h3>
+                <div class="input-group">
+                    <select id="edit-grade-select" onchange="loadGradeToConfigForm()">
+                        <option value="6">الصف السادس الابتدائي</option>
+                        <option value="1_prep">الصف الأول الاعدادي</option>
+                        <option value="2_prep">الصف الثاني الاعدادي</option>
+                        <option value="3_prep">الصف الثالث الاعدادي</option>
+                    </select>
+                    <input type="text" id="grade-title-input" placeholder="اسم الصف الدراسي..." onchange="markUnsaved()">
+                    <input type="text" id="grade-desc-input" placeholder="الوصف التحفيزي للمرحلة..." onchange="markUnsaved()">
+                    <input type="text" id="grade-img-input" placeholder="رابط غلاف صورة الكارت..." onchange="markUnsaved()">
+                </div>
+                <button class="btn" style="background: #0f172a; width: 100%;" onclick="updateGradeCardConfig()">
+                    ☁️ حفظ تعديلات كارت الصف المختار ورفعها للمنصة
+                </button>
+            </div>
+        </div>
+
+        <div class="admin-panel">
+            <div class="admin-header">
+                <h2>👥 إدارة أكواد الطلاب والمشتركين</h2>
+            </div>
+            
+            <!-- إضافة فردية -->
+            <h4 style="font-weight: 800; margin-bottom: 8px; color: #475569;">👤 إضافة طالب جديد فردياً:</h4>
+            <div class="input-group">
+                <input type="text" id="student-name" placeholder="👤 اسم الطالب الثنائي أو الثلاثي...">
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="student-code" placeholder="🔑 كود الطالب (مثال: Mo_1234)...">
+                    <button class="btn" style="background: #475569; padding: 0 15px; font-size: 0.9rem; white-space: nowrap;" onclick="generateRandomCode()">توليد كود</button>
+                </div>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:14px; margin-bottom:15px;">
+                <div style="font-weight:800; margin-bottom:8px; color:#1e293b;">🎓 الصف الدراسي <span style="font-weight:600; color:#64748b; font-size:0.85rem;">(اتركه فارغاً ليختار الطالب صفه بنفسه عند أول دخول)</span>:</div>
+                <div id="student-grades-boxes" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;"></div>
+                <div style="font-weight:800; margin-bottom:8px; color:#1e293b;">📅 الترمات المشمولة في اشتراكه:</div>
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <label style="display:flex; align-items:center; gap:6px; font-weight:700; background:white; border:1px solid #cbd5e1; padding:6px 14px; border-radius:50px; cursor:pointer;"><input type="checkbox" id="student-term-1" value="1" style="width:auto;" checked> الترم الأول</label>
+                    <label style="display:flex; align-items:center; gap:6px; font-weight:700; background:white; border:1px solid #cbd5e1; padding:6px 14px; border-radius:50px; cursor:pointer;"><input type="checkbox" id="student-term-2" value="2" style="width:auto;" checked> الترم الثاني</label>
+                </div>
+            </div>
+            <div class="input-group">
+                <select id="student-group">
+                    <option value="">بدون مجموعة (منصة فقط)</option>
+                    <option value="g3a">تالتة إعدادي — الأحد والأربعاء ٨م</option>
+                    <option value="g3b">تالتة إعدادي — الاثنين والخميس ٨م</option>
+                    <option value="g2">تانية إعدادي — السبت والثلاثاء ٨م</option>
+                    <option value="g1">أولى إعدادي — الأحد والأربعاء ٦م</option>
+                    <option value="g6">سادسة ابتدائي — السبت والثلاثاء ٦م</option>
+                </select>
+                <input type="tel" id="student-phone" placeholder="📱 موبايل الطالب (واتساب)">
+                <input type="tel" id="student-parent-phone" placeholder="👨‍👩‍👦 موبايل ولي الأمر (واتساب)">
+                <select id="student-plan" onchange="applyPlanPreset()">
+                    <option value="platform_monthly">اشتراك منصة شهري — ٨٠ جنيه / شهر</option>
+                    <option value="platform_term">اشتراك منصة للترم — ٣٥٠ جنيه</option>
+                    <option value="group">مصاريف مجموعة (شهري)</option>
+                </select>
+                <input type="number" id="student-plan-months" placeholder="مدة الاشتراك (شهور)" min="1" value="1">
+                <input type="number" id="student-due-amount" placeholder="💰 المبلغ المستحق (جنيه)" min="0">
+                <label style="font-weight:700">📅 تاريخ الاستحقاق القادم<input type="date" id="student-next-due"></label>
+                <input type="number" id="student-grace" placeholder="مهلة السماح بعد الاستحقاق (أيام) — ٠ = قفل فوري" min="0" value="0">
+            </div>
+            <button id="save-student-btn" class="btn" style="background: linear-gradient(135deg, #059669, #10b981); width: 100%; margin-bottom: 25px;" onclick="addStudent()">
+                ☁️ إضافة الطالب لقائمة المشتركين وتحديث السيرفر
+            </button>
+            
+            <!-- إضافة جماعية -->
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 16px; margin-bottom: 25px;">
+                <h4 style="font-weight: 800; margin-bottom: 8px; color: #1e293b;">📋 إضافة مجموعة طلاب دفعة واحدة (Bulk Import):</h4>
+                <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 12px;">انسخ العشرات من الأسماء والصقها هنا، الصف والترم المحددان في الخانات أعلاه سيُطبَّقان على كل الأسماء (وإن لم تحدد صفاً سيختاره كل طالب بنفسه). كل اسم في سطر مفرد (يمكن وضع الفاصلة والكود اختياري، وإذا لم تضع كوداً سينشئه النظام تلقائياً):</p>
+                <textarea id="bulk-students-input" rows="4" placeholder="مثال:&#10;أحمد محمد علي, Mo_101&#10;محمود حسن&#10;زياد أحمد, Mo_102"></textarea>
+                <button class="btn" style="background: #0284c7; width: 100%; margin-top: 12px;" onclick="addBulkStudents()">
+                    ☁️ استيراد ومزامنة مجموعة الطلاب فوراً
+                </button>
+            </div>
+
+            <div style="background:#fffbeb; border:1px solid #f59e0b; border-radius:16px; padding:20px; margin-bottom:25px;">
+                <h4 style="font-weight:800; margin-bottom:8px; color:#92400e;">📥 استيراد من شيت إدارة الطلاب الحالي:</h4>
+                <p style="font-size:.85rem; color:#64748b; margin-bottom:12px; line-height:1.8">انسخ صفوف الطلاب من الشيت بتاعك (كود الطالب، الاسم، الحضور، مرات الدفع، آخر دفع، القيمة، الإجمالي، الحالة، تاريخ الدفع القادم) والصقها هنا. هيتاخد الكود والاسم وقيمة الدفع وتاريخ الدفع القادم، والصف والمجموعة والخطة من الاختيارات اللي فوق. الأكواد هتفضل زي ما هي بالظبط.</p>
+                <textarea id="import-sheet-input" rows="4" placeholder="الصق الصفوف المنسوخة من الشيت هنا..."></textarea>
+                <button class="btn" style="background:#d97706; width:100%; margin-top:12px;" onclick="importFromSheet()">📥 استيراد الطلاب بالأكواد الحالية</button>
+            </div>
+
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:16px; margin-bottom:20px;">
+                <div style="font-weight:800; margin-bottom:10px; color:#1e293b;">🚦 التحكم العام في فتح الترمات (لجميع الطلاب):</div>
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <button id="term-switch-1" class="btn" onclick="toggleTermOpen('1')"></button>
+                    <button id="term-switch-2" class="btn" onclick="toggleTermOpen('2')"></button>
+                </div>
+                <div style="margin-top:14px;">
+                    <button class="btn" style="background:linear-gradient(135deg,#6d28d9,#8b5cf6);" onclick="resetAllGrades()">🔄 إعادة اختيار الصف للجميع</button>
+                </div>
+                <div style="font-size:0.82rem; color:#64748b; margin-top:8px;">الترم المغلق تظهر دروسه للطلاب مقفولة 🔒 ولا يفتحها أي كود حتى تعيد فتحه.</div>
+            </div>
+
+            <div class="preview-section" style="margin-top: 25px; box-shadow: none; padding: 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <h3 class="preview-title" style="font-size: 1.1rem; margin: 0;">📊 قائمة الطلاب الحاليين والتحكم بالاشتراك:</h3>
+                        <!-- زر السهم لطي وتوسيع القائمة -->
+                        <button type="button" class="toggle-btn" onclick="toggleStudentsTable()" title="طي أو إظهار القائمة">
+                            <span id="students-arrow" class="toggle-arrow">▼</span>
+                            <span id="students-btn-text">طي القائمة</span>
+                        </button>
+                    </div>
+                    <input type="text" id="search-student-input" oninput="refreshStudentsTable()" placeholder="🔍 ابحث عن طالب بالاسم أو الكود..." style="max-width: 300px; padding: 8px 14px; background: white;">
+                </div>
+                <!-- الحاوية القابلة للطي -->
+                <div id="students-table-container">
+                    <table id="admin-students-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px; text-align: center;">#</th>
+                                <th>اسم الطالب</th>
+                                <th>الكود الخاص به</th>
+                                <th>الاشتراك</th>
+                                <th>المجموعة / الاستحقاق</th>
+                                <th>الحالة</th>
+                                <th>العمليات</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-panel" id="phase1-panel">
+            <div class="admin-header"><h2>💳 الدفع الشهري والحضور</h2>
+            <button class="btn" style="background:#0284c7;padding:8px 15px;font-size:.85rem" onclick="refreshPhase1()">🔄 تحديث</button>
+            <button class="btn" style="background:#059669;padding:8px 15px;font-size:.85rem" onclick="refreshSummarySheet()">📊 تحديث شيت ملخص الطلاب</button></div>
+            <div id="secure-mode-note" style="font-weight:800;line-height:1.8;margin-bottom:16px"></div>
+            <h3 style="font-weight:900;margin-bottom:10px">⏳ إيصالات في انتظار المراجعة</h3>
+            <div id="pending-payments">—</div>
+            <h3 style="font-weight:900;margin:24px 0 10px">🔔 قرب معاد دفعهم أو متأخرين (٧ أيام)</h3>
+            <div id="due-list">—</div>
+            <h3 style="font-weight:900;margin:24px 0 10px">✋ حضور الحصص</h3>
+            <div class="input-group">
+                <select id="att-group">
+                    <option value="g3a">تالتة إعدادي — الأحد والأربعاء ٨م</option>
+                    <option value="g3b">تالتة إعدادي — الاثنين والخميس ٨م</option>
+                    <option value="g2">تانية إعدادي — السبت والثلاثاء ٨م</option>
+                    <option value="g1">أولى إعدادي — الأحد والأربعاء ٦م</option>
+                    <option value="g6">سادسة ابتدائي — السبت والثلاثاء ٦م</option>
+                </select>
+                <input type="date" id="att-date">
+                <input type="url" id="att-meet-link" placeholder="الصق لينك حصة Google Meet الجديدة هنا" dir="ltr" style="text-align:left">
+                <button class="btn" style="background:linear-gradient(135deg,#059669,#10b981)" onclick="openAttendanceSession()">🎥 بدء الحصة وإظهار زرار الدخول للطلاب</button>
+                <button class="btn" style="background:#475569" onclick="loadAttendance()">📋 عرض حضور اليوم</button>
+            </div>
+            <div id="att-session-code" style="font-size:1.3rem;font-weight:900;text-align:center;line-height:2"></div>
+            <div id="att-list"></div>
+        </div>
+
+        <div class="preview-section">
+            <h3 class="preview-title">📊 إدارة وترتيب كافة الدروس المضافة حالياً (اسحب الصف لتغيير الترتيب 🖐️):</h3>
+            
+            <!-- شريط فلترة وتصفية الدروس -->
+            <div style="display: flex; gap: 15px; margin-bottom: 15px; background: #f8fafc; padding: 12px 15px; border-radius: 12px; border: 1px solid #e2e8f0; align-items: center; flex-wrap: wrap;">
+                <span style="font-weight: 800; color: #1c2541;">🔍 تصفية الدروس المعروضة:</span>
+                <select id="filter-grade" onchange="refreshAdminTable()" style="width: auto; flex: 1; padding: 8px 12px;">
+                    <option value="all">جميع المراحل الدراسية</option>
+                    <option value="6">الصف السادس الابتدائي</option>
+                    <option value="1_prep">الصف الأول الاعدادي</option>
+                    <option value="2_prep">الصف الثاني الاعدادي</option>
+                    <option value="3_prep">الصف الثالث الاعدادي</option>
+                </select>
+                <select id="filter-term" onchange="refreshAdminTable()" style="width: auto; flex: 1; padding: 8px 12px;">
+                    <option value="all">جميع الأترام</option>
+                    <option value="1">الترم الأول</option>
+                    <option value="2">الترم الثاني</option>
+                </select>
+                <select id="filter-branch" onchange="refreshAdminTable()" style="width: auto; flex: 1; padding: 8px 12px;">
+                    <option value="all">جميع الفروع</option>
+                    <option value="جبر">فرع الجبر</option>
+                    <option value="هندسة">فرع الهندسة</option>
+                    <option value="إحصاء">فرع الإحصاء</option>
+                    <option value="مراجعات">فرع المراجعات</option>
+                </select>
+            </div>
+
+            <table id="admin-lessons-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50px; text-align: center;">تحديد</th>
+                        <th>المرحلة</th>
+                        <th>الترم</th>
+                        <th>الفرع</th>
+                        <th>عنوان الدرس</th>
+                        <th style="text-align: center;">الترتيب</th>
+                        <th>العمليات</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+<script>
+    // --- إعدادات جيت هب الأساسية لحسابك ---
+    const GITHUB_OWNER = 'architect1010a-source'; 
+    const GITHUB_REPO = 'AHMED_SULTAN';
+    const GITHUB_FILE_PATH = 'data.json';
+    // ===== المرحلة الأولى =====
+    // الصق هنا نفس رابط Web app اللي في index.html (ينتهي بـ /exec)
+    const PLATFORM_API_URL = 'https://script.google.com/macros/s/AKfycbzCIl3ipjfUy4P_JE92AsrpGaqOI3fRaRBdOYHNz-5D8k5LOV-8R2Mi9lIybYA5T9ZF8A/exec';
+    const GROUP_LABELS = { g3a:'تالتة إعدادي أحد/أربعاء ٨م', g3b:'تالتة إعدادي اثنين/خميس ٨م', g2:'تانية إعدادي سبت/ثلاثاء ٨م', g1:'أولى إعدادي أحد/أربعاء ٦م', g6:'سادسة ابتدائي سبت/ثلاثاء ٦م' };
+    const GROUP_AMOUNTS = { g3a:240, g3b:240, g2:240, g1:240, g6:200 };
+    let ADMIN_KEY = '', secureMode = false, pendingPayments = [];
+    function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    async function apiCall(payload){
+        const res = await fetch(PLATFORM_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+        return res.json();
+    }
+    function waLink(phone,msg){
+        let n=String(phone||'').replace(/[^0-9]/g,'');
+        if(n.startsWith('0')) n='20'+n.slice(1);
+        return n ? `https://wa.me/${n}?text=${encodeURIComponent(msg)}` : '';
+    }
+    function ensureLessonIds(){
+        lessons.forEach(l=>{ if(!l.id) l.id='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); });
+    }
+    function publicCatalog(){
+        ensureLessonIds();
+        const seenFree={};
+        const pubLessons=lessons.map(l=>{
+            const key=l.grade+'_'+(l.term||'1');
+            const isFree=!seenFree[key]; seenFree[key]=true;
+            const o={id:l.id,grade:l.grade,term:l.term||'1',branch:l.branch,title:l.title,img:l.img||'',duration:l.duration||'',added:l.added||''};
+            if(isFree && (l.url_expl||l.URL_expl)) o.url_expl=l.url_expl||l.URL_expl;
+            return o;
+        });
+        return { lessons: pubLessons, gradesConfig: gradesConfig, termsOpen: termsOpen };
+    }
+    let GITHUB_TOKEN = '';
+    let currentFileSha = '';
+
+    // --- متغيرات المنصة ---
+    let lessons = [];
+    let students = {};
+    let githubRaw = null;
+    let editIndex = -1;
+    let editStudentOldCode = null;
+    let termsOpen = {};
+    let draggedIndices = []; 
+    let isDirty = false; // لمتابعة وجود تغييرات غير محفوظة
+
+    let defaultGradesConfig = [
+        { id: "6", title: "الصف السادس الابتدائي", desc: "تأسيس هندسي وحسابي متين وبداية طريق الأذكياء", img: "https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=600&q=80", colorClass: "border-yellow" },
+        { id: "1_prep", title: "الصف الأول الاعدادي", desc: "أهلاً بك في عالم المفاهيم الجبرية والتحليلات الهندسية الفاخرة", img: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80", colorClass: "border-purple" },
+        { id: "2_prep", title: "الصف الثاني الاعدادي", desc: "تعميق النظريات وحل المعادلات الرياضية الكبرى بثقة وإتقان", img: "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80", colorClass: "border-green" },
+        { id: "3_prep", title: "الصف الثالث الاعدادي", desc: "سنة الشهادة الحاسمة.. نحو القمة والدرجات النهائية دائماً", img: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80", colorClass: "border-orange" }
+    ];
+    let gradesConfig = defaultGradesConfig;
+
+    // --- دالة طي وإظهار قائمة الطلاب ---
+    function toggleStudentsTable() {
+        const container = document.getElementById('students-table-container');
+        const arrow = document.getElementById('students-arrow');
+        const btnText = document.getElementById('students-btn-text');
+
+        if (container.style.display === 'none') {
+            container.style.display = 'block';
+            arrow.classList.remove('collapsed');
+            btnText.innerText = 'طي القائمة';
+        } else {
+            container.style.display = 'none';
+            arrow.classList.add('collapsed');
+            btnText.innerText = 'إظهار القائمة';
+        }
+    }
+
+    // --- حماية من إغلاق الصفحة بدون حفظ ---
+    function markUnsaved() {
+        isDirty = true;
+    }
+
+    window.addEventListener('beforeunload', function (e) {
+        if (isDirty) {
+            e.preventDefault();
+            e.returnValue = '';
+        }
+    });
+
+    // --- معاينة الروابط ---
+    function previewUrl(inputId) {
+        const val = document.getElementById(inputId).value.trim();
+        if(!val) return alert("الرابط فارغ! يرجى إدخال الرابط أولاً للتمكن من معاينته.");
+        window.open(val, '_blank');
+    }
+
+    // --- تنزيل نسخة احتياطية ---
+    function downloadBackup() {
+        const contentObj = {
+            lessons: lessons,
+            allowedCodes: students,
+            gradesConfig: gradesConfig,
+            termsOpen: termsOpen
+        };
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(contentObj, null, 2));
+        const downloadAnchor = document.createElement('a');
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", `admin_backup_${new Date().toISOString().slice(0,10)}.json`);
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+    }
+
+    // --- دالة فك التشفير الآمنة للغة العربية ---
+    function decodeBase64UTF8(base64) {
+        return decodeURIComponent(escape(atob(base64)));
+    }
+
+    // --- دالة التشفير الآمنة للغة العربية ---
+    function encodeBase64UTF8(str) {
+        return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    // --- دالة الاتصال بجيت هب وجلب البيانات ---
+    async function fetchGitHubData() {
+        const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE_PATH}`;
+        try {
+            const response = await fetch(url, {
+                headers: { 'Authorization': `Bearer ${GITHUB_TOKEN}` }
+            });
+            if (response.ok) {
+                const data = await response.json();
+                currentFileSha = data.sha;
+                const content = JSON.parse(decodeBase64UTF8(data.content));
+                
+                githubRaw = content;
+                lessons = content.lessons || [];
+                students = content.allowedCodes || {};
+                gradesConfig = content.gradesConfig || defaultGradesConfig;
+                termsOpen = content.termsOpen || {};
+                return true;
+            } else if (response.status === 404) {
+                return true;
+            } else {
+                alert('❌ خطأ في الاتصال! تأكد أن الـ Token صحيح ومسموح له بتعديل الـ Repos.');
+                return false;
+            }
+        } catch (error) {
+            alert('تعذر الاتصال بالسيرفر. تحقق من اتصالك بالإنترنت.');
+            return false;
+        }
+    }
+
+    // --- دالة المزامنة ورفع البيانات لجيت هب ---
+    async function syncWithGitHub() {
+        const statusEl = document.getElementById('sync-status');
+        statusEl.style.display = 'block';
+        
+        ensureLessonIds();
+        if (secureMode) {
+            try {
+                const r = await apiCall({action:'adminSaveAll', adminKey: ADMIN_KEY,
+                    lessons: lessons, gradesConfig: gradesConfig, termsOpen: termsOpen, students: students});
+                if (!r.ok) { alert('❌ فشل حفظ البيانات الخاصة في السيرفر: ' + (r.error||'')); statusEl.style.display='none'; return; }
+            } catch(e) { alert('❌ تعذر الاتصال بسيرفر المنصة، لم يتم النشر.'); statusEl.style.display='none'; return; }
+        }
+        const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE_PATH}`;
+        // في الوضع الآمن: data.json العام فيه عناوين الدروس فقط، بدون أكواد وبدون روابط
+        const contentObj = secureMode ? publicCatalog() : {
+            lessons: lessons,
+            allowedCodes: students,
+            gradesConfig: gradesConfig,
+            termsOpen: termsOpen
+        };
+        
+        const contentBase64 = encodeBase64UTF8(JSON.stringify(contentObj, null, 2));
+
+        const body = {
+            message: 'تحديث بيانات منصة المؤسس عبر لوحة التحكم الذكية',
+            content: contentBase64
+        };
+        if (currentFileSha) body.sha = currentFileSha;
+
+        try {
+            const response = await fetch(url, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `Bearer ${GITHUB_TOKEN}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(body)
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                currentFileSha = data.content.sha;
+                isDirty = false; // إعادة تعيين التغييرات بعد المزامنة الناجحة
+                statusEl.innerText = secureMode ? '✅ تم الحفظ الخاص ونشر الكتالوج العام الآمن!' : '✅ تمت المزامنة (الوضع القديم)';
+                renderPhase1Note(); renderDueList();
+                setTimeout(() => statusEl.style.display = 'none', 2000);
+            } else {
+                statusEl.style.background = "#ef4444";
+                statusEl.innerText = "❌ فشلت المزامنة!";
+                alert('حدث خطأ أثناء المزامنة مع السيرفر السحابي!');
+                setTimeout(() => { statusEl.style.display = 'none'; statusEl.style.background = "#10b981"; statusEl.innerText = "⏳ جاري المزامنة مع جيت هب..."; }, 3000);
+            }
+        } catch (e) {
+            alert('حدث خطأ في الشبكة أثناء الرفع!');
+            statusEl.style.display = 'none';
+        }
+    }
+
+    // --- تسجيل الدخول بالتوكن ---
+    async function verifyAdminAccess() {
+        const tokenInput = document.getElementById("admin-pass-input").value.trim();
+        if(!tokenInput) return alert("الرجاء إدخال الـ Token الخاص بك! 🔑");
+        
+        const loginBtn = document.getElementById("login-btn");
+        loginBtn.innerText = "⏳ جاري التحقق والاتصال بسيرفرات GitHub...";
+        loginBtn.disabled = true;
+
+        GITHUB_TOKEN = tokenInput;
+        ADMIN_KEY = document.getElementById('admin-key-input').value.trim();
+        const success = await fetchGitHubData();
+        if (success && PLATFORM_API_URL && ADMIN_KEY) {
+            try {
+                const st = await apiCall({action:'adminGetState', adminKey: ADMIN_KEY});
+                if (st.ok) {
+                    secureMode = true;
+                    pendingPayments = st.payments || [];
+                    const backendHasData = (st.lessons && st.lessons.length) || (st.students && Object.keys(st.students).length);
+                    if (backendHasData) {
+                        if (st.lessons && st.lessons.length) lessons = st.lessons;
+                        if (st.students && Object.keys(st.students).length) students = st.students;
+                        if (st.gradesConfig && st.gradesConfig.length) gradesConfig = st.gradesConfig;
+                        termsOpen = st.termsOpen || termsOpen;
+                    } else if (confirm('دي أول مرة في الوضع الآمن. هننقل الدروس والطلاب من data.json الحالي للسيرفر الخاص، وبعدها data.json العام هيبقى من غير أكواد وروابط. نكمل؟')) {
+                        await syncWithGitHub();
+                    } else { secureMode = false; }
+                } else { alert('⚠️ مفتاح الأدمن غلط أو السيرفر مش جاهز، هتكمل بالوضع القديم.'); }
+            } catch(e) { alert('⚠️ تعذر الاتصال بسيرفر المنصة، هتكمل بالوضع القديم.'); }
+        }
+        
+        if(success) {
+            if (document.getElementById('remember-token').checked) { localStorage.setItem('admin_github_token', GITHUB_TOKEN); } else { localStorage.removeItem('admin_github_token'); }
+            document.getElementById("login-screen").style.display = "none";
+            document.getElementById("admin-workspace").style.display = "block";
+            loadGradeToConfigForm();
+            refreshAdminTable();
+            refreshStudentsTable();
+            renderPhase1Note(); renderPendingPayments(); renderDueList();
+            const ad=document.getElementById('att-date'); if(ad && !ad.value) ad.value=new Date().toISOString().slice(0,10);
+        } else {
+            loginBtn.innerText = "دخول اللوحة الآمنة";
+            loginBtn.disabled = false;
+        }
+    }
+
+    function logout() {
+        localStorage.removeItem('admin_github_token');
+        ADMIN_KEY=''; secureMode=false;
+        location.reload();
+    }
+
+    window.onload = function() {
+        const savedToken = localStorage.getItem('admin_github_token');
+        if(savedToken) {
+            document.getElementById("admin-pass-input").value = savedToken;
+            document.getElementById('remember-token').checked = true;
+        }
+    };
+
+    // --- أكواد تحديد الصفوف ---
+    function toggleRowSelection(checkbox) {
+        const tr = checkbox.closest('tr');
+        if (checkbox.checked) {
+            tr.classList.add('selected-row');
+        } else {
+            tr.classList.remove('selected-row');
+        }
+    }
+
+    // --- دوال البحث عن الدروس ---
+    function updateLessonSearchDatalist() {
+        const datalist = document.getElementById('search-lessons-datalist');
+        if(!datalist) return;
+        datalist.innerHTML = "";
+        lessons.forEach((l) => {
+            const option = document.createElement("option");
+            option.value = l.title;
+            datalist.appendChild(option);
+        });
+    }
+
+    function handleLessonSearch(val) {
+        if(!val || !val.trim()) return;
+        const idx = lessons.findIndex(l => l.title.trim().toLowerCase() === val.trim().toLowerCase());
+        if(idx !== -1) {
+            editLesson(idx);
+        }
+    }
+
+    // --- أكواد جدول الدروس مع الفلترة ودعم السحب والتكرار ---
+    function refreshAdminTable() {
+        const tbody = document.querySelector("#admin-lessons-table tbody");
+        tbody.innerHTML = "";
+        updateLessonSearchDatalist();
+
+        const filterGrade = document.getElementById('filter-grade') ? document.getElementById('filter-grade').value : 'all';
+        const filterTerm = document.getElementById('filter-term') ? document.getElementById('filter-term').value : 'all';
+        const filterBranch = document.getElementById('filter-branch') ? document.getElementById('filter-branch').value : 'all';
+
+        const filteredLessons = lessons.map((l, originalIdx) => ({ l, originalIdx })).filter(item => {
+            const matchGrade = (filterGrade === 'all' || item.l.grade === filterGrade);
+            const matchTerm = (filterTerm === 'all' || (item.l.term || "1") == filterTerm);
+            const matchBranch = (filterBranch === 'all' || item.l.branch === filterBranch);
+            return matchGrade && matchTerm && matchBranch;
+        });
+
+        if(filteredLessons.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">لا توجد دروس مطابقة حالياً.</td></tr>`;
+            return;
+        }
+
+        filteredLessons.forEach((item) => {
+            const l = item.l;
+            const idx = item.originalIdx;
+            const termText = (l.term == "2") ? "الترم الثاني" : "الترم الأول";
+            const tr = document.createElement("tr");
+            tr.className = "draggable-row";
+            tr.draggable = true;
+            tr.dataset.index = idx;
+
+            tr.innerHTML = `
+                <td style="text-align: center;">
+                    <input type="checkbox" class="lesson-checkbox" data-index="${idx}" onchange="toggleRowSelection(this)">
+                </td>
+                <td>${l.grade}</td>
+                <td>${termText}</td>
+                <td>${l.branch}</td>
+                <td><strong>${l.title}</strong></td>
+                <td style="text-align: center;"><span class="drag-handle" title="اضغط واسحب لتغيير الترتيب">☰</span></td>
+                <td>
+                    <button class="action-btn btn-edit" onclick="editLesson(${idx})">تعديل</button>
+                    <button class="action-btn btn-copy" onclick="duplicateLesson(${idx})">نسخ 📋</button>
+                    <button class="action-btn btn-delete" onclick="deleteLesson(${idx})">حذف</button>
+                </td>
+            `;
+
+            // أحداث السحب والإفلات
+            tr.addEventListener("dragstart", handleDragStart);
+            tr.addEventListener("dragover", handleDragOver);
+            tr.addEventListener("dragenter", handleDragEnter);
+            tr.addEventListener("dragleave", handleDragLeave);
+            tr.addEventListener("drop", handleDrop);
+            tr.addEventListener("dragend", handleDragEnd);
+
+            tbody.appendChild(tr);
+        });
+    }
+
+    function duplicateLesson(idx) {
+        editLesson(idx);
+        editIndex = -1; // تحويله لوضع الإضافة الجديدة بدلاً من التعديل
+        document.getElementById('title').value += " (نسخة)";
+        document.getElementById('save-btn').innerHTML = "☁️ اعتماد وحفظ الدرس الجديد ورفعه للمنصة فوراً";
+        markUnsaved();
+    }
+
+    function handleDragStart(e) {
+        const index = Number(this.dataset.index);
+        const checkbox = this.querySelector('.lesson-checkbox');
+        
+        if (!checkbox.checked) {
+            draggedIndices = [index];
+            this.classList.add("dragging");
+        } else {
+            draggedIndices = Array.from(document.querySelectorAll('.lesson-checkbox:checked')).map(cb => Number(cb.dataset.index));
+            document.querySelectorAll('.lesson-checkbox:checked').forEach(cb => {
+                cb.closest('tr').classList.add('dragging');
+            });
+        }
+        e.dataTransfer.effectAllowed = "move";
+    }
+
+    function handleDragOver(e) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+    }
+
+    function handleDragEnter(e) {
+        this.classList.add("drag-over");
+    }
+
+    function handleDragLeave(e) {
+        this.classList.remove("drag-over");
+    }
+
+    async function handleDrop(e) {
+        e.stopPropagation();
+        e.preventDefault();
+
+        const targetIndex = Number(this.dataset.index);
+        
+        if (draggedIndices.length > 0 && !draggedIndices.includes(targetIndex)) {
+            const movedItems = draggedIndices.map(idx => lessons[idx]);
+            let targetItem = lessons[targetIndex];
+
+            lessons = lessons.filter((_, idx) => !draggedIndices.includes(idx));
+
+            let insertIndex = lessons.indexOf(targetItem);
+            lessons.splice(insertIndex, 0, ...movedItems);
+
+            refreshAdminTable();
+            await syncWithGitHub();
+        }
+    }
+
+    function handleDragEnd(e) {
+        document.querySelectorAll(".draggable-row").forEach(tr => {
+            tr.classList.remove("dragging");
+            tr.classList.remove("drag-over");
+        });
+        draggedIndices = [];
+    }
+
+    function generateRandomCode() {
+        const rand = Math.floor(100000 + Math.random() * 900000);
+        document.getElementById('student-code').value = `Mo_${rand}`;
+    }
+
+    function renderStudentGradeBoxes() {
+        const box = document.getElementById('student-grades-boxes');
+        if (!box) return;
+        const checked = new Set([...box.querySelectorAll('input:checked')].map(i => i.value));
+        box.innerHTML = gradesConfig.map(g => `<label style="display:flex; align-items:center; gap:6px; font-weight:700; background:white; border:1px solid #cbd5e1; padding:6px 14px; border-radius:50px; cursor:pointer;"><input type="checkbox" value="${g.id}" style="width:auto;" ${checked.has(g.id) ? 'checked' : ''}> ${g.title}</label>`).join('');
+    }
+
+    function getStudentAccess() {
+        const grades = [...document.querySelectorAll('#student-grades-boxes input:checked')].map(i => i.value);
+        const terms = ['1', '2'].filter(t => document.getElementById('student-term-' + t).checked);
+        return { grades, terms };
+    }
+
+    function setStudentAccessBoxes(s) {
+        renderStudentGradeBoxes();
+        const gs = new Set((s.grades || []).map(String));
+        document.querySelectorAll('#student-grades-boxes input').forEach(i => { i.checked = gs.has(i.value); });
+        const ts = (s.terms && s.terms.length) ? s.terms.map(String) : ['1', '2'];
+        ['1', '2'].forEach(t => { document.getElementById('student-term-' + t).checked = ts.includes(t); });
+    }
+
+    function clearStudentAccessBoxes() {
+        document.querySelectorAll('#student-grades-boxes input').forEach(i => { i.checked = false; });
+        ['1', '2'].forEach(t => { document.getElementById('student-term-' + t).checked = true; });
+    }
+
+    function accessSummary(s) {
+        const t0 = (Array.isArray(s.terms) ? s.terms : ['1', '2']).map(String);
+        const termText = t0.length === 2 ? 'الترمين' : (t0.length === 0 ? 'بدون ترم' : (t0[0] === '1' ? 'الترم الأول' : 'الترم الثاني'));
+        if (!s.grades || !s.grades.length) return `<span style="color:#7c3aed;">🧑‍🎓 يختار صفه بنفسه</span><br><span style="color:#64748b;">${termText}</span>`;
+        const names = s.grades.map(id => { const g = gradesConfig.find(x => x.id === id); return g ? g.title.replace('الصف ', '') : id; }).join(' + ');
+        return `${names}<br><span style="color:#64748b;">${termText}</span>`;
+    }
+
+    function renderTermSwitches() {
+        ['1', '2'].forEach(t => {
+            const b = document.getElementById('term-switch-' + t);
+            if (!b) return;
+            const open = termsOpen[t] !== false;
+            const name = t === '1' ? 'الترم الأول' : 'الترم الثاني';
+            b.innerText = open ? `🟢 ${name}: مفتوح للجميع (اضغط للإغلاق)` : `🔴 ${name}: مغلق للجميع (اضغط للفتح)`;
+            b.style.background = open ? 'linear-gradient(135deg, #059669, #10b981)' : 'linear-gradient(135deg, #b91c1c, #ef4444)';
+        });
+    }
+
+    async function toggleTermOpen(t) {
+        const open = termsOpen[t] !== false;
+        const name = t === '1' ? 'الترم الأول' : 'الترم الثاني';
+        if (!confirm(open ? `هل تريد إغلاق ${name} على جميع الطلاب؟` : `هل تريد فتح ${name} لجميع الطلاب؟`)) return;
+        termsOpen[t] = !open;
+        renderTermSwitches();
+        await syncWithGitHub();
+    }
+
+    async function resetAllGrades() {
+        const codes = Object.keys(students);
+        if (!codes.length) return alert('لا يوجد طلاب بعد.');
+        if (!confirm(`سيُطلب من جميع الطلاب (${codes.length}) اختيار صفوفهم من جديد عند دخولهم القادم.\nسيتم أيضاً مسح أي صف حددته لهم يدوياً.\n\nهل أنت متأكد؟`)) return;
+        const now = Date.now();
+        codes.forEach(c => { delete students[c].grades; students[c].resetAt = now; });
+        refreshStudentsTable();
+        await syncWithGitHub();
+    }
+
+    function studentHasTerm(s, t) { return !Array.isArray(s.terms) || s.terms.includes(t); }
+
+    async function toggleStudentTerm(code, t) {
+        const s = students[code]; if (!s) return;
+        let terms = Array.isArray(s.terms) ? s.terms.slice() : ['1', '2'];
+        terms = terms.includes(t) ? terms.filter(x => x !== t) : terms.concat(t);
+        s.terms = terms.sort();
+        refreshStudentsTable();
+        await syncWithGitHub();
+    }
+
+    async function resetStudentGrade(code) {
+        const s = students[code]; if (!s) return;
+        if (!confirm(`إعادة ضبط صف الطالب "${s.name}"؟\nسيُطلب منه اختيار صفه من جديد عند دخوله القادم.`)) return;
+        delete s.grades;
+        s.resetAt = Date.now();
+        refreshStudentsTable();
+        await syncWithGitHub();
+    }
+
+    const PLAN_PRESETS = {
+        platform_monthly: { dueType:'اشتراك منصة شهري', amount:80, months:1, grace:0 },
+        platform_term:    { dueType:'اشتراك منصة للترم', amount:350, months:5, grace:0 },
+        group:            { dueType:'مصاريف مجموعة', amount:0, months:1, grace:3 }
+    };
+    function applyPlanPreset() {
+        const plan = document.getElementById('student-plan').value;
+        const pr = PLAN_PRESETS[plan]; if (!pr) return;
+        const gid = document.getElementById('student-group').value;
+        document.getElementById('student-due-amount').value =
+            plan === 'group' ? (GROUP_AMOUNTS[gid] || 240) : pr.amount;
+        document.getElementById('student-plan-months').value = pr.months;
+        document.getElementById('student-grace').value = pr.grace;
+    }
+    function studentExtraFromForm(old) {
+        const gid = document.getElementById('student-group').value;
+        const plan = document.getElementById('student-plan').value;
+        let amount = Number(document.getElementById('student-due-amount').value || 0);
+        if (!amount) amount = plan === 'group' ? (GROUP_AMOUNTS[gid] || 0) : PLAN_PRESETS[plan].amount;
+        return {
+            groupId: gid,
+            phone: document.getElementById('student-phone').value.trim(),
+            parentPhone: document.getElementById('student-parent-phone').value.trim(),
+            plan: plan,
+            planMonths: Math.max(1, Number(document.getElementById('student-plan-months').value || 1)),
+            studentType: plan === 'group' ? 'group' : 'platform',
+            dueType: PLAN_PRESETS[plan].dueType,
+            dueAmount: amount,
+            nextDueDate: document.getElementById('student-next-due').value || (old && old.nextDueDate) || '',
+            graceDays: Number(document.getElementById('student-grace').value || 0),
+            lastPaidAt: (old && old.lastPaidAt) || ''
+        };
+    }
+    function buildStudent(name, status, access, old) {
+        const o = Object.assign({ name: name, status: status, terms: access.terms }, studentExtraFromForm(old));
+        if (access.grades.length) o.grades = access.grades;
+        if (old && old.resetAt) o.resetAt = old.resetAt;
+        return o;
+    }
+    function fillStudentExtra(s) {
+        document.getElementById('student-group').value = s.groupId || '';
+        document.getElementById('student-phone').value = s.phone || '';
+        document.getElementById('student-parent-phone').value = s.parentPhone || '';
+        document.getElementById('student-plan').value = s.plan ||
+            (String(s.dueType||'').includes('ترم') ? 'platform_term' :
+             String(s.dueType||'').includes('منصة') ? 'platform_monthly' : 'group');
+        document.getElementById('student-plan-months').value = s.planMonths || 1;
+        document.getElementById('student-due-amount').value = s.dueAmount || '';
+        document.getElementById('student-next-due').value = s.nextDueDate || '';
+        document.getElementById('student-grace').value = (s.graceDays == null ? 0 : s.graceDays);
+    }
+
+    function refreshStudentsTable() {
+        renderTermSwitches();
+        renderStudentGradeBoxes();
+        const tbody = document.querySelector("#admin-students-table tbody");
+        tbody.innerHTML = "";
+        
+        const searchVal = document.getElementById('search-student-input') ? document.getElementById('search-student-input').value.trim().toLowerCase() : "";
+        let keys = Object.keys(students);
+
+        if (searchVal) {
+            keys = keys.filter(code => code.toLowerCase().includes(searchVal) || students[code].name.toLowerCase().includes(searchVal));
+        }
+
+        if(keys.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">لا يوجد طلاب مطابقين للبحث.</td></tr>`;
+            return;
+        }
+
+        keys.forEach((code, index) => {
+            const s = students[code];
+            const statusText = s.status === 'active' ? '🟢 نشط' : '🔴 اشتراك ملغي';
+            const toggleBtnText = s.status === 'active' ? 'حظر وإلغاء' : 'تفعيل الحساب';
+            const btnColor = s.status === 'active' ? 'background: #fef3c7; color: #d97706;' : 'background: #d1fae5; color: #059669;';
+
+            tbody.innerHTML += `
+                <tr>
+                    <td style="text-align: center; font-weight: 800; color: #64748b;">${index + 1}</td>
+                    <td><strong>${esc(s.name)}</strong></td>
+                    <td><code style="background:#f1f5f9; padding:4px 8px; border-radius:6px; font-family:monospace; font-weight:700;">${esc(code)}</code></td>
+                    <td style="font-size:0.85rem; font-weight:700;">${accessSummary(s)}</td>
+                    <td style="font-size:0.85rem; font-weight:700;">${esc(GROUP_LABELS[s.groupId]||'—')}<br><span style="color:#64748b">${s.nextDueDate ? ('استحقاق: '+esc(s.nextDueDate)+' — '+esc(s.dueAmount||0)+' ج') : 'بدون استحقاق'}</span></td>
+                    <td>${statusText}</td>
+                    <td>
+                        <button class="action-btn" style="${studentHasTerm(s,'1') ? 'background:#d1fae5; color:#059669;' : 'background:#e2e8f0; color:#64748b;'}" onclick="toggleStudentTerm('${code}','1')">الترم الأول ${studentHasTerm(s,'1') ? '✓' : '✗'}</button>
+                        <button class="action-btn" style="${studentHasTerm(s,'2') ? 'background:#d1fae5; color:#059669;' : 'background:#e2e8f0; color:#64748b;'}" onclick="toggleStudentTerm('${code}','2')">الترم الثاني ${studentHasTerm(s,'2') ? '✓' : '✗'}</button>
+                        <button class="action-btn" style="background:#ede9fe; color:#6d28d9;" onclick="resetStudentGrade('${code}')">إعادة ضبط الصف</button>
+                        <button class="action-btn btn-edit" onclick="editStudent('${code}')">تعديل</button>
+                        <button class="action-btn" style="${btnColor}" onclick="toggleStudentStatus('${code}')">${toggleBtnText}</button>
+                        <button class="action-btn btn-delete" onclick="deleteStudent('${code}')">حذف نهائي</button>
+                    </td>
+                </tr>`;
+        });
+    }
+
+    function editStudent(code) {
+        if(students[code]) {
+            editStudentOldCode = code;
+            document.getElementById('student-name').value = students[code].name;
+            document.getElementById('student-code').value = code;
+            setStudentAccessBoxes(students[code]);
+            fillStudentExtra(students[code]);
+            document.getElementById('save-student-btn').innerHTML = "☁️ حفظ تعديلات الطالب وتحديث السيرفر";
+            document.getElementById('student-name').focus();
+        }
+    }
+
+    async function addStudent() {
+        const name = document.getElementById('student-name').value.trim();
+        const code = document.getElementById('student-code').value.trim();
+        if(!name || !code) return alert("برجاء إدخال اسم الطالب والكود معاً!");
+        const access = getStudentAccess();
+        if(!access.terms.length) return alert("اختر ترماً واحداً على الأقل لهذا الطالب! 📅");
+
+        if(editStudentOldCode) {
+            const oldObjRef = students[editStudentOldCode];
+            const oldStatus = oldObjRef ? oldObjRef.status : 'active';
+            if (editStudentOldCode !== code) {
+                delete students[editStudentOldCode];
+            }
+            students[code] = buildStudent(name, oldStatus, access, oldObjRef);
+            editStudentOldCode = null;
+            document.getElementById('save-student-btn').innerHTML = "☁️ إضافة الطالب لقائمة المشتركين وتحديث السيرفر";
+        } else {
+            if(students[code]) {
+                if(!confirm("هذا الكود موجود مسبقاً! هل تريد تحديث بياناته؟")) return;
+            }
+            students[code] = buildStudent(name, 'active', access, students[code]);
+        }
+
+        document.getElementById('student-name').value = "";
+        document.getElementById('student-code').value = "";
+        clearStudentAccessBoxes();
+        refreshStudentsTable();
+        
+        await syncWithGitHub();
+    }
+
+    async function addBulkStudents() {
+        const text = document.getElementById('bulk-students-input').value.trim();
+        if(!text) return alert("الرجاء كتابة أو لصق أسماء الطلاب أولاً!");
+        const access = getStudentAccess();
+        if(!access.terms.length) return alert("اختر ترماً واحداً على الأقل!");
+
+        const lines = text.split('\n');
+        let count = 0;
+
+        lines.forEach(line => {
+            const parts = line.split(/[,،]/).map(p => p.trim());
+            if(parts[0]) {
+                const name = parts[0];
+                let code = parts[1] || `Mo_${Math.floor(100000 + Math.random() * 900000)}`;
+                students[code] = buildStudent(name, 'active', access, null);
+                count++;
+            }
+        });
+
+        document.getElementById('bulk-students-input').value = "";
+        refreshStudentsTable();
+        alert(`تمت إضافة وتجهيز ${count} طالب بنجاح! جاري المزامنة...`);
+        await syncWithGitHub();
+    }
+
+    async function toggleStudentStatus(code) {
+        if(students[code]) {
+            students[code].status = students[code].status === 'active' ? 'expired' : 'active';
+            refreshStudentsTable();
+            await syncWithGitHub();
+        }
+    }
+
+    async function deleteStudent(code) {
+        if(confirm("هل أنت متأكد من حذف هذا الطالب تماماً من السيرفر؟")) {
+            delete students[code];
+            refreshStudentsTable();
+            await syncWithGitHub();
+        }
+    }
+
+    async function saveLesson() {
+        const grade = document.getElementById('lesson-grade').value;
+        const term = document.getElementById('lesson-term') ? document.getElementById('lesson-term').value : "1";
+        const branch = document.getElementById('lesson-branch').value;
+        const title = document.getElementById('title').value.trim();
+        const img = document.getElementById('img').value.trim();
+        const url_expl = document.getElementById('url_expl').value.trim();
+        const url_notes = document.getElementById('url_notes').value.trim(); 
+        const url_work = document.getElementById('url_work').value.trim();
+        const url_sol = document.getElementById('url_sol').value.trim();
+        const url_exam = document.getElementById('url_exam').value.trim();
+        const url_essay = document.getElementById('url_essay').value.trim(); 
+        const duration = document.getElementById('duration').value.trim();
+
+        if(!title) return alert("عنوان الدرس مطلوب!");
+
+        const lessonId = (editIndex > -1 && lessons[editIndex].id) ? lessons[editIndex].id
+            : 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+        const data = { id: lessonId, grade, term, branch, title, img, duration, url_expl, url_notes, url_work, url_sol, url_exam, url_essay };
+        const addedDate = (editIndex > -1) ? lessons[editIndex].added : new Date().toISOString().slice(0, 10);
+        if (addedDate) data.added = addedDate;
+
+        if(editIndex > -1) {
+            lessons[editIndex] = data;
+            editIndex = -1;
+            document.getElementById('save-btn').innerHTML = "☁️ اعتماد وحفظ الدرس ورفعه للمنصة فوراً";
+        } else {
+            lessons.push(data);
+        }
+
+        ['title','img','duration','url_expl','url_notes','url_work','url_sol','url_exam','url_essay'].forEach(id=>{const el=document.getElementById(id); if(el) el.value='';});
+        const searchInput = document.getElementById('search-lesson-input');
+        if(searchInput) searchInput.value = "";
+        refreshAdminTable();
+        
+        await syncWithGitHub();
+    }
+
+    function editLesson(idx) {
+        editIndex = idx;
+        const l = lessons[idx];
+        document.getElementById('lesson-grade').value = l.grade;
+        if(document.getElementById('lesson-term')) document.getElementById('lesson-term').value = l.term || "1";
+        document.getElementById('lesson-branch').value = l.branch;
+        document.getElementById('title').value = l.title;
+        document.getElementById('img').value = l.img || "";
+        document.getElementById('duration').value = l.duration || "";
+        document.getElementById('url_expl').value = l.url_expl || "";
+        document.getElementById('url_notes').value = l.url_notes || ""; 
+        document.getElementById('url_work').value = l.url_work || "";
+        document.getElementById('url_sol').value = l.url_sol || "";
+        document.getElementById('url_exam').value = l.url_exam || "";
+        document.getElementById('url_essay').value = l.url_essay || ""; 
+        
+        const searchInput = document.getElementById('search-lesson-input');
+        if(searchInput) searchInput.value = l.title;
+
+        document.getElementById('save-btn').innerHTML = "☁️ تحديث بيانات الدرس ورفعها للسيرفر";
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteLesson(idx) {
+        if(confirm("هل أنت متأكد من حذف هذا الدرس نهائياً؟")) {
+            lessons.splice(idx, 1);
+            refreshAdminTable();
+            await syncWithGitHub();
+        }
+    }
+
+    function loadGradeToConfigForm() {
+        const id = document.getElementById('edit-grade-select').value;
+        const config = gradesConfig.find(g => g.id === id);
+        if(config) {
+            document.getElementById('grade-title-input').value = config.title;
+            document.getElementById('grade-desc-input').value = config.desc;
+            document.getElementById('grade-img-input').value = config.img;
+        }
+    }
+
+    async function updateGradeCardConfig() {
+        const id = document.getElementById('edit-grade-select').value;
+        const config = gradesConfig.find(g => g.id === id);
+        if(config) {
+            config.title = document.getElementById('grade-title-input').value;
+            config.desc = document.getElementById('grade-desc-input').value;
+            config.img = document.getElementById('grade-img-input').value;
+            await syncWithGitHub();
+        }
+    }
+    function renderPhase1Note(){
+        const el=document.getElementById('secure-mode-note'); if(!el) return;
+        el.innerHTML = secureMode
+            ? '🟢 الوضع الآمن شغال: الطلاب والدفع والحضور في السيرفر الخاص، وdata.json العام من غير أكواد وروابط الدروس.'
+            : '🟡 الوضع القديم: لسه PLATFORM_API_URL فاضي أو مفتاح الأدمن مش مدخل، فالدفع والحضور مش مفعّلين والبيانات لسه في data.json.';
+    }
+    function renderPendingPayments(){
+        const el=document.getElementById('pending-payments'); if(!el) return;
+        if(!secureMode){ el.innerHTML='فعّل الوضع الآمن الأول.'; return; }
+        if(!pendingPayments.length){ el.innerHTML='مفيش إيصالات مستنية مراجعة ✅'; return; }
+        el.innerHTML=pendingPayments.map(p=>`
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:10px">
+                <strong>${esc(p.name)}</strong><span>(${esc(p.code)})</span>
+                <span>${esc(p.type)} — ${esc(p.amount)} جنيه</span><span style="color:#64748b">${esc(p.createdAt)}</span>
+                <a class="action-btn btn-edit" target="_blank" href="${esc(p.receiptUrl)}">👁️ الإيصال</a>
+                <button class="action-btn" style="background:#d1fae5;color:#059669" onclick="reviewPayment('${esc(p.id)}','approve')">✅ اعتماد وتمديد الاشتراك</button>
+                <button class="action-btn btn-delete" onclick="reviewPayment('${esc(p.id)}','reject')">رفض</button>
+            </div>`).join('');
+    }
+    async function reviewPayment(id,decision){
+        if(decision==='approve' && !confirm('اعتماد الدفع وتمديد الاشتراك حسب خطة الطالب وتفعيله؟')) return;
+        const note = decision==='reject' ? (prompt('سبب الرفض (اختياري):')||'') : '';
+        const r=await apiCall({action:'adminReviewPayment',adminKey:ADMIN_KEY,paymentId:id,decision,note});
+        if(r.ok){ alert(decision==='approve' ? ('✅ تم الاعتماد، الاستحقاق الجديد: '+r.newDueDate) : 'تم الرفض'); refreshPhase1(); }
+        else alert('❌ '+(r.error||'حصلت مشكلة'));
+    }
+    function renderDueList(){
+        const el=document.getElementById('due-list'); if(!el) return;
+        const today=new Date(); today.setHours(0,0,0,0);
+        const list=Object.keys(students).map(code=>({code,s:students[code]}))
+            .filter(x=>x.s.nextDueDate && x.s.status==='active')
+            .map(x=>({code:x.code,s:x.s,days:Math.round((new Date(x.s.nextDueDate+'T00:00:00')-today)/86400000)}))
+            .filter(x=>x.days<=7).sort((a,b)=>a.days-b.days);
+        if(!list.length){ el.innerHTML='مفيش حد قرب معاد دفعه خلال ٧ أيام ✅'; return; }
+        el.innerHTML=list.map(x=>{
+            const msg=`السلام عليكم، تذكير بموعد دفع ${x.s.dueType||'المستحق'} للطالب ${x.s.name}: ${x.s.dueAmount||''} جنيه، تاريخ الاستحقاق ${x.s.nextDueDate}. تقدر تدفع من المنصة وترفع الإيصال. شكراً لكم — مستر أحمد جابر`;
+            const wa=waLink(x.s.parentPhone||x.s.phone,msg);
+            return `<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-bottom:8px">
+                <strong>${esc(x.s.name)}</strong><span>${esc(x.s.dueAmount||0)} جنيه — ${esc(x.s.nextDueDate)} (${x.days<0?'متأخر '+Math.abs(x.days)+' يوم':'باقي '+x.days+' يوم'})</span>
+                ${wa?`<a class="action-btn" style="background:#d1fae5;color:#059669;text-decoration:none" target="_blank" href="${wa}">💬 تذكير واتساب</a>`:'<span style="color:#b91c1c">مفيش رقم واتساب مسجل</span>'}
+            </div>`;
+        }).join('');
+    }
+    async function refreshPhase1(){
+        if(!secureMode){ renderPhase1Note(); return; }
+        const st=await apiCall({action:'adminGetState',adminKey:ADMIN_KEY});
+        if(st.ok){
+            pendingPayments=st.payments||[];
+            if(st.students) students=st.students;
+            refreshStudentsTable(); renderPendingPayments(); renderDueList(); renderPhase1Note();
+        }
+    }
+    async function openAttendanceSession(){
+        if(!secureMode){ alert('فعّل الوضع الآمن الأول بمفتاح الأدمن.'); return; }
+        const groupId=document.getElementById('att-group').value;
+        const date=document.getElementById('att-date').value;
+        const meetLink=document.getElementById('att-meet-link').value.trim();
+        if(!meetLink) return alert('الصق لينك حصة Google Meet الأول');
+        if(!/^https:\/\/meet\.google\.com\//.test(meetLink)) return alert('اللينك لازم يكون لينك Google Meet');
+        const r=await apiCall({action:'adminOpenSession',adminKey:ADMIN_KEY,groupId,date,meetLink});
+        if(r.ok){
+            document.getElementById('att-session-code').innerHTML=
+                `🎥 حصة ${esc(r.groupLabel)} بدأت<br><span style="font-size:.95rem">زرار «دخول الحصة الآن» ظهر عند طلاب المجموعة في المنصة، وضغطة واحدة تسجل حضورهم وتفتح الميت. ابعت لهم واتساب تنبيه بس: «الحصة بدأت، ادخلوا من المنصة» من غير اللينك.</span>`;
+            loadAttendance();
+        } else alert('❌ '+(r.error==='bad_meet_link'?'اللينك مش لينك Google Meet صحيح':(r.error||'حصلت مشكلة')));
+    }
+    async function loadAttendance(){
+        if(!secureMode){ alert('فعّل الوضع الآمن الأول بمفتاح الأدمن.'); return; }
+        const groupId=document.getElementById('att-group').value;
+        const date=document.getElementById('att-date').value;
+        const r=await apiCall({action:'adminAttendance',adminKey:ADMIN_KEY,groupId,date});
+        const el=document.getElementById('att-list');
+        if(!r.ok){ el.innerHTML='❌ '+(r.error||''); return; }
+        const present=r.present.map(a=>`<div>✅ ${esc(a.name)} <span style="color:#64748b">${esc(a.createdAt)}${a.minutesAfterStart!==''&&a.minutesAfterStart!=null?' — بعد البدء بـ '+esc(a.minutesAfterStart)+' دقيقة':''}</span></div>`).join('');
+        const absent=r.absent.map(a=>{
+            const wa=waLink(a.parentPhone||a.phone,`السلام عليكم، الطالب ${a.name} لم يسجل حضور حصة اليوم (${r.date}) على منصة المؤسس. للمتابعة تواصلوا مع مستر أحمد جابر.`);
+            return `<div>❌ ${esc(a.name)} ${wa?`<a target="_blank" href="${wa}">💬 إبلاغ ولي الأمر</a>`:''}</div>`;
+        }).join('');
+        el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;line-height:2">
+            <div><strong>الحاضرون (${r.present.length})</strong>${present||'<div>لسه مفيش حد سجل</div>'}</div>
+            <div><strong>الغائبون (${r.absent.length})</strong>${absent||'<div>الكل حاضر 🎉</div>'}</div></div>`;
+    }
+    async function refreshSummarySheet(){
+        if(!secureMode){ alert('فعّل الوضع الآمن الأول بمفتاح الأدمن.'); return; }
+        const r=await apiCall({action:'adminRefreshSummary',adminKey:ADMIN_KEY});
+        alert(r.ok ? '✅ اتحدث شيت «ملخص_الطلاب» في نفس ملف الشيت: حضور الشهر والإجمالي ومرات الدفع وآخر دفع والإجمالي وحالة الاشتراك وتاريخ الدفع القادم.' : '❌ '+(r.error||'حصلت مشكلة'));
+    }
+    async function importFromSheet(){
+        const text=document.getElementById('import-sheet-input').value.trim();
+        if(!text) return alert('الصق صفوف الطلاب المنسوخة من الشيت الأول');
+        const access=getStudentAccess();
+        if(!access.terms.length) return alert('اختر ترماً واحداً على الأقل فوق الأول');
+        const toYmd=v=>{const m=String(v||'').trim().match(/(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
+            return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):'';};
+        let count=0, skipped=0;
+        text.split('\n').forEach(line=>{
+            const cols=line.split('\t').map(c=>c.trim());
+            if(cols.length<2 || cols[0].includes('كود الطالب')) { if(line.trim()) skipped++; return; }
+            const code=cols[0], name=cols[1];
+            if(!code||!name){ skipped++; return; }
+            const amount=Number(String(cols[5]||'').replace(/[^0-9.]/g,''))||0;
+            const plan=amount===80?'platform_monthly':amount===350?'platform_term':'group';
+            const old=students[code]||{};
+            const st=Object.assign({},old,{
+                name:name, status:old.status||'active', terms:access.terms,
+                groupId:document.getElementById('student-group').value||old.groupId||'',
+                plan:plan, planMonths:plan==='platform_term'?5:1, studentType:'group',
+                dueType:PLAN_PRESETS[plan].dueType,
+                dueAmount:amount||PLAN_PRESETS[plan].amount||GROUP_AMOUNTS[document.getElementById('student-group').value]||240,
+                nextDueDate:toYmd(cols[9])||toYmd(cols[8])||old.nextDueDate||'',
+                lastPaidAt:toYmd(cols[4])||old.lastPaidAt||'',
+                graceDays:plan==='group'?3:0,
+                phone:old.phone||'', parentPhone:old.parentPhone||''
+            });
+            if(access.grades.length) st.grades=access.grades;
+            students[code]=st; count++;
+        });
+        if(!count) return alert('ما لقيناش صفوف صالحة. اتأكد إنك ناسخ من الشيت نفسه.');
+        document.getElementById('import-sheet-input').value='';
+        refreshStudentsTable(); renderDueList();
+        await syncWithGitHub();
+        alert('✅ تم استيراد '+count+' طالب بأكوادهم الحالية'+(skipped?' (وتخطينا '+skipped+' صف)':'')+'. راجع تواريخ الدفع القادمة من قائمة الطلاب.');
+    }
+</script>
+</body>
+</html>
