@@ -323,7 +323,8 @@
             <div class="admin-header"><h2>💳 الدفع الشهري والحضور</h2>
             <button class="btn" style="background:#0284c7;padding:8px 15px;font-size:.85rem" onclick="refreshPhase1()">🔄 تحديث</button>
             <button class="btn" style="background:#059669;padding:8px 15px;font-size:.85rem" onclick="refreshSummarySheet()">📊 تحديث شيت ملخص الطلاب</button>
-            <button class="btn" style="background:#7c3aed;padding:8px 15px;font-size:.85rem" onclick="syncWithGitHub()">🛡️ نشر الكتالوج العام الآمن</button></div>
+            <button class="btn" style="background:#7c3aed;padding:8px 15px;font-size:.85rem" onclick="syncWithGitHub()">🛡️ نشر الكتالوج العام الآمن</button>
+            <button class="btn" style="background:#dc2626;padding:8px 15px;font-size:.85rem" onclick="resetStudentsData()">🧹 تصفير بيانات الطلاب (بداية نظيفة)</button></div>
             <div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:14px;padding:14px;margin-bottom:16px">
               <div style="font-weight:900;margin-bottom:8px">⚙️ ضبط جماعي للطلاب المرحّلين من غير تاريخ دفع</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -1263,6 +1264,17 @@
         el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;line-height:2">
             <div><strong>الحاضرون (${r.present.length})</strong>${present||'<div>لسه مفيش حد سجل</div>'}</div>
             <div><strong>الغائبون (${r.absent.length})</strong>${absent||'<div>الكل حاضر 🎉</div>'}</div></div>`;
+    }
+    async function resetStudentsData(){
+        if(!secureMode){ alert('فعّل الوضع الآمن الأول بمفتاح الأدمن.'); return; }
+        if(!confirm('هنمسح كل الطلاب والمدفوعات والحضور من الشيت الخاص، والدروس هتفضل زي ما هي. متأكد؟')) return;
+        if(!confirm('تأكيد أخير: المسح ده مش هيتراجع عنه. نكمل؟')) return;
+        const r=await apiCall({action:'adminResetStudents',adminKey:ADMIN_KEY});
+        if(!r.ok){ alert('❌ '+(r.error||'حصلت مشكلة')); return; }
+        students={}; pendingPayments=[];
+        refreshStudentsTable(); renderPendingPayments(); renderDueList();
+        await syncWithGitHub();
+        alert('✅ اتصفرت بيانات الطلاب، والكتالوج العام بقى دروس بس من غير أكواد.');
     }
     async function bulkSetPlan(){
         if(!secureMode){ alert('فعّل الوضع الآمن الأول بمفتاح الأدمن.'); return; }
