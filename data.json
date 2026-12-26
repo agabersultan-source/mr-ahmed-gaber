@@ -1,3292 +1,1181 @@
 {
   "lessons": [
     {
+      "id": "lmy4j81c6ofgsll",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 1: قابلية القسمة",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/Js70YXwH2wE?si=8fduB2l8ITd86dAf",
-      "url_notes": "https://drive.google.com/file/d/1Mmy15woScVLP-1DVwev5cKrRVGXwK17W/view?usp=sharing",
-      "url_work": "",
-      "url_sol": "https://youtu.be/0hx8Cv9-RQk?si=zW8QkfXBeO-3ZUdA",
-      "url_exam": "exams6/kabeliat_alkesma.html",
-      "url_essay": ""
+      "added": "",
+      "url_expl": "https://youtu.be/Js70YXwH2wE?si=8fduB2l8ITd86dAf"
     },
     {
+      "id": "lmy4j81c6ghnowc",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 2:تحليل العدد إلى عوامله الأولية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/BkjlYWiA8K8?si=WmbGVwmPlgzvMAQL",
-      "url_notes": "https://drive.google.com/file/d/1RqQKSIiT5ajQtnaEb6HVKQGsvxPaA-MN/view?usp=sharing",
-      "url_work": "",
-      "url_sol": "https://youtu.be/w9AuuDcprbk",
-      "url_exam": "exams6/tahlel_aladd_ela_awamiloh_alawalia.html",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c6ipwpth",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 3: كتابة تعبيرات عددية باستخدام ع.م.أ",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/0w6qE2gEbSc?si=REUBFL318sAqvADs",
-      "url_notes": "https://drive.google.com/file/d/1g4GzgeSNoiTmKaXN5e9DQ7C8RIYlHI-x/view?usp=sharing",
-      "url_work": "",
-      "url_sol": "https://youtu.be/zDOONEo64mc",
-      "url_exam": "exams6/ketabet_taberat_adadia.html",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c6elg1z3",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 4: تحليل المضاعف المشترك الأصغر",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/sZRtzaiqIII",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/MJkxKaANk-4",
-      "url_exam": "exams6/tahlil_aalmodaaf_almoshtak_alasgr.html",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c65ekfaw",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 1 و 2 : استخدام خط الاعداد لوصف البيانات",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/gbj4KpUAPnI?si=LgVc34AGF0bsm2rk",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/Vqmr8-W2Klk?si=xO10ROwFN7DP2o1G",
-      "url_exam": "exams6/ala3dad_alsa7i7a.html",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c6cqwfxp",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 3: تحليل الاعداد النسبية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/m8fPW9AwAdc",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/m8fPW9AwAdc",
-      "url_exam": "exams6/ala3dad_alnisbia.html",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c6oohknc",
       "grade": "1_prep",
       "term": "1",
       "branch": "جبر",
       "title": "التناسب",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/XsCELZcVo-g?si=ZkLGeHYjdnH-ho7y",
-      "url_notes": "https://drive.google.com/file/d/1pbSXIEpEkckflaVkAKFqxQNVHVJHO8l6/view?usp=sharing",
-      "url_work": "https://drive.google.com/file/d/1pbSXIEpEkckflaVkAKFqxQNVHVJHO8l6/view?usp=sharing",
-      "url_sol": "https://youtu.be/fW6Gci-YyEc",
-      "url_exam": "exams1/1tanasob.html",
-      "url_essay": "https://drive.google.com/file/d/1qJgju9BrR9me71kjoI3mrUYEQlSXU35V/view?usp=sharing"
+      "added": "",
+      "url_expl": "https://youtu.be/XsCELZcVo-g?si=ZkLGeHYjdnH-ho7y"
     },
     {
+      "id": "lmy4j81c63nd370",
       "grade": "1_prep",
       "term": "1",
       "branch": "جبر",
       "title": "مقياس الرسم",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/VCLGRACneMI?si=DiAA87IlJw0EkdbA",
-      "url_notes": "https://drive.google.com/file/d/1Pbr8So_wZmNXc7YgXN2I6zfPJ2mKtn9G/view?usp=sharing",
-      "url_work": "https://drive.google.com/file/d/1Pbr8So_wZmNXc7YgXN2I6zfPJ2mKtn9G/view?usp=sharing",
-      "url_sol": "https://youtu.be/0neIdJETsRQ",
-      "url_exam": "exams1/2mekyas-rasm.html",
-      "url_essay": "https://drive.google.com/file/d/162mn4HcFnRVT229ICAHOOzrszD77au7H/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c6jq76gl",
       "grade": "1_prep",
       "term": "1",
       "branch": "جبر",
       "title": "التقسيم التناسبي",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/kOgsPPLMZlQ?si=YGPaVZ640Xu8JPye",
-      "url_notes": "https://drive.google.com/file/d/1pbSXIEpEkckflaVkAKFqxQNVHVJHO8l6/view?usp=sharing",
-      "url_work": "https://drive.google.com/file/d/1BOhOlbmoRsE_fkjDD-F07AQmBjb4KU1L/view?usp=sharing",
-      "url_sol": "https://youtu.be/cNTynXNK_VU",
-      "url_exam": "exams1/3exam-altaqseem-altanasobi.html",
-      "url_essay": "https://drive.google.com/file/d/1H8l-W7FERf68HG7KSOaklWcre9FsEm60/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c6lec84m",
       "grade": "1_prep",
       "term": "1",
       "branch": "جبر",
       "title": "النسبة المئوية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/44nPFBY-9rI?si=gjO0Wx1Vj4zdxWCK",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/GB3ELlNtc54",
-      "url_exam": "exams1/4exam-alnisba-almeawya.html",
-      "url_essay": "https://drive.google.com/file/d/1RJOtNF5c_QDifwWTZrzGL88BW3HL4RRL/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c69u5fhv",
       "grade": "1_prep",
       "term": "1",
       "branch": "جبر",
       "title": "المجموعات والعمليات عليها",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/NKSReA7n1s8?si=LXuIcXl8yK3glj91",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/8rw_hdQeIXE",
-      "url_exam": "exams1/5Almagmou3at.html",
-      "url_essay": "https://drive.google.com/file/d/1xlCgh4UHpTRpxjkrSK_vtefL3yuA6txY/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c66ugt3n",
       "grade": "2_prep",
       "term": "1",
       "branch": "جبر",
       "title": "الاعداد الحقيقية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/XwmnCj_WR9Q?si=QJ5TN6W1gGba5lPn",
-      "url_notes": "https://drive.google.com/file/d/1L7mpdXN4cKRT_2pFXjIuVp9nvynEgicq/view?usp=sharing",
-      "url_work": "",
-      "url_sol": "https://youtu.be/3CKD4-7fwvg",
-      "url_exam": "exams2/aladad_alhakikia.html",
-      "url_essay": "https://drive.google.com/file/d/1VFPon_wHV_pIubdBlvlcJia3s7H-oGac/view?usp=sharing"
+      "added": "",
+      "url_expl": "https://youtu.be/XwmnCj_WR9Q?si=QJ5TN6W1gGba5lPn"
     },
     {
+      "id": "lmy4j81c6alegf0",
       "grade": "2_prep",
       "term": "1",
       "branch": "جبر",
       "title": "الفترات والعمليات عليها",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/uESO1_3K3kw?si=r9YhGmVOYcszgdz3",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/sB_CR8MYwn0",
-      "url_exam": "exams2/alftarat.html",
-      "url_essay": "https://drive.google.com/file/d/1SaXptzO2eNcGoWw9gQQ7A-pLjYkcdP3q/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c69wirj6",
       "grade": "2_prep",
       "term": "1",
       "branch": "جبر",
       "title": "العمليات على الاعداد الحقيقية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/BFmXcH3ctu8",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/x-uI_H4oHCo",
-      "url_exam": "exams2/El3amalyat_3ala_ElA3dad_El7aqiqya.html",
-      "url_essay": "https://drive.google.com/file/d/1Nifp1O0-SrVI9r9yGw3ugIgH2dbLF2fl/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c6jqib53",
       "grade": "2_prep",
       "term": "1",
       "branch": "جبر",
       "title": "قوانين الجذور الربيعية والتكعيبية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/8lBcHh0iTms?si=UrRlaSF6wyoLy4mc",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/GBV0J2na038",
-      "url_exam": "exams2/kwanin_algzoor.html",
-      "url_essay": "https://drive.google.com/file/d/1dEfBZfVFf3L7iRpPcRyI9LEuqEJzIhMH/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c676inap",
       "grade": "2_prep",
       "term": "1",
       "branch": "جبر",
       "title": "العمليات على الجذور التربيعية والتكعيبة |الجزء الثاني|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/ygenLayBZHI?si=NUYUdrk2bRv-iifa",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams2/4kwanin_algzoor.html",
-      "url_essay": "https://drive.google.com/file/d/1dEfBZfVFf3L7iRpPcRyI9LEuqEJzIhMH/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c6nx9my9",
       "grade": "3_prep",
       "term": "1",
       "branch": "جبر",
       "title": "قوى القوى",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/H-Q7-h0_apI?si=yBH_qWJlcw-i8oQ0",
-      "url_notes": "https://drive.google.com/file/d/17jGATomgcFJiUHVzwvQ_w3Qzsm2ZJvNg/view?usp=sharing",
-      "url_work": "https://drive.google.com/file/d/1GnVorpu39TWx-B3dClWVfKX_113YAsYK/view?usp=sharing",
-      "url_sol": "https://youtu.be/XF9wTNNhz4E",
-      "url_exam": "exams3/1kiwa_alkiwa.html",
-      "url_essay": "https://drive.google.com/file/d/1PulvZgvKaJiFXiKte3oopl1-VCZHlWQk/view?usp=sharing"
+      "added": "",
+      "url_expl": "https://youtu.be/H-Q7-h0_apI?si=yBH_qWJlcw-i8oQ0"
     },
     {
+      "id": "lmy4j81c6sau0nb",
       "grade": "3_prep",
       "term": "1",
       "branch": "جبر",
       "title": "المعادلات الاسية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/HKRlDwkZeug",
-      "url_notes": "https://drive.google.com/file/d/1uHoy_GAqX1llmZxhsZeGVSt_It-X7NE_/view?usp=sharing",
-      "url_work": "https://drive.google.com/file/d/1pNeDMxO_lJ725NKdw1xvDiK3ekqBeAm4/view?usp=sharing",
-      "url_sol": "https://youtu.be/b-rLcGvQpMY",
-      "url_exam": "exams3/2alm3adalat_alosia.html",
-      "url_essay": "https://drive.google.com/file/d/1EioKSoU0Vwc6aQBgRCDf6IuM7lh-ENMg/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c67of3u7",
       "grade": "3_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "مراجعة الوحدة الأولى",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/8sZKV2iiIEw",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/DHLswjgBcDw?si=RRnNG-XTtto4Z0wB",
-      "url_exam": "exams3/morag3t_alwehda_alola.html",
-      "url_essay": "https://drive.google.com/file/d/1dpfGaZVRsPOQPw-DPVEo1okAc31ZM4-D/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c6ddldec",
       "grade": "3_prep",
       "term": "1",
       "branch": "جبر",
       "title": "الدالة التربيعية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/BMGSU9uHm1c?si=yvRZYdUPwZxJfGD5",
-      "url_notes": "https://drive.google.com/file/d/1uywguWVkHEUqfEqltJuUyIRorLGonPtq/view?usp=sharing",
-      "url_work": "https://drive.google.com/file/d/1YO9Scm7qkiFXCCis0BcT2lABFU-dyuII/view?usp=sharing",
-      "url_sol": "https://youtu.be/q9z01HeaT1A",
-      "url_exam": "exams3/3_aldalla_altrbi3ia.html",
-      "url_essay": "https://drive.google.com/file/d/1gfI20uwXttwIfAliOwtREh3cy3mV1_4W/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c63pj6tu",
       "grade": "3_prep",
       "term": "1",
       "branch": "جبر",
       "title": "مجموعة اصفار الدالة كثيرة الحدود",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/jK-sFK8xApY",
-      "url_notes": "https://drive.google.com/file/d/1JCH6KCCu1SX13sj2RZDeXV83HSjEwLRQ/view?usp=sharing",
-      "url_work": "https://drive.google.com/file/d/1sMYmfCuIJCt5G00x7ApbE2qMbP7i467l/view?usp=sharing",
-      "url_sol": "https://youtu.be/AvQVeHppBP8",
-      "url_exam": "exams3/5asfar_aldala.html",
-      "url_essay": "https://drive.google.com/file/d/1gcKMt-TPr3o6yJL6ib09yTFTzVUyrK25/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c6xfiqkf",
       "grade": "3_prep",
       "term": "1",
       "branch": "جبر",
       "title": "دوال الكسور الجبرية النسبية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/mnDwtc7K-xA?si=QgiWNLPuUB8nFV_V",
-      "url_notes": "https://drive.google.com/file/d/1OBWIiZsQyMmGHo3Ce0LR1QsZiuS9BGxV/view?usp=sharing",
-      "url_work": "https://drive.google.com/file/d/1sYl-jZzj6PH6EoYaHlrWAt7LL4iLeztW/view?usp=sharing",
-      "url_sol": "https://youtu.be/fR9Jph3XpsI",
-      "url_exam": "exams3/6dalet_alkasr_algabree.html",
-      "url_essay": "https://drive.google.com/file/d/1AtYWl-V_FwmX3F9O9MDFqyNLZYFMitHT/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c6j726yu",
       "grade": "3_prep",
       "term": "1",
       "branch": "جبر",
       "title": "المجال المشترك وتساوي كسرين",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/zv0txQUWvwk",
-      "url_notes": "https://drive.google.com/file/d/1GcjnwFpTtoSngWo9WDXG9yJHRl5ak7W6/view?usp=sharing",
-      "url_work": "https://drive.google.com/file/d/1XvPRpq_24OD-DExdJy4VipGUjSXWw7OG/view?usp=sharing",
-      "url_sol": "https://youtu.be/b4jiDIJkmI8",
-      "url_exam": "exams3/7almgal_almoshtrk.html",
-      "url_essay": "https://drive.google.com/file/d/1aSbyZ-fRgINh2OGcKVv7egrCKIP8kaRC/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c6v4gtcb",
       "grade": "3_prep",
       "term": "1",
       "branch": "جبر",
       "title": "العمليات على الكسور الجبرية (الجزء الأول)",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/H8pKPvwbAwY",
-      "url_notes": "https://drive.google.com/file/d/1LBh8s8DyEKqXhk490688q1PBWb-w4_FP/view?usp=sharing",
-      "url_work": "https://drive.google.com/file/d/1LQDUijJUi-rFvhgp9J9DLIMT9so3BvLI/view?usp=sharing",
-      "url_sol": "https://youtu.be/eXJru5FMs-c",
-      "url_exam": "exams3/8gam3_wa_tarh_alksor.html",
-      "url_essay": "https://drive.google.com/file/d/1krTCiyqNyxLQX57urLhG6beDU33TzmG_/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c6gaoyrh",
       "grade": "3_prep",
       "term": "1",
       "branch": "جبر",
       "title": "العمليات على الكسور الجبرية (الجزء الثاني))",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/xXxKOLi0bLk?si=8SsrmFP8TO7iqcbE",
-      "url_notes": "https://drive.google.com/file/d/1xJibiSt_Lk5g2dN41f8YXBy2qhtZrlnf/view?usp=sharing",
-      "url_work": "https://drive.google.com/file/d/1UDozvQLEfXXB4_55gHaYaVc1AeoeZzfX/view?usp=sharing",
-      "url_sol": "https://youtu.be/ylBMlOtG7tU",
-      "url_exam": "exams3/9darb_wa_ksmet_alksor.html",
-      "url_essay": "https://drive.google.com/file/d/1krTCiyqNyxLQX57urLhG6beDU33TzmG_/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c64uertb",
       "grade": "3_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "مراجعة الوحدة الثانية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/RdTZIM5KYmY?si=Yhp5N7lbmIZ_WwBn",
-      "url_notes": "",
-      "url_work": "exams3H/gemini-code-1790757605777.html",
-      "url_sol": "https://youtu.be/w5ychUIHDN4",
-      "url_exam": "exams3H/gemini-code-1790757605777.html",
-      "url_essay": "https://drive.google.com/file/d/1Phzz22j86B-xyzeG-sXOgzpmk8rxG8e9/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c62a6235",
       "grade": "3_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "تشابه المضلعات",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/JoONLx8jr3M",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/l6NLiFYKxPo",
-      "url_exam": "exams3/morag3t_alwehda_2.html",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c6t42xv0",
       "grade": "3_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "تشابه المثلثات",
       "img": "",
       "duration": "",
-      "url_expl": "https://www.youtube.com/watch?v=3mzHJdNCi5c&lc=UgzV_vEyDC0QTbH3fo54AaABAg",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/Q8-739W6LPk",
-      "url_exam": "exams3H/gemini-code-1790756788224.html",
-      "url_essay": "https://drive.google.com/file/d/1lrs6GVIcS95kZKZ1K7gatQdvohrt2MEl/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c6lqb438",
       "grade": "3_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "التمدد",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/aZWYvWquh38",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/DzqGGY44yaQ",
-      "url_exam": "exams3H/gemini-code-1790756961374.html",
-      "url_essay": "https://drive.google.com/file/d/1afwyIt4trzkMze-G3QTil-VWOqJfNFTw/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c6jukajo",
       "grade": "3_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "النسب المثلثية للزاوية الحادة",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/t7hSLi_37bM",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/QwzYUrWfd94",
-      "url_exam": "exams3H/gemini-code-1790757181945.html",
-      "url_essay": "https://drive.google.com/file/d/1fqCFiMdXXcoyvQdBYNf0AFWoXpjwQCWZ/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c60mk92q",
       "grade": "3_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "النسب المثلثية لبعض الزوايا الخاصة",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/ccutXbE1bkY?si=-O7blulOFfRACm4B",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/dIJwoDEIOdQ",
-      "url_exam": "exams3H/gemini-code-1790757391508.html",
-      "url_essay": "https://drive.google.com/file/d/1BzinZxjEkCW2Ixy31gh-arM-bMZwHfRU/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c698kpzl",
       "grade": "3_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "العلاقة بين ميلي مستقيمين(الجزء الأول)",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/Sv5gGA0U3dg",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/IGaxZ5smZvA",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c6s2n16x",
       "grade": "3_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "العلاقة بين ميلي مستقيمين(الجزء الثاني))",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/tiJlOAYtNFQ?si=MNzkDXdc_gxhcdDC",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/IGaxZ5smZvA",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1_wM2-Q-tqwsPFMUde5Ky1VfLWaAq_z5d/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c6tn4miv",
       "grade": "3_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "معادلة الخط المستقيم |الجزء الاول|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/qaNRBVAntDQ?si=xKx28FJjgCNN3Zk4",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/GKy1JWgmbDc",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1vFFk5WYGaoSt9b8bvch22AaOOA9DZbIA/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c6llrzyh",
       "grade": "3_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "معادلة الحط المستقيم - الجزء الثاني",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/mySSP9l7hRs?si=jecWVC5l1WbOxrPL",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/-IOr4Kr1sAc",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7ctno6t",
       "grade": "3_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "مراجعة الهندسة",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/RbJQGQexVQI?si=dl9NjgyKQXyHGH4t",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/sQCFrNjy-rY?si=BPG9RlKp_xg3uxv0",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c78d9pvc",
       "grade": "3_prep",
       "term": "1",
       "branch": "إحصاء",
       "title": "مقاييس التشتت – الجزء الأول: المدى والمدى الربيعي |",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/7OYFNqL_E5w",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/yEYDS1vFFyA",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7zph5vf",
       "grade": "1_prep",
       "term": "1",
       "branch": "جبر",
       "title": "العمليات على الاعداد الصحيحة",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/mv1uYKlbXdM",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/WmmqRo4EBx4",
-      "url_exam": "exams1/6el3amalyat_3ala_ela3dad_elsa7e7a.html",
-      "url_essay": "https://drive.google.com/file/d/1WxHVKQQTyBQESKG1KhftzQshGFUpfToD/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c78yi5p5",
       "grade": "1_prep",
       "term": "1",
       "branch": "جبر",
       "title": "العمليات على الاعداد النسبية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/LRdX3F_7hfc",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams1/7el3amalyat_3ala_ela3dad_elnesbia.html",
-      "url_essay": "https://drive.google.com/file/d/1mCqM1zKYmv3vQhykRik6hyEr-nOyoPfv/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7h1erih",
       "grade": "1_prep",
       "term": "1",
       "branch": "جبر",
       "title": "مراجعة الوحدة الاولى",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/xBhblbgrFhY",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1Y0edS6Rdm5nxulYfoDL9dJnEyXE9uPuL/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7ma9c6d",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 4 : مقارنة الاعداد النسبية وترتيبها",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/jdm1AyhLRt4?si=rgGgzc9Pq2Vi0h_O",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/Wj_4M5SawUQ",
-      "url_exam": "exams6/mokanet_ala3dad_alnisbia.htm",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7jruh2s",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 5 و 6 : القيمة المطلقة",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/FZ9TWGXl82s",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams6/alkima_almotaka.html",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7dg7vo9",
       "grade": "2_prep",
       "term": "1",
       "branch": "جبر",
       "title": "قوانين الاسس في الاعداد الحقيقية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/zF5Pf107KME?si=hMFbvHXWw-1mhIua",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/U4aND02R9w4",
-      "url_exam": "exams2/5kwanin_alousos.html",
-      "url_essay": "https://drive.google.com/file/d/1K84RgW9lUIxtSJ0j3IeWIAkisWjO8daO/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c72bbtv3",
       "grade": "2_prep",
       "term": "1",
       "branch": "جبر",
       "title": "مراجعة الوحدة الأولى",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/AUPjSkdF7NI?si=sgwtxVyH5jN4yAIA",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams2/moragat_alwihda_aloula.html",
-      "url_essay": "https://drive.google.com/file/d/1jiiku7WDb-rt8pcbrJjHJ4RyjJPb9VrJ/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c753h66a",
       "grade": "2_prep",
       "term": "1",
       "branch": "جبر",
       "title": "تحليل العامل المشترك",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/8aIJdDqMZvU",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams2/6_ekhrag_alamel_ammoshtarak.html",
-      "url_essay": "https://drive.google.com/file/d/10SjJ1WU7A2nSxves_sFNHuThS-pvZeWp/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7i38ec3",
       "grade": "2_prep",
       "term": "1",
       "branch": "جبر",
       "title": "تحليل الثلاثي البسيط",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/meVMj2RfwPY",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams2/7_albaseet_ghair_albaseet.html",
-      "url_essay": "https://drive.google.com/file/d/1HDH5hFKU3v67G8HheMj4LmHiRIcIgTcL/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7impyy8",
       "grade": "2_prep",
       "term": "1",
       "branch": "جبر",
       "title": "تحليل الثلاثي غير البسيط",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/h_fcSKnov88",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams2/7_albaseet_ghair_albaseet.html",
-      "url_essay": "https://drive.google.com/file/d/1JVQH5tyUmd7MPhW4bU7PkMxY458ANgUQ/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7xio0z7",
       "grade": "2_prep",
       "term": "1",
       "branch": "جبر",
       "title": "تحليل المربع الكامل",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/r7qizkLqacI",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams2/8almorabaa_alkamel.html",
-      "url_essay": "https://drive.google.com/file/d/168ypcCe8mhCKd3kRudsjv8ZbTTQZ0Qop/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7o4eem2",
       "grade": "2_prep",
       "term": "1",
       "branch": "جبر",
       "title": "تحليل الفرق بين المربعين والمكعبين",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/KFBeNftoT3k",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams2/9alfark_+bain_almorabain.html",
-      "url_essay": "https://drive.google.com/file/d/168ypcCe8mhCKd3kRudsjv8ZbTTQZ0Qop/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7so8eas",
       "grade": "2_prep",
       "term": "1",
       "branch": "جبر",
       "title": "التحليل بالتقسيم",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/FL0L1agxTKM?si=G3MDE8yO_TV_7yIz",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams2/9althlil_bltakseem.html",
-      "url_essay": "https://drive.google.com/file/d/1n3RQrfqUcSkWCh2wEiwZa6Mz8oaVIxdD/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7ct6ksp",
       "grade": "2_prep",
       "term": "1",
       "branch": "جبر",
       "title": "التحليل بإكمال المربع",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/PGZ2ALQ7IdI?si=UXOY-9jYnJE6J-Kp",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams2/11ekmal_almorabaa.html",
-      "url_essay": "https://drive.google.com/file/d/1BdM3geNFefQZOjMzW-DIqsfPJh25wH7C/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7r3nook",
       "grade": "2_prep",
       "term": "1",
       "branch": "جبر",
       "title": "مراجعة الوحدة اثانية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/sTdEzc1H37k?si=voxxtTDJ0N90vFef",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/3hgw651r-dg?si=QNL_1peUY0xu58GY",
-      "url_exam": "exams2/moragaat_althlil.html",
-      "url_essay": "https://drive.google.com/file/d/1jiiku7WDb-rt8pcbrJjHJ4RyjJPb9VrJ/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c70iqkdb",
       "grade": "2_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "التطابق |الجزء الاول| تطابق المضلعات|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/b3eolqrxpuM?si=bxNRka8RoJ-fjOp0",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1YrA3a4n-MrqXvVIhhpEHhvEM0NrJUF14/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7jqbqej",
       "grade": "2_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "التطابق |الجزء الثاني| تطابق مثلثين|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/f70-Zn6dfMU?si=CaMKvcbGnLwujYPP",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1-33RH0tls3ESmq0-OL1KX593ot5CPE0W/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7hwwul1",
       "grade": "2_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "فيثاغورث",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/qj9pNM4ZdQA?si=oVQK_yh9dpKhzgyr",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1KFhUO57bi217P7i1nNJr-zzby5xH8YZp/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7g233wj",
       "grade": "2_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "تطبيقات التوازي",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/KOpJL8fWiqQ?si=y2n8kX3cPEOgEGt8",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1YbXqgg3d9Kl61ZL6yylBXXe1Z3GZeseY/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7l4y4b3",
       "grade": "2_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "متوسطات المثلث",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/CH6fNVbupdw?si=I_CQqJGkAAqMzC-H",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1m__z5r74kLsHpaawfixqm6MqWU-pXLoh/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7hu12me",
       "grade": "2_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "المثلث المتساوي الساقين | الجزء الأول|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/XxKQ3A0bKDY?si=YfEsEdOdV8R1Bczt",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1NO1VxWdEgB4INkuYvKeXM6uoquisfXpz/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7vihq7e",
       "grade": "2_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "المثلث المتساوي الساقين | الجزء الثاني||",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/P0ScbuHFLEM?si=6hn5WLSUoEfoA9jp",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1Ss1ybxASFmVqhJAkhgjZx00ZVR2LRXXI/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c74sahfz",
       "grade": "2_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "الزوايا الداخلة والخارجة للمضلع",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/C3axMZQAMsc?si=92EmKINewVunv2lY",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1589yVMXgjj50RWAf_PECBoFjY1wR2quY/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c728opm7",
       "grade": "2_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "مراجعة الهندسة",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/Dou1J5MWMts?si=J7X0QuuI_-GbYQyA",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/bK4Np60kjVk?si=d5S13ySsoflbSwEe",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7x81k57",
       "grade": "2_prep",
       "term": "1",
       "branch": "إحصاء",
       "title": "الجدول التكراري المتجمع الصاعد",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/gAR8CY-qYXQ?si=-5hrY233gDAX05it",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1f2uyctj_OVyslUg1bjzTiksSOMdntfvk/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7hfjnpv",
       "grade": "2_prep",
       "term": "1",
       "branch": "إحصاء",
       "title": "مقاييس النزعة المركزية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/Ih8T0jF70Qk?si=xxnq6qdl64KEDiKT",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1g1Cmv-tw08ELMDT-9RzQinJ2bMEMR3MH/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c79eba7f",
       "grade": "1_prep",
       "term": "1",
       "branch": "جبر",
       "title": "التعبيرات والصيغ الرياضية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/WxF7Xeg-44I",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams1/8alsiag_alriadia.html",
-      "url_essay": "https://drive.google.com/file/d/1U9WPCwAsiPhZh1nHO-BLUBzT0YqDOvbx/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7m0ay9a",
       "grade": "1_prep",
       "term": "1",
       "branch": "جبر",
       "title": "الحدود الجبرية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/nOGfMwOLRRg",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams1/8alsiag_alriadia.html",
-      "url_essay": "https://drive.google.com/file/d/1fwXi4HqR1n7oFgcYWHmmSewq6zkiIWpK/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7wbd6dc",
       "grade": "1_prep",
       "term": "1",
       "branch": "جبر",
       "title": "المقادير الجبرية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/xKWvZYR57Pg",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams1/9elmkadir_elgabria.html",
-      "url_essay": "https://drive.google.com/file/d/1TzShZvUReWk4Q_iO1HcgKwc9aLpa0MAp/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7ewxddp",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 1و 2 الوحدة الثالثة |تكوين تعبيرات رياضية|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/10pWqQfbEO4",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams6/ketabet_taberat_adadia.html",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c746d7md",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 3 الوحدة الثالثة |كتابة مقادير جبرية|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/2bPHYlyYVAM",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams6/ketabet_mkadir_gabria.html",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7eecmp1",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 4 و 5 و 6 الوحدة الثالثة |العمليات والاسس|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/7wOXn2DRGK4",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams6/tartib_al3amliat_wa_aloosos.html",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7x6hhh4",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 7 الوحدة الثالثة |تحديد المقادير الجبرية المتكافأة|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/Ir7J_FTGJp8",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams6/tahdid_almakadir_almotakafaa.html",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7k6cfd1",
       "grade": "1_prep",
       "term": "1",
       "branch": "جبر",
       "title": "المعادلات الخطية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/fTFbhSwkZMI",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "exams1/almoadalat.html",
-      "url_essay": "https://drive.google.com/file/d/1zKknM2fe1RwxYiHqAmUDI5teNBThS3eb/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7gat3kr",
       "grade": "1_prep",
       "term": "1",
       "branch": "جبر",
       "title": "مراجعة الوحدة الثانية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/fNDbxOf33Kc",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/10tMBlG8HHsjdp16iSbcsmRnvvEwa7pXP/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c748fsrk",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "حل المعادلات الجبرية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/yjqMK6Z-j9k",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7teybek",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "المتباينات",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/wCh_2y2AFb0",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7cwsaaw",
       "grade": "1_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "انواع ازوايا حصة 1 هندسة",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/z4ECHWRryQ4",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c729l8b8",
       "grade": "1_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "العلاقات بين الزوايا |الجزء الأول|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/CTKFxPrf7gQ",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c70p36v0",
       "grade": "1_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "العلاقات بين الزوايا |الجزء الثاني|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/utRFx7etVHk",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1mDDYGb7ZmIr9DFqZ9Ts_kD0wfjf7xn_c/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7p7k5oo",
       "grade": "1_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "التوازي |الجزء الأول|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/IWiYbeYdztA",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1bngpFLNJbt-s9TT2nbZZsmH5jCzOMsh0/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7ebcyso",
       "grade": "1_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "التوازي |الجزء الثاني | شروط التوازي|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/lojb6B5zaAo",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1bngpFLNJbt-s9TT2nbZZsmH5jCzOMsh0/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7ja4lle",
       "grade": "1_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "المثلث",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/1jnruhskrEk?si=aTUHqUACHb9FfVNQ",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1FpUfLx6Z1VQoge-8sEW7kIohCtILG5iZ/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7su179e",
       "grade": "1_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "الاشكال الرباعية |الجزء الأول|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/6GaE80z4FVc?si=76h6S_9R2nkVj5n5",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1Gqi7y1V-G9amFhIHUuJFA33ELV67vkz1/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c725k9ts",
       "grade": "1_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "الاشكال الرباعية |الجزء الثاني |",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/wN2TzmUi23c?si=Tl0kBZNyrxKKft6U",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1nQG7VDrkaEcoVuow6J79nudf9N-mRh2T/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7p5p2i2",
       "grade": "1_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "المضلعات",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/_qcMkgp9rXw?si=gy1P4d36GyRJDNq1",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "https://drive.google.com/file/d/1sUGNE8mKvitzsLaqm905wEFz9lMcJeF8/view?usp=sharing"
+      "added": ""
     },
     {
+      "id": "lmy4j81c7ecp19q",
       "grade": "1_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "الاحداثيات",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/-I4QznxWt-M?si=fo-wx4jhvCPpFThm",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7v7ldyp",
       "grade": "1_prep",
       "term": "1",
       "branch": "هندسة",
       "title": "مراجعة الهندسة",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/jZ8hoiSOiG4?si=u26l467FhGcGexY1",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7h3mgbw",
       "grade": "1_prep",
       "term": "1",
       "branch": "إحصاء",
       "title": "تنظيم البيانات",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/juJoa1PSejo?si=x3V28ytGdMoX-8N5",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7qeinvf",
       "grade": "1_prep",
       "term": "1",
       "branch": "إحصاء",
       "title": "الوسط الحسابي",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/taJnmuOTyT4?si=SALLPj9hDReuqg2l",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7h6dk0i",
       "grade": "1_prep",
       "term": "1",
       "branch": "إحصاء",
       "title": "القطاعات الدائرية",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/g1-Ht5ZUpvA?si=-1pzIW63Cnz84bxe",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7cz9jmv",
       "grade": "1_prep",
       "term": "1",
       "branch": "إحصاء",
       "title": "مراجعة الاحصاء",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/QsVbmzc-3Ao?si=0jJM5lvEO07qdP7Q",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7isjabf",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "مراجعة الشهر الأول",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/MztM4JF86eI?si=VUNUHNqg55puSRdw",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c70j51jp",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 1 - 2 الوحدة الخامسة (المتغير التابع والمتغير المستقل)",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/HcbS6s4xv8A?si=L0xkvq2FBQbEswE0",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7iwj8y3",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 3 الوحدة الخامسة (تحليل العلاقة بين المتغير التابع والمتغير المستقل)",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/EKhCkezN1f8?si=HWtFWvUiFylKK0ui",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7qgeyig",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 4 الوحدة الخامسة ( التمثيل البياني للمتغيرات التابعة والمستقلة)",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/xXzo_S8G9ag?si=EeIRg4wlebDwrenG",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7wu4ng4",
       "grade": "6",
       "term": "1",
       "branch": "جبر",
       "title": "الدرس 1 الوحدة السادسة (البيانات والاسئلة الاحصائية)",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/QBUnzILQTXI?si=3a1jP7rYDdXN-dcG",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7ry1ndt",
       "grade": "3_prep",
       "term": "1",
       "branch": "إحصاء",
       "title": "الانحراف المعياري – مقاييس التشتت الجزء الثاني |",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/BcsstkvkAI4",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "https://youtu.be/yEYDS1vFFyA",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7dknjtj",
       "grade": "3_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "مراجعة الاحصاء | حل |",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/6cFRUcPAmGM?si=W3OHMF8UYxHeuZmL",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7r72wxg",
       "grade": "3_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "النموذج الاسترشادي 1",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/A_Oz2mApN2Y?si=l3xGABj7Gm95T_2E",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c77g1glp",
       "grade": "3_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "النموذج الاسترشادي 2",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/h3HDmXkIZ3w",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7kuyxqv",
       "grade": "3_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "النموذج الاسترشادي الثالث (3)",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/MRtiWrc-FUc?si=EQFKULDpmVZDuhkP",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7dgdvn3",
       "grade": "3_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "النموذج الاسترشادي الرابع ( 4 )",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/y2sX2Cd4TYg?si=C9mz1vDeRFZX0doN",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": ""
+      "added": ""
     },
     {
+      "id": "lmy4j81c7vy6okh",
       "grade": "6",
       "term": "2",
       "branch": "جبر",
       "title": "نمذجة قسمة كسر على كسر |الدرس الثانى|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/zlX9WEiGMn4?si=ixQGjegQfZRe7mIu",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
-      "added": "2026-12-08"
+      "added": "2026-12-08",
+      "url_expl": "https://youtu.be/zlX9WEiGMn4?si=ixQGjegQfZRe7mIu"
     },
     {
+      "id": "lmy4j81c7iakrxh",
       "grade": "1_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "مراجعة المنهج كامل",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/xM1JEU-jUrw?si=FFX5TfmCiRUAt8pa",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-10"
     },
     {
+      "id": "lmy4j81c75ywczl",
       "grade": "1_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "مراجعة ليلة الامتحان",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/85J8RoASYcU?si=av4pMZ3qPrXr0EKu",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-10"
     },
     {
+      "id": "lmy4j81c7xryx0d",
       "grade": "1_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "نموذج استرشادي 1",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/85J8RoASYcU?si=av4pMZ3qPrXr0EKu",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-10"
     },
     {
+      "id": "lmy4j81c7kw0x3h",
       "grade": "2_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "اهم 50 سؤال في الوحدة الاولى",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/yINQYghQlbU?si=jpj-EhTCyDzzVCON",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-10"
     },
     {
+      "id": "lmy4j81c7nh48b4",
       "grade": "2_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "مراجعة التحليل كاملا",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/sTdEzc1H37k?si=jvVDPNcjxPSP4AMd",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-10"
     },
     {
+      "id": "lmy4j81c7w5xvv2",
       "grade": "2_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "أهم مسائل البرهان في الامتحان",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/bK4Np60kjVk?si=wi2cqZLTO1FOFd5p",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-10"
     },
     {
+      "id": "lmy4j81c73yxr9v",
       "grade": "2_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "مراجعة المنهج كامل",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/SdFmcCft6K8?si=tOOKbVcFkRrX2ZSF",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-10"
     },
     {
+      "id": "lmy4j81c73lqlse",
       "grade": "2_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "نموذج استرشادي 1",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/J_ItQRG9NTM?si=0qSI4-q1POaoAQo-",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-10"
     },
     {
+      "id": "lmy4j81c7as0y6p",
       "grade": "2_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "نموذج استرشادي 2",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/sjIJ3gW2rII?si=39fwODiJdPVJ_Ouw",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-10"
     },
     {
+      "id": "lmy4j81c7u1wu8d",
       "grade": "3_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "النموذج الاسترشادي الخامس ( 5 )",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/jN3ztVeGTYw?si=rs6h2IkNOKzWJCpL",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-10"
     },
     {
+      "id": "lmy4j81c7lub4ne",
       "grade": "3_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "النموذج الاسترشادي السادس ( 6 )",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/Ounv34yAPVY",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-10"
     },
     {
+      "id": "lmy4j81c7o6hwbn",
       "grade": "3_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "مراجعة الجبر كاملا في فديو واحد",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/g0TQCN8llgs?si=9tkCW2bolrq7aa5x",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-10"
     },
     {
+      "id": "lmy4j81c7dxnimp",
       "grade": "3_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "اهم 30 سؤال هندسة",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/mCbq507ln-4?si=Lbnvc7JlxiY7auX4",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-10"
     },
     {
+      "id": "lmy4j81c76emn0d",
       "grade": "3_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "ملخص الاحصاء في فديو واحد",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/iOL5IZzHOVM",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-10"
     },
     {
+      "id": "lmy4j81c7jikil0",
       "grade": "3_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "ليلة الامتحان |شرح المنهج كامل",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/mTcMmCLJed8?si=-TXyVuKaBrbw31pE",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-10"
     },
     {
+      "id": "lmy4j81c7ty917t",
       "grade": "3_prep",
       "term": "1",
       "branch": "مراجعات",
       "title": "ليلة الامتحان |حل كتاب التقييمات|",
       "img": "",
       "duration": "",
-      "url_expl": "https://youtu.be/Iz6sthlrDcw?si=8cke6wyFB1Io-u3c",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
       "added": "2026-12-16"
-    },
-    {
-      "grade": "6",
-      "term": "1",
-      "branch": "جبر",
-      "title": "تجريبي",
-      "img": "",
-      "duration": "",
-      "url_expl": "https://youtu.be/D8735bX0mMM?si=k1Od0VLrmeOARHIH",
-      "url_notes": "",
-      "url_work": "",
-      "url_sol": "",
-      "url_exam": "",
-      "url_essay": "",
-      "added": "2026-12-22"
     }
   ],
-  "allowedCodes": {
-    "1100": {
-      "name": "جنى محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1125": {
-      "name": "مهدي شريف محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2105": {
-      "name": "محمد احمد عبد المنعم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2110": {
-      "name": "هدي تامر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2115": {
-      "name": "احمد وائل عز",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2120": {
-      "name": "رفيدة قطب سلامة",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2125": {
-      "name": "سلمى احمد المنشد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2130": {
-      "name": "ايه احمد امام",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3005": {
-      "name": "رنا اسمامة",
-      "status": "active",
-      "resetAt": 1798116685659,
-      "terms": [
-        "1",
-        "2"
-      ]
-    },
-    "3015": {
-      "name": "حمدي على",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3025": {
-      "name": "محمد ناجح",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3030": {
-      "name": "سما على الجرواني",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3035": {
-      "name": "جنى طارق",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3040": {
-      "name": "يارا محمد قطقاط",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3045": {
-      "name": "مودة محمد رضوان",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3050": {
-      "name": "كندة وائل",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3060": {
-      "name": "ريماس",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3065": {
-      "name": "رميساء احمد عبد القوي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3070": {
-      "name": "يقين درويش",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3090": {
-      "name": "معاذ محمد فريد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3100": {
-      "name": "ساندي احمد سمرة",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3105": {
-      "name": "احمد محي الدين",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3110": {
-      "name": "اسماء محمد عبادي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3115": {
-      "name": "جودي وائل",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3120": {
-      "name": "سما حمادة",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3125": {
-      "name": "ضحى جمال حسن",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3130": {
-      "name": "علياء رأفت محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3135": {
-      "name": "سارة سعيد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3140": {
-      "name": "نسيبة محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3145": {
-      "name": "هاجر سامي راضي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3150": {
-      "name": "ريتاج شعبان",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3155": {
-      "name": "تشريف محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3160": {
-      "name": "جنى رائف",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3170": {
-      "name": "ملك احمد محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3180": {
-      "name": "عائشة مصطفي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3185": {
-      "name": "ابراهيم عبد الرؤوف",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3195": {
-      "name": "كريم محمد العبد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3200": {
-      "name": "عبد الرحمن اسلام",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3205": {
-      "name": "خديجة عاطف",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3210": {
-      "name": "فاطمة عبد المنعم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3215": {
-      "name": "حبيبة علاء",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3220": {
-      "name": "رودينا احمد سلامة",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3225": {
-      "name": "نيرة سامى عبد الحي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3230": {
-      "name": "مريم مصطفى مصطفى",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3235": {
-      "name": "عصام ياسر عصام",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3245": {
-      "name": "يوسف محمد حمدي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3250": {
-      "name": "مريم ياسر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3255": {
-      "name": "يوسف احمد صلاح الدين",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3260": {
-      "name": "عبد الرحمن بيومي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3270": {
-      "name": "نادية احمد صلاح",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3285": {
-      "name": "رفيدة ابراهيم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3305": {
-      "name": "رغد صبري",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3315": {
-      "name": "فرح عمرو محفوظ",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3400": {
-      "name": "هنا أحمد زكريا",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3405": {
-      "name": "عبد العزيز على عبد العزيز",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3415": {
-      "name": "مريم محمد نبيل",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3420": {
-      "name": "حمزة منتصر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3520": {
-      "name": "عمر احمد ماهر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6005": {
-      "name": "عمر ناجح",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6010": {
-      "name": "جودي رائف",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6015": {
-      "name": "حذيفة احمد عبد القوي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6020": {
-      "name": "رهف مصطفي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6025": {
-      "name": "السيد احمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6030": {
-      "name": "ادهم تامر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6035": {
-      "name": "حمزة علاء",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6040": {
-      "name": "محمد محيي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6045": {
-      "name": "ايسل احمد صبري",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6055": {
-      "name": "اسل وايثار ابراهيم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6060": {
-      "name": "ناني الزلباني",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6065": {
-      "name": "عمر على نبيل",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6070": {
-      "name": "انجي عادل عبد الباسط",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6080": {
-      "name": "فاطمة الزهراء",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6090": {
-      "name": "محمد مصطفى",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6095": {
-      "name": "شيماء معاطي البنداري",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6100": {
-      "name": "ايلا احمد الشرقاوي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6105": {
-      "name": "تقى ايمن حسين",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "FE_4628": {
-      "name": "فيصل ابراهيم فيصل",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HM_2668": {
-      "name": "حبيبة محمود",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "SM_8253": {
-      "name": "سلمى محمد حمدين",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MO_2690": {
-      "name": "مريم وائل فتحي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "FA_6104": {
-      "name": "فيروز احمد محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AE_3229": {
-      "name": "اسل عيسى رزق",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "NA_6379": {
-      "name": "نيرة عبد الحي رزق",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "SA_5628": {
-      "name": "سما ابو الخير",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "RY_7259": {
-      "name": "رحمة ياسر يوسف",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AS_4382": {
-      "name": "احمد صلاح",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "SN_9525": {
-      "name": "سميا نور كويلة",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HS_1862": {
-      "name": "هدى شحتة",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "RM_3347": {
-      "name": "ريهام محمد محمود",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MA_4128": {
-      "name": "منى عبد القادر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "SE_7537": {
-      "name": "سيف عماد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HM_6192": {
-      "name": "هدى ماجد مصطفى",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MA_5487": {
-      "name": "محمد احمد عبد المعز",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MK_9551": {
-      "name": "مروان خالد محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MB_8914": {
-      "name": "مريم بهاء عبد الغفار",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "YA_4220": {
-      "name": "يارا اشرف ابو القاسم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "SH_5109": {
-      "name": "شيماء حسني",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "GF_2488": {
-      "name": "جنة فضل غندور",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AM_3881": {
-      "name": "اسماء محمد ابو القاسم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MH_9233": {
-      "name": "ملك حسين محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HO_3286": {
-      "name": "حبية اسامة",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "FM_1379": {
-      "name": "فاطمة ممدوح",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AA_5186": {
-      "name": "عبد الله السيد مطر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AA_2423": {
-      "name": "عنان السيد عمر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MS_4340": {
-      "name": "ميرولا سمير",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AM_6167": {
-      "name": "احمد محمد صلاح",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MH_1970": {
-      "name": "مريم حمادة",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "SH_1147": {
-      "name": "سماح حمادة",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "ZA_8637": {
-      "name": "زياد احمد ناعس",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HA_8347": {
-      "name": "هاني عبد الغني يحي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "YH_2437": {
-      "name": "ياسين حامد المحيص",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "SM_3260": {
-      "name": "سما محمد لبيب",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "SH_3993": {
-      "name": "سلمى حمدي عبيد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "ZA_9926": {
-      "name": "زهراء علاء سيف",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HO_1865": {
-      "name": "حبيبة اسامة فاروق",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MR_4130": {
-      "name": "ملك رجب عبد القادر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AG_6043": {
-      "name": "اية جمال ابراهيم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MA_5283": {
-      "name": "ملك السيد احمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "NA_8760": {
-      "name": "نور أحمد خيري",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HH_6635": {
-      "name": "هالة حسين عبدالفتاح",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MA_8046": {
-      "name": "منى عبدالقادر عبدالقادر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "ME_2668": {
-      "name": "مؤمن عماد سعدى",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AE_5052": {
-      "name": "عمرو عماد سعدى",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HM_8968": {
-      "name": "هنا محمد على ابراهيم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HM_1543": {
-      "name": "حبيبة ماجد صلاح",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HA_2043": {
-      "name": "هنا احمد حسين",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "RM_4048": {
-      "name": "رنا محمد شعبان",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "OM_5127": {
-      "name": "عمر محمد دشطوطي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "NF_3133": {
-      "name": "ندى فهمي حسان",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MA_6644": {
-      "name": "محمد علي هلال",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AM_8904": {
-      "name": "امنة محمد صالح",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AA_6198": {
-      "name": "اسماء عادل احمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AM_3616": {
-      "name": "عائشة معتز على",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MB_8831": {
-      "name": "مريم بهاء عبدالغفار",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "RE_3250": {
-      "name": "رقية ابراهيم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MM_4559": {
-      "name": "معاذ محمود عبدالله",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "RA_2670": {
-      "name": "روان عبدالرحمن صلاح محمدين",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MR_2540": {
-      "name": "ملك ربيع يوسف",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "ZM_9941": {
-      "name": "زياد محمد مصري",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HM_7517": {
-      "name": "حنين محمد فارس",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MS_6014": {
-      "name": "محمود شادي محمود عيوني",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MA_5426": {
-      "name": "مريم أحمد محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MA_4155": {
-      "name": "المعتز بالله احمد شعبان",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HF_7344": {
-      "name": "هدى فؤاد كمال",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "RY_4366": {
-      "name": "رحمه ياسر يوسف مصطفى",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "SM_5721": {
-      "name": "شروق محمد عبد المنعم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HT_9700": {
-      "name": "حنون طارق محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AE_4570": {
-      "name": "اسيل عيسى رزق",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AZ_8217": {
-      "name": "ايه زين الدين",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "OB_1513": {
-      "name": "عمر و باسم هاني",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "OA_8663": {
-      "name": "عمر عبد الرحيم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MM_7645": {
-      "name": "مريم محمد عبدالتواب",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "SM_8191": {
-      "name": "سيد محمد كمال",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HS_5869": {
-      "name": "حبيبه سيد احمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "RT_8584": {
-      "name": "ريتال طلعت مهدي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "YA_7606": {
-      "name": "يوسف على احمد ابراهيم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MK_6741": {
-      "name": "مريم كرم احمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "yh_6423": {
-      "name": "يوساب هاني سعيد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "GA_4143": {
-      "name": "جني احمد محمد عبدالقادر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AM_5054": {
-      "name": "ادم محمد عبداللطيف",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1005FH": {
-      "name": "فهد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1010KM": {
-      "name": "كارمن محمود",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1015YA": {
-      "name": "يارا درويش",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1030HG": {
-      "name": "حبيبة جمال حسن",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1035RA": {
-      "name": "روان احمد محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1045NM": {
-      "name": "نور محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1050MR": {
-      "name": "محمد رائف",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AM_4948": {
-      "name": "عمرو مصطفي محمد على",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1070AM": {
-      "name": "عائشة مجدي محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1110LS": {
-      "name": "ليلي شادي خليفة",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1120HH": {
-      "name": "حمزة حسين",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2001NA": {
-      "name": "ندي احمد عبد النبي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2015KS": {
-      "name": "كريم سعيد سباعي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2020DA": {
-      "name": "دارين احمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2025SW": {
-      "name": "سلمى وليد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2035RB": {
-      "name": "ريتال بدران محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2040MA": {
-      "name": "مالك عمرو",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2045AA": {
-      "name": "الامير احمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2050LM": {
-      "name": "ليلي مسعد فايز",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2055MA": {
-      "name": "مسك عمرو صلاح",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2060AM": {
-      "name": "عزيزة محمد السيد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3330MA": {
-      "name": "مرام امير عزت",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AH_6476": {
-      "name": "ابانوب هاني",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AG_2182": {
-      "name": "عبدالرحمن جمال فتحي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2070TM": {
-      "name": "تيام محمود فايد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2075MA": {
-      "name": "مصطفي احمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2085SA": {
-      "name": "سلمى عبدربه عبدالواحد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2090FM": {
-      "name": "فارس محمود منصور",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2100MA": {
-      "name": "ملك عمرو محفوظ",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MW_6134": {
-      "name": "مريم وائل السيد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AA_9407": {
-      "name": "اية احمد خالد عبدالراضي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1115GA": {
-      "name": "جوري امير",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AA_8798": {
-      "name": "اروى احمد محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3335YN": {
-      "name": "يوسف ناصر احمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AM_9173": {
-      "name": "احمد محمد رزق",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "EM_7217": {
-      "name": "البراء محمد القاضي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "RM_1173": {
-      "name": "رؤي محمد احمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3340GE": {
-      "name": "جني عصام احمد محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "ZO_5587": {
-      "name": "زياد اسامة ممدوح",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MS_7838": {
-      "name": "مرام شعراوي رمضان",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3345HS": {
-      "name": "هشام شريف هشام",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "LH_6091": {
-      "name": "لمار حسام المصري",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "FT_5831": {
-      "name": "فاطمة تامر فتحي خورشيد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "YM_5597": {
-      "name": "يارا محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "6085AH": {
-      "name": "عبد الرحمن حسن حجاج",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "NM_1763": {
-      "name": "نسمة محمد علي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "RS_5725": {
-      "name": "ريناد شعبان عبد الكريم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "KM_1051": {
-      "name": "خديجة محمد رزق",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "YM_8169": {
-      "name": "يوسف محمد حلوة",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "OS_9111": {
-      "name": "عمر سامي رفعت",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "LM_1743": {
-      "name": "لجين محمد فتحي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "ER_1722": {
-      "name": "اهداء رايد ابراهيم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MM_9205": {
-      "name": "مريم محمد احمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "GA_3100": {
-      "name": "جنة عبده عبد الحميد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "ZT_5972": {
-      "name": "زينب تامر محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3360AS": {
-      "name": "اسيا محمود عبد الستار",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3365RK": {
-      "name": "رودينا كامل كركة",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "ML_9125": {
-      "name": "ملك لطفي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "EE_1363": {
-      "name": "ايمان اسماعيل نور",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "SH_9117": {
-      "name": "سلسبيلا حسن حسين أحمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "YR_5051": {
-      "name": "ياسمين رفيق",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3350RA": {
-      "name": "رغد عادل",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AM_8947": {
-      "name": "انس ممدوح صلاح الدين",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MA_2293": {
-      "name": "محمد عبدالرحمن محمود",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AE_4718": {
-      "name": "عبدالرحمن المتولي ابو عيسى",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AR_3629": {
-      "name": "احمد ربيع علي زناتي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1135HA": {
-      "name": "حنين احمد عبدالمنعم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "EA_4310": {
-      "name": "اينور احمد عبدالمحسن",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3380SA": {
-      "name": "سارة احمد محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "ZM_4249": {
-      "name": "زياد محيي عبد الرؤوف",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3385SM": {
-      "name": "سما محمد ميلاد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "GA_4129": {
-      "name": "جنى أشرف صبري",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "OH_6352": {
-      "name": "عمر حسن",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3390AS": {
-      "name": "عزة صبحي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HM_2218": {
-      "name": "هند محمد مجدي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MM_8946": {
-      "name": "منة الله محمد الشحات",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "BM_3713": {
-      "name": "بسنت محمد طلبة",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "NH_7318": {
-      "name": "ندي هشام محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AE_5179": {
-      "name": "ادهم السيد شريف",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "BM_6289": {
-      "name": "بلال محمد جمال",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MY_3006": {
-      "name": "محمد ياسر خليفة",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "YA_3596": {
-      "name": "يوسف عبدالعزيز",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MA_4847": {
-      "name": "محمد عبدالله",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MM_7270": {
-      "name": "ملك محسن فرج الله",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "NH_9616": {
-      "name": "نسيبة حسين اسماعيل",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AM_7969": {
-      "name": "اسيل محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AM_2622": {
-      "name": "ادم محمد احمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1140OA": {
-      "name": "عمر عبدالعزيز السيد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "GA_8434": {
-      "name": "جني عبدالمالك",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "YM_6657": {
-      "name": "يوسف محمد علي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3395ME": {
-      "name": "محمود عيد جاد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3100SW": {
-      "name": "صهيب وائل صبيح",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "BK_2950": {
-      "name": "بتول خالد محمود",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AH_9634": {
-      "name": "ايات حازم عبدالحميد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "SM_9478": {
-      "name": "سما محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3400KH": {
-      "name": "كاراس هاني",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1145ME": {
-      "name": "محمد ايهاب",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "WA_3551": {
-      "name": "وفاء احمد سيد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3400MH": {
-      "name": "محمد هيثم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "DA_2020": {
-      "name": "داليا احمد عيد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3405YH": {
-      "name": "يوسف حسين",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MM_5471": {
-      "name": "مرام محمد محمود",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "BM_7538": {
-      "name": "بسملة مظهر مصطفى",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3410LW": {
-      "name": "لين وجد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1150RW": {
-      "name": "رودينا وجدي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "YA_9517": {
-      "name": "ياسين احمد الجهمي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "RA_9642": {
-      "name": "روميساء احمد شعبان",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3415MR": {
-      "name": "ملك رضا منازع",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1165MA": {
-      "name": "مالك عبدالله محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "RT_9823": {
-      "name": "رحمة طلعت",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "RE_3048": {
-      "name": "ريتال عيسى",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AE_7971": {
-      "name": "عبير ابراهيم حامد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3430TA": {
-      "name": "تيسير السعيد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HM_2978": {
-      "name": "هشام محمد عبد الباسط",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AE_7402": {
-      "name": "علي عماد عسكر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1090RO": {
-      "name": "رؤي اسلام ممتاز",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AE_7227": {
-      "name": "امال اسماعيل",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HM_3276": {
-      "name": "هنا محمد احمد سلامة",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2060RY": {
-      "name": "رقية ياسر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "Mo_2176": {
-      "name": "سارة رفيق",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3440YR": {
-      "name": "يوسف رائد ابراهيم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AA_8132": {
-      "name": "اروى",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MA_7718": {
-      "name": "منه احمد عبدالجليل",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1180AS": {
-      "name": "احمد سامح",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3445HS": {
-      "name": "حمزة سامح",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "YA_9051": {
-      "name": "يزن عبدالقادر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MS_5366": {
-      "name": "منة سلامة عبيد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "TE_5988": {
-      "name": "تغريد عويس احمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "NM_5814": {
-      "name": "نصر محمود",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "RW_1923": {
-      "name": "روفيدة وليد كمال",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "EA_3003": {
-      "name": "اسلام عبدالرحمن محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "EM_9379": {
-      "name": "اياد محمود عبد الفتاح",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MM_3328": {
-      "name": "ماهر احمد ماهر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MA_1358": {
-      "name": "محمد أحمد عبدالله",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "KY_9883": {
-      "name": "كنزي ياسر فرج",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1190SM": {
-      "name": "سيف محمد ابراهيم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3450AA": {
-      "name": "عبدالوهاب احمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AM_1299": {
-      "name": "ادم محمد رمضان",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MA_1936": {
-      "name": "ميليسا اشرف",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HA_2899": {
-      "name": "هند أحمد عبد المنعم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3455MM": {
-      "name": "مريم محمد عبدالله",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3460MA": {
-      "name": "ملك ابو الحسن",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3465MW": {
-      "name": "محمد وائل عز",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AA_1234": {
-      "name": "عبدالرحمن أحمد علي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AS_9275": {
-      "name": "احمد سامي عبد المقصود",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3470AS": {
-      "name": "ادم شريف عشماوي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "EH_5790": {
-      "name": "إسراء حامد عبدالغفار",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3475YS": {
-      "name": "يوسف صلاح علي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "HA_5679": {
-      "name": "هنا عبد الله",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3485MM": {
-      "name": "مروان محسن",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "SM_5458": {
-      "name": "سارة محمد عنتر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1185MA": {
-      "name": "ملك الشحات محمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AM_4002": {
-      "name": "احمد محمد احمد",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3490AM": {
-      "name": "عبد الرحمن ماهر",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "AA_2775": {
-      "name": "اميره احمد حلمي",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "MH_4149": {
-      "name": "محمد حسن انور",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3495ME": {
-      "name": "ملك ايهاب",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3505EA": {
-      "name": "ابراهيم عبد الله",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3510YN": {
-      "name": "يوسف ناصر ابراهيم",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "1190MA": {
-      "name": "محمد اسامة شاهين",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "3515AR": {
-      "name": "ايه رضا كامل",
-      "status": "active",
-      "resetAt": 1798116685659
-    },
-    "2135MO": {
-      "name": "محمد عمر البرديسي",
-      "status": "active",
-      "resetAt": 1798116685659
-    }
-  },
   "gradesConfig": [
     {
       "id": "6",
