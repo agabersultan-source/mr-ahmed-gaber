@@ -402,8 +402,8 @@
 
 <script>
     // --- إعدادات جيت هب الأساسية لحسابك ---
-    const GITHUB_OWNER = 'architect1010a-source'; 
-    const GITHUB_REPO = 'AHMED_SULTAN';
+    const GITHUB_OWNER = 'agabersultan-source'; 
+    const GITHUB_REPO = 'mr-ahmed-gaber';
     const GITHUB_FILE_PATH = 'data.json';
     // ===== المرحلة الأولى =====
     // الصق هنا نفس رابط Web app اللي في index.html (ينتهي بـ /exec)
@@ -600,7 +600,7 @@
             } else {
                 statusEl.style.background = "#ef4444";
                 statusEl.innerText = "❌ فشلت المزامنة!";
-                alert('حدث خطأ أثناء المزامنة مع السيرفر السحابي!');
+                alert('حدث خطأ أثناء المزامنة مع GitHub (كود '+response.status+'). اتأكد إن التوكن صلاحيته Contents: Read and write على ريبو mr-ahmed-gaber. البيانات الخاصة اتحفظت في الشيت، اللي فشل هو نشر data.json بس.');
                 setTimeout(() => { statusEl.style.display = 'none'; statusEl.style.background = "#10b981"; statusEl.innerText = "⏳ جاري المزامنة مع جيت هب..."; }, 3000);
             }
         } catch (e) {
@@ -1289,6 +1289,8 @@
         if(!text) return alert('الصق صفوف الطلاب المنسوخة من الشيت الأول');
         const access=getStudentAccess();
         if(!access.terms.length) return alert('اختر ترماً واحداً على الأقل فوق الأول');
+        if(!access.grades.length) return alert('اختر الصف الدراسي فوق الأول قبل الاستيراد');
+        if(!document.getElementById('student-group').value) return alert('اختر المجموعة فوق الأول قبل الاستيراد، عشان الطلاب ما يدخلوش من غير مجموعة');
         const toYmd=v=>{const m=String(v||'').trim().match(/(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
             return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):'';};
         let count=0, skipped=0;
