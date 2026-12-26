@@ -812,17 +812,21 @@
         try {
             const r = await apiCall({ action: 'login', code: currentCode });
             if (r.ok) {
+                const wasLive = !!(attendanceInfo && attendanceInfo.classLive);
+                const prevMeetAt = attendanceInfo ? (attendanceInfo.meetUpdatedAt || '') : '';
                 currentStudent = r.student; accessBlocked = !r.student.accessAllowed;
                 attendanceInfo = r.attendance; pendingPayment = r.pendingPayment;
                 renderAccountBox();
-                if (attendanceInfo && attendanceInfo.classLive) showToast('🎥 الحصة بدأت، اضغط دخول الحصة الآن', 5000);
+                if (!wasLive && attendanceInfo && attendanceInfo.classLive) showToast('🎥 الحصة بدأت، اضغط دخول الحصة الآن', 5000);
+                else if (wasLive && attendanceInfo && attendanceInfo.classLive && prevMeetAt && attendanceInfo.meetUpdatedAt && attendanceInfo.meetUpdatedAt !== prevMeetAt)
+                    showToast('🔄 لينك الحصة اتجدد، اضغط «دخول الحصة الآن» عشان تكمل', 8000);
             }
         } catch (e) { /* هنحاول تاني في التحديث التلقائي */ }
         if (btn) btn.disabled = false;
     }
-    // تحديث تلقائي كل ٣٠ ثانية عشان زرار الحصة يظهر من غير ما الطالب يعمل حاجة
+    // تحديث تلقائي كل ٣٠ ثانية: زرار الحصة يظهر عند البدء ويختفي عند الإنهاء
     setInterval(() => {
-        if (currentCode && attendanceInfo && attendanceInfo.hasGroup && !attendanceInfo.classLive && !accessBlocked) {
+        if (currentCode && attendanceInfo && attendanceInfo.hasGroup && !accessBlocked) {
             refreshClassStatus(null);
         }
     }, 30000);

@@ -352,6 +352,7 @@
                 <input type="date" id="att-date">
                 <input type="url" id="att-meet-link" placeholder="الصق لينك حصة Google Meet الجديدة هنا" dir="ltr" style="text-align:left">
                 <button class="btn" style="background:linear-gradient(135deg,#059669,#10b981)" onclick="openAttendanceSession()">🎥 بدء الحصة وإظهار زرار الدخول للطلاب</button>
+                <button class="btn" style="background:linear-gradient(135deg,#b91c1c,#dc2626)" onclick="closeAttendanceSession()">⏹️ إنهاء الحصة وإخفاء زرار الدخول</button>
                 <button class="btn" style="background:#475569" onclick="loadAttendance()">📋 عرض حضور اليوم</button>
             </div>
             <div id="att-session-code" style="font-size:1.3rem;font-weight:900;text-align:center;line-height:2"></div>
@@ -1245,10 +1246,24 @@
         if(!/^https:\/\/meet\.google\.com\//.test(meetLink)) return alert('اللينك لازم يكون لينك Google Meet');
         const r=await apiCall({action:'adminOpenSession',adminKey:ADMIN_KEY,groupId,date,meetLink});
         if(r.ok){
-            document.getElementById('att-session-code').innerHTML=
-                `🎥 حصة ${esc(r.groupLabel)} بدأت<br><span style="font-size:.95rem">زرار «دخول الحصة الآن» ظهر عند طلاب المجموعة في المنصة، وضغطة واحدة تسجل حضورهم وتفتح الميت. ابعت لهم واتساب تنبيه بس: «الحصة بدأت، ادخلوا من المنصة» من غير اللينك.</span>`;
+            document.getElementById('att-session-code').innerHTML = r.updated
+                ? `🔄 اتجدد لينك حصة ${esc(r.groupLabel)}<br><span style="font-size:.95rem">نفس الحصة ونفس الحضور المسجل، والطلاب هيوصلهم تنبيه في المنصة إن اللينك اتجدد ويضغطوا «دخول الحصة الآن» تاني. ابعت لهم واتساب تنبيه بس من غير اللينك.</span>`
+                : `🎥 حصة ${esc(r.groupLabel)} بدأت<br><span style="font-size:.95rem">زرار «دخول الحصة الآن» ظهر عند طلاب المجموعة في المنصة، وضغطة واحدة تسجل حضورهم وتفتح الميت. لو الميت فصل بعد ساعة، اعمل لينك جديد والصقه هنا واضغط نفس الزرار، هيتجدد عند الطلاب من غير ما الحضور يتكرر. ابعت لهم واتساب تنبيه بس: «الحصة بدأت، ادخلوا من المنصة» من غير اللينك.</span>`;
             loadAttendance();
         } else alert('❌ '+(r.error==='bad_meet_link'?'اللينك مش لينك Google Meet صحيح':(r.error||'حصلت مشكلة')));
+    }
+    async function closeAttendanceSession(){
+        if(!secureMode){ alert('فعّل الوضع الآمن الأول بمفتاح الأدمن.'); return; }
+        const groupId=document.getElementById('att-group').value;
+        const date=document.getElementById('att-date').value;
+        if(!confirm('هننهي حصة المجموعة المختارة ونخفي زرار «دخول الحصة» عند الطلاب. الحضور المسجل هيفضل زي ما هو. نكمل؟')) return;
+        const r=await apiCall({action:'adminCloseSession',adminKey:ADMIN_KEY,groupId,date});
+        if(r.ok){
+            document.getElementById('att-meet-link').value='';
+            document.getElementById('att-session-code').innerHTML=
+                `⏹️ حصة ${esc(r.groupLabel)} انتهت، وزرار الدخول اختفى عند الطلاب.`;
+            loadAttendance();
+        } else alert('❌ '+(r.error||'حصلت مشكلة'));
     }
     async function loadAttendance(){
         if(!secureMode){ alert('فعّل الوضع الآمن الأول بمفتاح الأدمن.'); return; }
