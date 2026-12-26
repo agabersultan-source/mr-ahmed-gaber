@@ -908,7 +908,7 @@
         }
     }
 
-    const APP_VERSION = 'v2026.12.26-phase1';
+    const APP_VERSION = 'v2026.12.26-phase1.1';
     let loginPickedGrade = null;
 
     function gradeTitleById(id) { const g = gradesConfig.find(x => x.id === id); return g ? g.title : id; }
@@ -1421,9 +1421,16 @@
     });
 
     if ('serviceWorker' in navigator) {
+        /* لو نزل تحديث للمنصة، الصفحة تعيد تحميل نفسها مرة واحدة بالنسخة الجديدة */
+        let swReloaded = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (swReloaded) return;
+            swReloaded = true;
+            location.reload();
+        });
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js')
-                .then(reg => console.log('Service Worker Registered Successfully'))
+            navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+                .then(reg => reg.update())
                 .catch(err => console.log('Service Worker Failed', err));
         });
     }
