@@ -5,7 +5,7 @@
 // المسجل في المنصة، فالدرجة لا تُقبل إلا لطالب موجود فعلاً.
 
 // الصق هنا نفس رابط Web app اللي في index.html (ينتهي بـ /exec)
-var PLATFORM_API_URL = 'https://script.google.com/macros/s/AKfycbzCIl3ipjfUy4P_JE92AsrpGaqOI3fRaRBdOYHNz-5D8k5LOV-8R2Mi9lIybYA5T9ZF8A/exec';
+var PLATFORM_API_URL = 'https://script.google.com/macros/s/AKfycbypQBysAxi1lwalJxZJK9N1ckXO_xIwj7mvcCmP7bZguM7-ZUoQ7H7_tmd12y_rPdU8-A/exec';
 
 function reportExamResult(score, total) {
   var r = { exam: location.pathname, score: Number(score), total: Number(total), t: Date.now() };
