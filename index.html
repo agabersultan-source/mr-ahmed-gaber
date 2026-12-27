@@ -738,6 +738,7 @@
         }
         if (pendingPayment) dueHtml += `<div class="acc-line acc-due-soon">⏳ إيصال الدفع وصلنا وهو في المراجعة، هيتفعّل اشتراكك فور الاعتماد.</div>`;
         if (accessBlocked) dueHtml += `<div class="acc-line acc-overdue">🔒 اشتراكك انتهى والمنصة مقفولة. جدد اشتراكك (${esc(st.dueAmount)} جنيه) من الزرار اللي تحت وارفع الإيصال، وهيتفتح فور الاعتماد.</div>`;
+        if (!pendingPayment && st.rejected) dueHtml += `<div class="acc-line acc-overdue">❌ الإيصال اترفض${st.rejected.note ? ': ' + esc(st.rejected.note) : ''}. ارفع إيصال صحيح.</div>`;
         let attHtml = '';
         // طالب المجموعة بس هو اللي يشوف الحصة والحضور؛ طالب المنصة لا
         if (attendanceInfo && attendanceInfo.hasGroup) {
@@ -810,12 +811,12 @@
     async function refreshClassStatus(btn) {
         if (btn) btn.disabled = true;
         try {
-            const r = await apiCall({ action: 'login', code: currentCode });
+            const r = await apiCall({ action: 'classStatus', code: currentCode });
             if (r.ok) {
                 const wasLive = !!(attendanceInfo && attendanceInfo.classLive);
                 const prevMeetAt = attendanceInfo ? (attendanceInfo.meetUpdatedAt || '') : '';
                 currentStudent = r.student; accessBlocked = !r.student.accessAllowed;
-                attendanceInfo = r.attendance; pendingPayment = r.pendingPayment;
+                attendanceInfo = r.attendance; pendingPayment = r.pendingPayment; currentStudent.rejected = r.rejectedPayment;
                 renderAccountBox();
                 if (!wasLive && attendanceInfo && attendanceInfo.classLive) showToast('🎥 الحصة بدأت، اضغط دخول الحصة الآن', 5000);
                 else if (wasLive && attendanceInfo && attendanceInfo.classLive && prevMeetAt && attendanceInfo.meetUpdatedAt && attendanceInfo.meetUpdatedAt !== prevMeetAt)
@@ -826,10 +827,10 @@
     }
     // تحديث تلقائي كل ٣٠ ثانية: زرار الحصة يظهر عند البدء ويختفي عند الإنهاء
     setInterval(() => {
-        if (currentCode && attendanceInfo && attendanceInfo.hasGroup && !accessBlocked) {
+        if (!document.hidden && currentCode && attendanceInfo && attendanceInfo.hasGroup && !accessBlocked) {
             refreshClassStatus(null);
         }
-    }, 30000);
+    }, 60000);
     async function joinClass(btn) {
         // ضغطة واحدة: الحضور يتسجل والحصة تفتح
         const win = window.open('', '_blank');
@@ -959,6 +960,7 @@
             if (PLATFORM_API_URL) {
                 const r = await apiCall({ action: 'login', code });
                 if (!r.ok) {
+                    if (r.error !== 'invalid_code') { (isAutoLoad ? showToast : alert)('⚠️ السيرفر مشغول، حدّث الصفحة بعد دقيقة.'); return; }
                     if (isAutoLoad) localStorage.removeItem('user_code');
                     if (!isAutoLoad) alert('❌ كود الاشتراك غير صحيح! تأكد من كتابته بشكل سليم.');
                     return;
@@ -972,7 +974,7 @@
                 }
                 currentStudent = student; currentCode = code;
                 accessBlocked = !student.accessAllowed;
-                attendanceInfo = r.attendance; pendingPayment = r.pendingPayment;
+                attendanceInfo = r.attendance; pendingPayment = r.pendingPayment; currentStudent.rejected = r.rejectedPayment;
                 const fullLessons = (r.lessons && r.lessons.length) ? r.lessons : lessons;
                 let cleared = localStorage.getItem('warning_cleared_' + code);
                 if (cleared || isAutoLoad) {

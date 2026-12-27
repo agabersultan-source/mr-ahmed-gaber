@@ -413,6 +413,17 @@
     const PLATFORM_API_URL = 'https://script.google.com/macros/s/AKfycbypQBysAxi1lwalJxZJK9N1ckXO_xIwj7mvcCmP7bZguM7-ZUoQ7H7_tmd12y_rPdU8-A/exec';
     const GROUP_LABELS = { g3a:'تالتة إعدادي أحد/أربعاء ٨م', g3b:'تالتة إعدادي اثنين/خميس ٨م', g2:'تانية إعدادي سبت/ثلاثاء ٨م', g1:'أولى إعدادي أحد/أربعاء ٦م', g6:'سادسة ابتدائي سبت/ثلاثاء ٦م' };
     const GROUP_AMOUNTS = { g3a:240, g3b:240, g2:240, g1:240, g6:200 };
+    let snapshot = {};
+    const clone = o => JSON.parse(JSON.stringify(o || {}));
+    function studentChanges(){
+        const studentPatch={};
+        Object.keys(students).forEach(c=>{
+            const now=students[c], old=snapshot[c]||{}, diff={};
+            new Set([...Object.keys(now),...Object.keys(old)]).forEach(k=>{ if(JSON.stringify(now[k])!==JSON.stringify(old[k])) diff[k]=now[k]===undefined?null:now[k]; });
+            if(Object.keys(diff).length) studentPatch[c]=diff;
+        });
+        return { studentPatch, removed: Object.keys(snapshot).filter(c=>!students[c]) };
+    }
     let ADMIN_KEY = '', secureMode = false, pendingPayments = [];
     function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
     async function apiCall(payload){
@@ -558,12 +569,14 @@
         const statusEl = document.getElementById('sync-status');
         statusEl.style.display = 'block';
         
+        if (!secureMode) { statusEl.style.display='none'; alert('❌ لم يتم الحفظ. اعمل تسجيل خروج وادخل بمفتاح الأدمن الصحيح.'); return; }
         ensureLessonIds();
         if (secureMode) {
             try {
                 const r = await apiCall({action:'adminSaveAll', adminKey: ADMIN_KEY,
-                    lessons: lessons, gradesConfig: gradesConfig, termsOpen: termsOpen, students: students});
+                    lessons: lessons, gradesConfig: gradesConfig, termsOpen: termsOpen, ...studentChanges()});
                 if (!r.ok) { alert('❌ فشل حفظ البيانات الخاصة في السيرفر: ' + (r.error||'')); statusEl.style.display='none'; return; }
+                snapshot = clone(students);
             } catch(e) { alert('❌ تعذر الاتصال بسيرفر المنصة، لم يتم النشر.'); statusEl.style.display='none'; return; }
         }
         const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE_PATH}`;
@@ -629,6 +642,7 @@
                 const st = await apiCall({action:'adminGetState', adminKey: ADMIN_KEY});
                 if (st.ok) {
                     secureMode = true;
+                    snapshot = clone(st.students);
                     pendingPayments = st.payments || [];
                     const backendHasData = (st.lessons && st.lessons.length) || (st.students && Object.keys(st.students).length);
                     if (backendHasData) {
@@ -1233,7 +1247,7 @@
         const st=await apiCall({action:'adminGetState',adminKey:ADMIN_KEY});
         if(st.ok){
             pendingPayments=st.payments||[];
-            if(st.students) students=st.students;
+            if(st.students){ students=st.students; snapshot=clone(students); }
             refreshStudentsTable(); renderPendingPayments(); renderDueList(); renderPhase1Note();
         }
     }
