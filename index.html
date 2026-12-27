@@ -975,6 +975,7 @@
                 currentStudent = student; currentCode = code;
                 accessBlocked = !student.accessAllowed;
                 attendanceInfo = r.attendance; pendingPayment = r.pendingPayment; currentStudent.rejected = r.rejectedPayment;
+                localStorage.setItem('hw_' + code, JSON.stringify(r.homework || []));
                 const fullLessons = (r.lessons && r.lessons.length) ? r.lessons : lessons;
                 let cleared = localStorage.getItem('warning_cleared_' + code);
                 if (cleared || isAutoLoad) {
@@ -1354,6 +1355,8 @@
                 if (l.duration) chips.push(`<span class="meta-chip">⏱️ ${esc(l.duration)}</span>`);
                 if (videosCount) chips.push(`<span class="meta-chip">🎬 ${videosCount} ${videosCount === 1 ? 'فيديو' : 'فيديوهات'}</span>`);
                 if (sc) chips.push(`<span class="meta-chip score">🏆 ${sc.score}/${sc.total}</span>`);
+                const hwDone = hwList().includes(String(l.lessonKey));
+                if (hwDone) chips.push(`<span class="meta-chip score">✅ تم تسليم الواجب</span>`);
                 const chipsHtml = chips.length ? `<div class="meta-chips">${chips.join('')}</div>` : '';
                 const isNew = l.added && ((Date.now() - new Date(l.added).getTime()) / 86400000) <= 7;
                 const showDoneBtn = !urlExam;
@@ -1384,10 +1387,51 @@
                                 ${urlEssay ? `<a href="${urlEssay}" target="_blank" class="link-btn btn-essay">${icons.essay} امتحان مقالي</a>` : ''}
                                 ${urlExam ? `<span onclick="handleExamClick('${safeLessonKey}', '${urlExam}')" class="link-btn btn-exam">${icons.exam} امتحان تفاعلى</span>` : ''}
                             </div>
+                            ${currentCode ? `<button class="done-toggle-btn" style="width:100%;margin-top:10px" onclick="pickHomework(this,'${safeLessonKey}')">📤 ${hwDone ? 'إرسال الواجب تاني' : 'سلّم الواجب'}</button>` : ''}
                         </div>
                     </div>`;
             }
         });
+    }
+
+    function hwList() { try { return JSON.parse(localStorage.getItem('hw_' + currentCode) || '[]'); } catch (e) { return []; } }
+    function shrinkImage(file) {
+        return new Promise((resolve, reject) => {
+            const img = new Image(), url = URL.createObjectURL(file);
+            img.onload = () => {
+                const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+                const c = document.createElement('canvas');
+                c.width = img.width * k; c.height = img.height * k;
+                c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                URL.revokeObjectURL(url);
+                resolve(c.toDataURL('image/jpeg', 0.7).split(',')[1]);
+            };
+            img.onerror = reject; img.src = url;
+        });
+    }
+    function pickHomework(btn, lessonKey) {
+        const lesson = btn.closest('.card').querySelector('.card-title').textContent;
+        const input = document.createElement('input');
+        input.type = 'file'; input.accept = 'image/*'; input.multiple = true;
+        input.onchange = async () => {
+            const files = [...input.files];
+            if (!files.length) return;
+            if (files.length > 6) return alert('أقصى عدد 6 صور في المرة.');
+            if (!confirm('ترسل ' + files.length + ' صورة لواجب: ' + lesson + '؟')) return;
+            btn.disabled = true; btn.textContent = '⏳ جاري الإرسال... متقفلش الصفحة';
+            try {
+                const images = await Promise.all(files.map(shrinkImage));
+                const r = await apiCall({ action: 'submitHomework', code: currentCode, lessonKey, lesson, images });
+                if (!r.ok) throw new Error(r.error);
+                localStorage.setItem('hw_' + currentCode, JSON.stringify([...hwList(), lessonKey]));
+                showToast('✅ تم تسليم الواجب');
+                renderLessons();
+            } catch (e) {
+                alert('❌ الواجب ماتسلمش، جرّب تاني.');
+                btn.disabled = false; btn.textContent = '📤 سلّم الواجب';
+            }
+        };
+        input.click();
     }
 
     function toggleTheme() { document.body.classList.toggle('dark-mode'); localStorage.setItem('math_theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light'); updateThemeUI(); }
