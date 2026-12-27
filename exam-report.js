@@ -23,6 +23,8 @@ function sendResultToTeacher_(r) {
   var info = {};
   try { info = JSON.parse(localStorage.getItem('student_info') || '{}') || {}; } catch (e) {}
 
+  if (!info.code) return; // لازم الطالب يكون داخل المنصة بكوده
+
   var typed = '';
   var el = document.getElementById('display-student-name') || document.getElementById('result-display-name');
   if (el) typed = (el.textContent || '').replace(/^\s*الطالب\s*:?\s*/, '').trim();
