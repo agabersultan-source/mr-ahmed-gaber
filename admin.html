@@ -989,23 +989,17 @@
     }
 
     function payButtonHtml(code, s) {
-        const info = s.payInfo || {};
+        const btn = (bg, color, text, action) => `<button class="action-btn" style="background:${bg};color:${color};border:1.5px solid ${color}" onclick="${action}">${text}</button>`;
+        const record = `recordManualPayment('${code}',this)`;
+        if (pendingPayments.some(p => p.code === code && (!p.status || p.status === 'pending')))
+            return btn('#ffedd5', '#c2410c', '⏳ مستني تأكيدك', "alert('اعتمد أو ارفض الإيصال من قسم الإيصالات')");
         const today = new Date(); today.setHours(0,0,0,0);
-        const rawDue = String(s.nextDueDate || '');
-        const dueParts = rawDue.match(/^(\d{4})-(\d{2})-(\d{2})/) || rawDue.match(/^(\d{2})-(\d{2})-(\d{4})/);
-        const due = dueParts ? (dueParts[1].length === 4
-            ? new Date(+dueParts[1], +dueParts[2] - 1, +dueParts[3])
-            : new Date(+dueParts[3], +dueParts[2] - 1, +dueParts[1])) : null;
-        const daysLeft = due ? Math.round((due - today) / 86400000) : null;
-        if (info.pending)
-            return `<button class="action-btn" style="background:#ffedd5;color:#c2410c;border:1.5px solid #f97316" onclick="recordManualPayment('${code}',this)">⏳ إيصال في المراجعة</button>`;
-        if (daysLeft !== null && daysLeft < 0)
-            return `<button class="action-btn" style="background:#fee2e2;color:#b91c1c;border:1.5px solid #ef4444" onclick="recordManualPayment('${code}',this)">🔴 لم يدفع — سجّل دفع</button>`;
-        if (info.lastDate)
-            return `<button class="action-btn" style="background:#d1fae5;color:#047857;border:1.5px solid #10b981" onclick="recordManualPayment('${code}',this)">✅ دفع ${esc(info.lastAmount)} ج (${esc(info.lastDate)})</button>`;
-        if (daysLeft !== null && daysLeft >= 0)
-            return `<button class="action-btn" style="background:#d1fae5;color:#047857;border:1.5px solid #10b981" onclick="recordManualPayment('${code}',this)">✅ دافع لحد ${esc(s.nextDueDate)}</button>`;
-        return `${payButtonHtml(code, s)}`;
+        const raw = String(s.nextDueDate || ''); // يقبل سنة-شهر-يوم أو يوم-شهر-سنة
+        const ymd = raw.match(/^(\d{4})-(\d{2})-(\d{2})/), dmy = raw.match(/^(\d{2})-(\d{2})-(\d{4})/);
+        const due = ymd ? new Date(+ymd[1], ymd[2] - 1, +ymd[3]) : dmy ? new Date(+dmy[3], dmy[2] - 1, +dmy[1]) : null;
+        if (s.lastPaidAt && (!due || due >= today))
+            return btn('#d1fae5', '#047857', '✅ دافع', record);
+        return btn('#fee2e2', '#b91c1c', '🔴 لم يدفع', record);
     }
     function refreshStudentsTable() {
         renderTermSwitches();
@@ -1044,7 +1038,7 @@
                         <button class="action-btn" style="${studentHasTerm(s,'2') ? 'background:#d1fae5; color:#059669;' : 'background:#e2e8f0; color:#64748b;'}" onclick="toggleStudentTerm('${code}','2')">الترم الثاني ${studentHasTerm(s,'2') ? '✓' : '✗'}</button>
                         <button class="action-btn" style="background:#ede9fe; color:#6d28d9;" onclick="resetStudentGrade('${code}')">إعادة ضبط الصف</button>
                         <button class="action-btn btn-edit" onclick="editStudent('${code}')">تعديل</button>
-                        <button class="action-btn" style="background:#fef08a;color:#854d0e" onclick="recordManualPayment('${code}',this)">💰 سجّل دفع</button>
+                        ${payButtonHtml(code, students[code])}
                         <button class="action-btn" style="${btnColor}" onclick="toggleStudentStatus('${code}')">${toggleBtnText}</button>
                         <button class="action-btn btn-delete" onclick="deleteStudent('${code}')">حذف نهائي</button>
                     </td>
