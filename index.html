@@ -14,8 +14,8 @@
     <meta name="apple-mobile-web-app-title" content="المؤسس">
     
     <!-- أيقونة المتصفح والشاشة الرئيسية موحدة على ملف logo.jpg -->
-    <link rel="icon" type="image/jpeg" href="logo.jpg">
-    <link rel="apple-touch-icon" href="logo.jpg">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
     
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -370,6 +370,14 @@
     </style>
 </head>
 <body>
+<div id="appSplash" style="position:fixed;inset:0;z-index:99999;background:#0f172a url('splash.jpg') center/contain no-repeat;display:none;transition:opacity .3s"></div>
+<script>
+(function(){ var s=document.getElementById('appSplash');
+  if(!(matchMedia('(display-mode: standalone)').matches || navigator.standalone)){ s.remove(); return; }
+  s.style.display='block';
+  setTimeout(function(){ s.style.opacity='0'; setTimeout(function(){ s.remove(); },300); },1500);
+})();
+</script>
 
 <!-- 🎬 الشاشة المنبثقة الذكية لعرض فيديوهات اليوتيوب داخل المنصة -->
 <div id="video-popup-overlay">
