@@ -991,7 +991,11 @@
     function payButtonHtml(code, s) {
         const info = s.payInfo || {};
         const today = new Date(); today.setHours(0,0,0,0);
-        const due = s.nextDueDate ? new Date(s.nextDueDate + 'T00:00:00') : null;
+        const rawDue = String(s.nextDueDate || '');
+        const dueParts = rawDue.match(/^(\d{4})-(\d{2})-(\d{2})/) || rawDue.match(/^(\d{2})-(\d{2})-(\d{4})/);
+        const due = dueParts ? (dueParts[1].length === 4
+            ? new Date(+dueParts[1], +dueParts[2] - 1, +dueParts[3])
+            : new Date(+dueParts[3], +dueParts[2] - 1, +dueParts[1])) : null;
         const daysLeft = due ? Math.round((due - today) / 86400000) : null;
         if (info.pending)
             return `<button class="action-btn" style="background:#ffedd5;color:#c2410c;border:1.5px solid #f97316" onclick="recordManualPayment('${code}',this)">⏳ إيصال في المراجعة</button>`;
