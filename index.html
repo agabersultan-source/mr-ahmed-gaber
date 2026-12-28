@@ -78,11 +78,15 @@
         }
         .warning-box {
             background: #1e293b; padding: 40px 30px; border-radius: 24px;
-            border: 2px solid #ef4444; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            border: 2px solid #22c55e; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
             max-width: 465px; width: 100%;
         }
-        .warning-box h3 { color: #ef4444; font-weight: 900; font-size: 1.6rem; margin-bottom: 15px; }
+        .warning-box h3 { color: #4ade80; font-weight: 900; font-size: 1.6rem; margin-bottom: 15px; }
         .warning-box p { color: #cbd5e1; font-weight: 600; font-size: 1.05rem; margin-bottom: 25px; line-height: 1.7; }
+        .welcome-name { font-size: 1.35rem; font-weight: 900; color: #fff; margin-bottom: 18px; }
+        .welcome-note { background: rgba(34,197,94,.10); border: 1.5px solid rgba(34,197,94,.45); border-radius: 14px; padding: 14px 16px; margin-bottom: 22px; text-align: right; }
+        .welcome-note strong { color: #86efac; display: block; margin-bottom: 6px; }
+        .welcome-note span { color: #cbd5e1; font-weight: 600; line-height: 1.7; }
         .warning-btns { display: flex; gap: 15px; }
         .btn-agree { background: #22c55e; width: 100%; padding: 14px; font-size: 1.1rem; font-weight: 800; border-radius: 12px; border:none; color:white; cursor:pointer;}
         .btn-agree:hover { background: #16a34a; transform: translateY(-2px); }
@@ -352,6 +356,10 @@
         .account-card h3{font-size:1.2rem;font-weight:900;margin-bottom:6px}
         .account-card .acc-line{font-weight:700;color:#dbeafe;line-height:1.9}
         .account-card .acc-due-soon{color:#fde68a}.account-card .acc-overdue{color:#fecaca}
+        .due-pill{display:inline-block;margin-top:8px;padding:7px 16px;border-radius:999px;font-weight:900;font-size:1.02rem;background:rgba(16,185,129,.18);border:1.5px solid #10b981;color:#a7f3d0}
+        .due-pill b{font-size:1.25rem;padding:0 2px}
+        .due-pill.soon{background:rgba(245,158,11,.20);border-color:#f59e0b;color:#fde68a}
+        .due-pill.over{background:rgba(239,68,68,.20);border-color:#ef4444;color:#fecaca}
         .acc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
         .acc-btn{border:none;cursor:pointer;font-weight:900;padding:12px 20px;border-radius:50px;font-size:1rem}
         .acc-btn-pay{background:linear-gradient(135deg,#ffe066,#f59e0b);color:#0b132b}
@@ -399,24 +407,34 @@
         <button class="close-login-btn" onclick="closeLoginModal()">✕</button>
         <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" style="width: 55px; height: 55px; margin-bottom: 15px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
         <h2>بوابة المؤسس التعليمية 🏰</h2>
-        <p>هذا الدرس حصري للمشتركين! اختر صفك ثم أدخل كود الاشتراك:</p>
-        <div class="login-step">1️⃣ اختر صفك الدراسي:</div>
-        <div id="login-grade-list" style="margin-bottom:14px;"></div>
-        <div class="login-step">2️⃣ أدخل كود الاشتراك:</div>
-        <input type="text" id="student-code-input" placeholder="🔐 أدخل الكود هنا (مثال: Mo_4321)..." style="text-align: center; font-size: 1.1rem; margin-bottom: 20px;">
-        <button class="btn btn-login" onclick="checkStudent()">🚀 تفعيل وفتح المنصة الآن</button>
+        <p id="login-intro">هذا الدرس حصري للمشتركين! اختر صفك الدراسي:</p>
+        <div id="login-step-grade">
+            <div class="login-step">1️⃣ اختر صفك الدراسي:</div>
+            <div id="login-grade-list" style="margin-bottom:14px;"></div>
+        </div>
+        <div id="login-step-code" style="display:none;">
+            <div class="login-step" id="login-chosen-grade"></div>
+            <div class="login-step">2️⃣ أدخل كود الاشتراك:</div>
+            <input type="text" id="student-code-input" placeholder="🔐 أدخل الكود هنا (مثال: Mo_4321)..." style="text-align: center; font-size: 1.1rem; margin-bottom: 20px;" onkeydown="if(event.key==='Enter')checkStudent()">
+            <button class="btn btn-login" onclick="checkStudent()">🚀 تفعيل وفتح المنصة الآن</button>
+            <button type="button" class="btn" style="background:#475569;margin-top:10px;" onclick="showLoginStep(1)">↩️ تغيير الصف</button>
+        </div>
         <div class="app-ver" id="app-ver"></div>
     </div>
 </div>
 
-<!-- شاشة التحذير الأمني الذكية -->
+<!-- نافذة الترحيب بعد تفعيل الكود -->
 <div id="security-modal">
     <div class="warning-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" style="width: 60px; height: 60px; margin-bottom: 15px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-        <h3>⚠️ تعليمات أمنية هامة!</h3>
-        <p><strong>احذر:</strong> مشاركة هذا الكود مع أي شخص آخر أو تشغيله على أكثر من جهاز قد يعرض حسابك ومنصتك للغلق النهائي فوراً والتحقيق القانوني.</p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" style="width: 60px; height: 60px; margin-bottom: 15px;"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12.5 11 15.5 16 9.5"></polyline></svg>
+        <h3>✅ تم تفعيل كودك بنجاح!</h3>
+        <div class="welcome-name" id="welcome-name"></div>
+        <div class="welcome-note">
+            <strong>📌 معلومة مهمة قبل ما تبدأ</strong>
+            <span>الكود ده خاص بيك أنت بس، فما تشاركهوش مع أي حد ولا تشغّله على أكتر من جهاز، عشان حسابك يفضل شغال وما يتقفلش.</span>
+        </div>
         <div class="warning-btns">
-            <button class="btn-agree" onclick="acceptSecurityWarning()">✅ أوافق على الشروط</button>
+            <button class="btn-agree" onclick="acceptSecurityWarning()">🚀 فهمت، ابدأ المذاكرة</button>
         </div>
     </div>
 </div>
@@ -445,7 +463,7 @@
         </div>
         
         <div class="brand-center">
-            <img id="teacher-img" src="logo.jpg" alt="مستر أحمد جابر" class="teacher-avatar-lg">
+            <img id="teacher-img" src="icon-512.png" alt="مستر أحمد جابر" class="teacher-avatar-lg">
             <h1>مستر أحمد جابر</h1>
             <p>المؤسس في الرياضيات</p>
         </div>
@@ -740,13 +758,14 @@
         const st = currentStudent;
         let dueHtml = '';
         if (st.nextDueDate) {
-            const cls = st.daysLeft < 0 ? 'acc-overdue' : (st.daysLeft <= 7 ? 'acc-due-soon' : '');
-            const when = st.daysLeft < 0 ? `متأخر ${Math.abs(st.daysLeft)} يوم` :
-                st.daysLeft === 0 ? 'النهاردة آخر يوم' : `باقي ${st.daysLeft} يوم`;
-            dueHtml = `<div class="acc-line ${cls}">💳 ${esc(st.dueType || 'المستحق')}: ${esc(st.dueAmount)} جنيه — الاستحقاق ${fmtDateAr(st.nextDueDate)} (${when})</div>`;
+            dueHtml = st.daysLeft < 0
+                ? `<div><span class="due-pill over">⚠️ تاريخ الدفع فات من <b>${Math.abs(st.daysLeft)}</b> يوم</span></div>`
+                : st.daysLeft === 0
+                ? `<div><span class="due-pill over">⚠️ تاريخ الدفع النهاردة</span></div>`
+                : `<div><span class="due-pill ${st.daysLeft <= 7 ? 'soon' : ''}">⏳ باقي على تاريخ الدفع <b>${st.daysLeft}</b> يوم</span></div>`;
         }
         if (pendingPayment) dueHtml += `<div class="acc-line acc-due-soon">⏳ إيصال الدفع وصلنا وهو في المراجعة، هيتفعّل اشتراكك فور الاعتماد.</div>`;
-        if (accessBlocked) dueHtml += `<div class="acc-line acc-overdue">🔒 اشتراكك انتهى والمنصة مقفولة. جدد اشتراكك (${esc(st.dueAmount)} جنيه) من الزرار اللي تحت وارفع الإيصال، وهيتفتح فور الاعتماد.</div>`;
+        if (accessBlocked) dueHtml += `<div class="acc-line acc-overdue">🔒 اشتراكك انتهى والمنصة مقفولة. جدد من زرار «ادفع الآن» وارفع الإيصال، وهيتفتح فور الاعتماد.</div>`;
         if (!pendingPayment && st.rejected) dueHtml += `<div class="acc-line acc-overdue">❌ الإيصال اترفض${st.rejected.note ? ': ' + esc(st.rejected.note) : ''}. ارفع إيصال صحيح.</div>`;
         let attHtml = '';
         // طالب المجموعة بس هو اللي يشوف الحصة والحضور؛ طالب المنصة لا
@@ -922,7 +941,7 @@
         }
     }
 
-    const APP_VERSION = 'v2026.12.26-phase1.1';
+    const APP_VERSION = 'v2026.12.28-phase1.9';
     let loginPickedGrade = null;
 
     function gradeTitleById(id) { const g = gradesConfig.find(x => x.id === id); return g ? g.title : id; }
@@ -932,7 +951,7 @@
         if (!box) return;
         box.style.display = gradesConfig.length > 1 ? 'block' : 'none';
         box.innerHTML = gradesConfig.map(g => `<button type="button" class="gp-btn ${loginPickedGrade === g.id ? 'selected' : ''}" data-id="${esc(g.id)}">${esc(g.title)}</button>`).join('');
-        box.querySelectorAll('.gp-btn').forEach(b => { b.onclick = () => { loginPickedGrade = b.dataset.id; renderLoginGrades(); }; });
+        box.querySelectorAll('.gp-btn').forEach(b => { b.onclick = () => { loginPickedGrade = b.dataset.id; renderLoginGrades(); showLoginStep(2); }; });
     }
 
     function bindOrValidateGrade(code, student) {
@@ -952,9 +971,27 @@
         return null;
     }
 
+    function showLoginStep(step) {
+        const gradeStep = document.getElementById('login-step-grade');
+        const codeStep = document.getElementById('login-step-code');
+        if (!gradeStep || !codeStep) return;
+        const toCode = step === 2 || gradesConfig.length <= 1;
+        gradeStep.style.display = toCode ? 'none' : 'block';
+        codeStep.style.display = toCode ? 'block' : 'none';
+        document.getElementById('login-intro').innerText = toCode
+            ? 'أدخل كود الاشتراك الخاص بك لفتح المنصة:'
+            : 'هذا الدرس حصري للمشتركين! اختر صفك الدراسي:';
+        if (toCode) {
+            document.getElementById('login-chosen-grade').innerText =
+                loginPickedGrade ? '🎓 صفك: ' + gradeTitleById(loginPickedGrade) : '';
+            setTimeout(() => document.getElementById('student-code-input').focus(), 50);
+        }
+    }
+
     function openLoginModal() {
         loginPickedGrade = null;
         renderLoginGrades();
+        showLoginStep(1);
         document.getElementById('app-ver').innerText = APP_VERSION;
         document.getElementById('login-overlay').style.display = 'flex';
     }
@@ -993,7 +1030,7 @@
                 } else {
                     window.tempStudentData = { code, lessons: fullLessons, name: student.name, student };
                     document.getElementById('login-overlay').style.display = 'none';
-                    document.getElementById('security-modal').style.display = 'flex';
+                    showWelcomeModal(student.name);
                 }
                 return;
             }
@@ -1016,7 +1053,7 @@
                     } else {
                         window.tempStudentData = { code: code, lessons: data.lessons, name: student.name, student: student };
                         document.getElementById('login-overlay').style.display = 'none';
-                        document.getElementById('security-modal').style.display = 'flex';
+                        showWelcomeModal(student.name);
                     }
                 } else {
                     if(isAutoLoad) localStorage.removeItem('user_code');
@@ -1029,6 +1066,12 @@
         } catch(e) {
             if(!isAutoLoad) alert("⚠️ تعذر التحقق من الكود حالياً. تأكد من وجود ملف data.json");
         }
+    }
+
+    function showWelcomeModal(name) {
+        const first = String(name || '').trim().split(' ')[0];
+        document.getElementById('welcome-name').innerText = first ? '👋 أهلاً يا ' + first : '👋 أهلاً بيك';
+        document.getElementById('security-modal').style.display = 'flex';
     }
 
     function acceptSecurityWarning() {
