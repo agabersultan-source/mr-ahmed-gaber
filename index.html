@@ -913,7 +913,7 @@
         }
     }
 
-    const APP_VERSION = 'v2026.12.27-phase1.4';
+    const APP_VERSION = 'v2026.12.26-phase1.1';
     let loginPickedGrade = null;
 
     function gradeTitleById(id) { const g = gradesConfig.find(x => x.id === id); return g ? g.title : id; }
@@ -1395,16 +1395,38 @@
     }
 
     function hwList() { try { return JSON.parse(localStorage.getItem('hw_' + currentCode) || '[]'); } catch (e) { return []; } }
+    // ملف PDF من صور JPEG: كل صورة في صفحة
+    function buildPdf(pages) {
+        const parts = [], offsets = []; let len = 0;
+        const put = s => { parts.push(s); len += s.length; };
+        const obj = (n, body) => { offsets[n] = len; put(n + ' 0 obj\n' + body + '\nendobj\n'); };
+        put('%PDF-1.4\n');
+        obj(1, '<</Type/Catalog/Pages 2 0 R>>');
+        obj(2, '<</Type/Pages/Count ' + pages.length + '/Kids[' + pages.map((p, i) => (3 + i * 3) + ' 0 R').join(' ') + ']>>');
+        pages.forEach((p, i) => {
+            const n = 3 + i * 3, jpg = atob(p.data), W = 595, H = Math.round(595 * p.h / p.w);
+            const draw = 'q ' + W + ' 0 0 ' + H + ' 0 0 cm /I Do Q';
+            obj(n, '<</Type/Page/Parent 2 0 R/MediaBox[0 0 ' + W + ' ' + H + ']/Resources<</XObject<</I ' + (n + 2) + ' 0 R>>>>/Contents ' + (n + 1) + ' 0 R>>');
+            obj(n + 1, '<</Length ' + draw.length + '>>\nstream\n' + draw + '\nendstream');
+            obj(n + 2, '<</Type/XObject/Subtype/Image/Width ' + p.w + '/Height ' + p.h + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + jpg.length + '>>\nstream\n' + jpg + '\nendstream');
+        });
+        const xref = len, size = 3 + pages.length * 3;
+        put('xref\n0 ' + size + '\n0000000000 65535 f \n');
+        for (let n = 1; n < size; n++) put(String(offsets[n]).padStart(10, '0') + ' 00000 n \n');
+        put('trailer\n<</Size ' + size + '/Root 1 0 R>>\nstartxref\n' + xref + '\n%%EOF');
+        return btoa(parts.join(''));
+    }
+
     function shrinkImage(file) {
         return new Promise((resolve, reject) => {
             const img = new Image(), url = URL.createObjectURL(file);
             img.onload = () => {
                 const k = Math.min(1, 1600 / Math.max(img.width, img.height));
                 const c = document.createElement('canvas');
-                c.width = img.width * k; c.height = img.height * k;
+                c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
                 c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
                 URL.revokeObjectURL(url);
-                resolve(c.toDataURL('image/jpeg', 0.7).split(',')[1]);
+                resolve({ data: c.toDataURL('image/jpeg', 0.7).split(',')[1], w: c.width, h: c.height });
             };
             img.onerror = reject; img.src = url;
         });
@@ -1421,7 +1443,7 @@
             btn.disabled = true; btn.textContent = '⏳ جاري الإرسال... متقفلش الصفحة';
             try {
                 const images = await Promise.all(files.map(shrinkImage));
-                const r = await apiCall({ action: 'submitHomework', code: currentCode, lessonKey, lesson, images });
+                const r = await apiCall({ action: 'submitHomework', code: currentCode, lessonKey, lesson, pages: images.length, pdf: buildPdf(images) });
                 if (!r.ok) throw new Error(r.error);
                 localStorage.setItem('hw_' + currentCode, JSON.stringify([...hwList(), lessonKey]));
                 showToast('✅ تم تسليم الواجب');
