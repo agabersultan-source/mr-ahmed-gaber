@@ -253,6 +253,8 @@
                 <input type="number" id="student-due-amount" placeholder="💰 المبلغ المستحق (جنيه)" min="0">
                 <label style="font-weight:700">📅 تاريخ الاستحقاق القادم<input type="date" id="student-next-due"></label>
                 <label style="font-weight:700">🕐 مهلة السماح بعد الاستحقاق (أيام) — ٠ = قفل فوري<input type="number" id="student-grace" min="0" value="0"></label>
+                <label style="font-weight:700">📱 حد الأجهزة للكود — ٠ = بدون حد<input type="number" id="student-max-devices" min="0" value="0"></label>
+                <label style="font-weight:700;display:flex;align-items:center;gap:8px"><input type="checkbox" id="student-reset-devices" style="width:auto"> تصفير الأجهزة المسجلة عند الحفظ <span id="student-devices-count" style="color:#64748b"></span></label>
             </div>
             <button id="save-student-btn" class="btn" style="background: linear-gradient(135deg, #059669, #10b981); width: 100%; margin-bottom: 25px;" onclick="addStudent()">
                 ☁️ إضافة الطالب لقائمة المشتركين وتحديث السيرفر
@@ -959,6 +961,8 @@
             dueAmount: amount,
             nextDueDate: document.getElementById('student-next-due').value || (old && old.nextDueDate) || '',
             graceDays: Number(document.getElementById('student-grace').value || 0),
+            maxDevices: Number(document.getElementById('student-max-devices').value || 0),
+            ...(document.getElementById('student-reset-devices').checked ? { devices: [] } : {}),
             lastPaidAt: (old && old.lastPaidAt) || ''
         };
     }
@@ -979,6 +983,9 @@
         document.getElementById('student-due-amount').value = s.dueAmount || '';
         document.getElementById('student-next-due').value = s.nextDueDate || '';
         document.getElementById('student-grace').value = (s.graceDays == null ? 0 : s.graceDays);
+        document.getElementById('student-max-devices').value = s.maxDevices || 0;
+        document.getElementById('student-reset-devices').checked = false;
+        document.getElementById('student-devices-count').textContent = '(مسجل حالياً: ' + ((s.devices || []).length) + ' جهاز)';
     }
 
     function refreshStudentsTable() {
@@ -1214,16 +1221,19 @@
                 <strong>${esc(p.name)}</strong><span>(${esc(p.code)})</span>
                 <span>${esc(p.type)} — ${esc(p.amount)} جنيه</span><span style="color:#64748b">${esc(p.createdAt)}</span>
                 ${p.receiptUrl ? `<a class="action-btn btn-edit" target="_blank" href="${esc(p.receiptUrl)}">👁️ الإيصال</a>` : `<span>📨 الإيصال على تليجرام: ${esc(p.id)}</span>`}
-                <button class="action-btn" style="background:#d1fae5;color:#059669" onclick="reviewPayment('${esc(p.id)}','approve')">✅ اعتماد وتمديد الاشتراك</button>
-                <button class="action-btn btn-delete" onclick="reviewPayment('${esc(p.id)}','reject')">رفض</button>
+                <button class="action-btn" style="background:#d1fae5;color:#059669" onclick="reviewPayment('${esc(p.id)}','approve',this)">✅ اعتماد وتمديد الاشتراك</button>
+                <button class="action-btn btn-delete" onclick="reviewPayment('${esc(p.id)}','reject',this)">رفض</button>
             </div>`).join('');
     }
-    async function reviewPayment(id,decision){
+    async function reviewPayment(id,decision,btn){
         if(decision==='approve' && !confirm('اعتماد الدفع وتمديد الاشتراك حسب خطة الطالب وتفعيله؟')) return;
         const note = decision==='reject' ? (prompt('سبب الرفض (اختياري):')||'') : '';
-        const r=await apiCall({action:'adminReviewPayment',adminKey:ADMIN_KEY,paymentId:id,decision,note});
-        if(r.ok){ alert(decision==='approve' ? ('✅ تم الاعتماد، الاستحقاق الجديد: '+r.newDueDate) : 'تم الرفض'); refreshPhase1(); }
-        else alert('❌ '+(r.error||'حصلت مشكلة'));
+        if(btn) btn.disabled = true;
+        try {
+            const r=await apiCall({action:'adminReviewPayment',adminKey:ADMIN_KEY,paymentId:id,decision,note});
+            if(r.ok){ alert(decision==='approve' ? ('✅ تم الاعتماد، الاستحقاق الجديد: '+r.newDueDate) : 'تم الرفض'); refreshPhase1(); }
+            else { alert('❌ '+(r.error||'حصلت مشكلة')); if(btn) btn.disabled = false; }
+        } catch(e) { alert('⚠️ الشبكة وقعت، جرّب تاني.'); if(btn) btn.disabled = false; }
     }
     function renderDueList(){
         const el=document.getElementById('due-list'); if(!el) return;
@@ -1244,7 +1254,9 @@
     }
     async function refreshPhase1(){
         if(!secureMode){ renderPhase1Note(); return; }
-        const st=await apiCall({action:'adminGetState',adminKey:ADMIN_KEY});
+        let st;
+        try { st=await apiCall({action:'adminGetState',adminKey:ADMIN_KEY}); }
+        catch(e) { alert('⚠️ الشبكة وقعت أثناء التحديث، جرّب تاني.'); return; }
         if(st.ok){
             pendingPayments=st.payments||[];
             if(st.students){ students=st.students; snapshot=clone(students); }

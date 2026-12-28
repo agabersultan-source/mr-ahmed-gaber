@@ -24,7 +24,7 @@ var SHEETS = {
 var HEADERS = {
   progress: ['code','data','updatedAt'],
   homework: ['createdAt','code','name','lessonKey','lesson','pages','count'],
-  students: ['code','name','status','grades','terms','groupId','phone','parentPhone','dueType','dueAmount','nextDueDate','lastPaidAt','graceDays','resetAt','plan','planMonths','studentType'],
+  students: ['code','name','status','grades','terms','groupId','phone','parentPhone','dueType','dueAmount','nextDueDate','lastPaidAt','graceDays','resetAt','plan','planMonths','studentType','maxDevices','devices'],
   payments: ['id','createdAt','code','name','type','amount','receiptFileId','receiptUrl','status','reviewedAt','note','newDueDate'],
   attendance: ['id','createdAt','date','sessionId','groupId','code','name','minutesAfterStart'],
   sessions: ['id','date','groupId','code','openedAt','closesAt','status','meetLink','meetUpdatedAt'],
@@ -37,7 +37,7 @@ var HEADER_AR = {
   status:'الحالة', grades:'الصفوف', terms:'الترمات', groupId:'المجموعة', phone:'موبايل الطالب',
   parentPhone:'موبايل ولي الأمر', dueType:'نوع المستحق', dueAmount:'المبلغ المستحق',
   nextDueDate:'تاريخ الدفع القادم', lastPaidAt:'تاريخ آخر دفع', graceDays:'أيام السماح',
-  resetAt:'وقت إعادة الضبط', plan:'الخطة', planMonths:'مدة الخطة بالشهور', studentType:'نوع الطالب',
+  resetAt:'وقت إعادة الضبط', plan:'الخطة', planMonths:'مدة الخطة بالشهور', studentType:'نوع الطالب', maxDevices:'حد الأجهزة', devices:'الأجهزة المسجلة',
   type:'النوع', amount:'المبلغ', receiptFileId:'معرف ملف الإيصال', receiptUrl:'رابط الإيصال',
   reviewedAt:'تاريخ المراجعة', note:'ملحوظة', newDueDate:'تاريخ الاستحقاق الجديد',
   date:'التاريخ', sessionId:'معرف الحصة', minutesAfterStart:'دقائق التأخير',
@@ -82,7 +82,7 @@ function setup() {
 }
 
 function doGet() {
-  return json_({ ok: true, service: 'almouassis-platform', version: 'phase1-v9' });
+  return json_({ ok: true, service: 'almouassis-platform', version: 'phase1-v10' });
 }
 
 function doPost(e) {
@@ -131,6 +131,17 @@ function login_(d) {
   var pub = publicStudent_(st);
   // طالب منصة من غير صف مسجل: الصف اللي اختاره عند أول دخول يتربط بكوده
   // ويتسجل في الشيت، وإلا السيرفر ما يبعتش دروسه أصلاً
+  // حد الأجهزة: ٠ = بدون حد، وغير كده الجهاز الجديد يترفض لو الحد اكتمل
+  var maxDev = Number(st.maxDevices || 0);
+  var deviceId = clean_(d.deviceId, 60);
+  if (maxDev > 0 && deviceId) {
+    var devices = parseArr_(st.devices);
+    var known = devices.filter(function(x){ return x && x.id === deviceId; })[0];
+    if (!known && devices.length >= maxDev) return { ok: false, error: 'device_limit' };
+    if (known) known.lastSeen = todayStr_();
+    else devices.push({ id: deviceId, firstSeen: todayStr_(), lastSeen: todayStr_() });
+    try { updateStudent_(code, { devices: JSON.stringify(devices) }); } catch (e) {}
+  }
   var picked = clean_(d.grade, 20);
   var validGrades = ['6', '1_prep', '2_prep', '3_prep'];
   if (!pub.grades.length && validGrades.indexOf(picked) > -1) {
@@ -320,10 +331,41 @@ function adminSaveAll_(d) {
 /* بنعدّل الحقول اللي اتغيرت بس، فنسخة قديمة في المتصفح ما تمسحش اعتماد دفع */
 function patchStudents_(patch, removed) {
   if (!Object.keys(patch).length && !removed.length) return;
-  var all = studentsObject_();
-  removed.forEach(function(c){ delete all[c]; });
-  Object.keys(patch).forEach(function(c){ all[c] = Object.assign(all[c] || {}, patch[c]); });
-  replaceStudents_(all);
+  var sh = sheet_('students');
+  var list = rows_(sh);
+  var rowOf = {};
+  list.forEach(function(r, i){ if (r.code) rowOf[String(r.code)] = i + 2; });
+  // حذف من تحت لفوق عشان أرقام الصفوف ما تتلخبطش
+  removed.map(function(c){ return rowOf[String(c)]; }).filter(Boolean)
+    .sort(function(a, b){ return b - a; })
+    .forEach(function(row){ sh.deleteRow(row); });
+  Object.keys(patch).forEach(function(code){
+    var fields = patch[code] || {};
+    if (rowOf[code] && removed.indexOf(code) < 0) {
+      // تحديث الحقول المرسلة بس في صف الطالب نفسه
+      Object.keys(fields).forEach(function(k){
+        var c = HEADERS.students.indexOf(k);
+        if (c < 0) return;
+        var v = fields[k];
+        if (k === 'grades' || k === 'terms' || k === 'devices') v = JSON.stringify(v || []);
+        sh.getRange(rowOf[code], c + 1).setValue(arValue_(k, v));
+      });
+    } else {
+      var s = Object.assign({ name:'', status:'active', grades:[], terms:['1','2'], groupId:'',
+        phone:'', parentPhone:'', dueType:'', dueAmount:0, nextDueDate:'', lastPaidAt:'',
+        graceDays:0, resetAt:0, plan:'', planMonths:1, studentType:'', maxDevices:0, devices:[] }, fields);
+      sh.appendRow([code, clean_(s.name, 80), arValue_('status', s.status || 'active'),
+        JSON.stringify(s.grades || []), JSON.stringify(s.terms || ['1','2']),
+        s.groupId || '', String(s.phone || ''), String(s.parentPhone || ''),
+        s.dueType || '', Number(s.dueAmount || 0), s.nextDueDate || '',
+        s.lastPaidAt || '', Number(s.graceDays || 0), Number(s.resetAt || 0),
+        arValue_('plan', s.plan || ''), Math.max(1, Number(s.planMonths || 1)),
+        arValue_('studentType', s.studentType || ''), Number(s.maxDevices || 0),
+        JSON.stringify(s.devices || [])]);
+      var last = sh.getLastRow();
+      sh.getRange(last, 7, 1, 2).setNumberFormat('@');
+    }
+  });
 }
 
 function reviewPayment_(d) {
@@ -496,6 +538,7 @@ function publicStudent_(st) {
     dueType: st.dueType || '', dueAmount: Number(st.dueAmount || 0), plan: st.plan || '', planMonths: Number(st.planMonths || 1),
     nextDueDate: due, lastPaidAt: st.lastPaidAt || '', graceDays: grace,
     daysLeft: daysLeft, resetAt: Number(st.resetAt || 0),
+    maxDevices: Number(st.maxDevices || 0), devicesCount: parseArr_(st.devices).length,
     accessAllowed: active && !overdueBeyondGrace,
     blockReason: !active ? 'inactive' : (overdueBeyondGrace ? 'payment_overdue' : '')
   };
@@ -578,7 +621,8 @@ function studentsObject_() {
       nextDueDate: r.nextDueDate || '', lastPaidAt: r.lastPaidAt || '',
       graceDays: Number(r.graceDays || 0), resetAt: Number(r.resetAt || 0),
       plan: r.plan || '', planMonths: Number(r.planMonths || 1),
-      studentType: r.studentType || ''
+      studentType: r.studentType || '',
+      maxDevices: Number(r.maxDevices || 0), devices: parseArr_(r.devices)
     };
   });
   return obj;
@@ -593,7 +637,8 @@ function replaceStudents_(obj) {
       s.groupId || '', String(s.phone || ''), String(s.parentPhone || ''),
       s.dueType || '', Number(s.dueAmount || 0), s.nextDueDate || '',
       s.lastPaidAt || '', Number(s.graceDays == null ? 3 : s.graceDays), Number(s.resetAt || 0),
-      arValue_('plan', s.plan || ''), Math.max(1, Number(s.planMonths || 1)), arValue_('studentType', s.studentType || '')];
+      arValue_('plan', s.plan || ''), Math.max(1, Number(s.planMonths || 1)), arValue_('studentType', s.studentType || ''),
+      Number(s.maxDevices || 0), JSON.stringify(s.devices || [])];
   });
   var last = sh.getLastRow();
   if (last > 1) sh.getRange(2, 1, last - 1, HEADERS.students.length).clearContent();

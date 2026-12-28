@@ -941,7 +941,7 @@
         }
     }
 
-    const APP_VERSION = 'v2026.12.28-phase1.13';
+    const APP_VERSION = 'v2026.12.28-phase1.14';
     let loginPickedGrade = null;
 
     function gradeTitleById(id) { const g = gradesConfig.find(x => x.id === id); return g ? g.title : id; }
@@ -1006,7 +1006,9 @@
         if (isAutoLoad && PLATFORM_API_URL) {
             try {
                 const c = JSON.parse(localStorage.getItem('login_cache') || 'null');
-                if (c && c.code === code && c.student.accessAllowed && c.student.grades.length) {
+                const cacheDue = c && c.student && c.student.nextDueDate;
+                    const cacheExpired = cacheDue && (new Date(cacheDue + 'T23:59:59').getTime() + (Number(c.student.graceDays || 0) * 86400000) < Date.now());
+                    if (c && c.code === code && c.student.accessAllowed && c.student.grades.length && !cacheExpired) {
                     if (c.gradesConfig.length) gradesConfig = c.gradesConfig;
                     applyTermsOpen(c);
                     currentStudent = c.student; currentCode = code; accessBlocked = false;
@@ -1020,8 +1022,11 @@
             if (PLATFORM_API_URL) {
                 let pickedGrade = loginPickedGrade;
                 if (!pickedGrade) { try { pickedGrade = (JSON.parse(localStorage.getItem('chosen_grade_' + code) || 'null') || {}).grade || null; } catch (e) {} }
-                const r = await apiCall({ action: 'login', code, grade: pickedGrade || '' });
+                let deviceId = localStorage.getItem('almouassis_device_id');
+                if (!deviceId) { deviceId = 'dev_' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('almouassis_device_id', deviceId); }
+                const r = await apiCall({ action: 'login', code, grade: pickedGrade || '', deviceId });
                 if (!r.ok) {
+                    if (r.error === 'device_limit') { localStorage.removeItem('login_cache'); alert('📱 الكود ده وصل لحد الأجهزة المسموح بيه. ادخل من جهازك الأساسي أو كلّم مستر أحمد جابر.'); return; }
                     if (r.error !== 'invalid_code') { (isAutoLoad ? showToast : alert)('⚠️ السيرفر مشغول، حدّث الصفحة بعد دقيقة.'); return; }
                     if (isAutoLoad) localStorage.removeItem('user_code');
                     localStorage.removeItem('login_cache');
