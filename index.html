@@ -625,6 +625,7 @@
             completedLessons.push(key);
             localStorage.setItem('math_completed_lessons', JSON.stringify(completedLessons));
         }
+        queueProgress({ [key]: 1 }, { [key]: examScores[key] });
         showToast(`🎉 أحسنت! نتيجتك ${examScores[key].score}/${examScores[key].total} وتم تسجيل الدرس كمنجز`);
         renderLessons();
     }
@@ -984,6 +985,7 @@
                 accessBlocked = !student.accessAllowed;
                 attendanceInfo = r.attendance; pendingPayment = r.pendingPayment; currentStudent.rejected = r.rejectedPayment;
                 localStorage.setItem('hw_' + code, JSON.stringify(r.homework || []));
+                applyServerProgress(code, r.progress);
                 const fullLessons = (r.lessons && r.lessons.length) ? r.lessons : lessons;
                 let cleared = localStorage.getItem('warning_cleared_' + code);
                 if (cleared || isAutoLoad) {
@@ -1228,10 +1230,56 @@
         window.open(examUrl, '_blank');
     }
 
+    // ===== مزامنة التقدم مع السيرفر =====
+    function readJson(k) { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } }
+    function pendingOf(code) { return readJson('math_pending_' + code) || { done: {}, scores: {} }; }
+    function queueProgress(done, scores) {
+        const code = currentCode || localStorage.getItem('math_progress_owner');
+        if (!code) return;
+        const p = pendingOf(code);
+        Object.assign(p.done, done); Object.assign(p.scores, scores);
+        localStorage.setItem('math_pending_' + code, JSON.stringify(p));
+        flushProgress(code);
+    }
+    let progressSending = false;
+    async function flushProgress(code) {
+        const p = pendingOf(code);
+        if (progressSending || (!Object.keys(p.done).length && !Object.keys(p.scores).length)) return;
+        progressSending = true;
+        let ok = false;
+        try { ok = (await apiCall({ action: 'saveProgress', code, done: p.done, scores: p.scores })).ok; } catch (e) {}
+        progressSending = false;
+        if (!ok) return; // هيتبعت تاني عند الدخول الجاي
+        const now = pendingOf(code);
+        ['done', 'scores'].forEach(part => Object.keys(p[part]).forEach(k => {
+            if (JSON.stringify(now[part][k]) === JSON.stringify(p[part][k])) delete now[part][k];
+        }));
+        localStorage.setItem('math_pending_' + code, JSON.stringify(now));
+        flushProgress(code);
+    }
+    function applyServerProgress(code, server) {
+        if (!server) return;
+        const owner = localStorage.getItem('math_progress_owner');
+        const p = pendingOf(code);
+        if (!owner) { // أول مرة: ارفع التقدم القديم اللي على الجهاز
+            completedLessons.forEach(k => { if (!(k in p.done)) p.done[k] = 1; });
+            Object.keys(examScores).forEach(k => { if (!server.scores[k]) p.scores[k] = examScores[k]; });
+            localStorage.setItem('math_pending_' + code, JSON.stringify(p));
+        }
+        const done = Object.assign({}, server.done, p.done);
+        completedLessons = Object.keys(done).filter(k => done[k]);
+        examScores = Object.assign({}, server.scores, p.scores);
+        localStorage.setItem('math_completed_lessons', JSON.stringify(completedLessons));
+        localStorage.setItem('math_scores', JSON.stringify(examScores));
+        localStorage.setItem('math_progress_owner', code);
+        flushProgress(code);
+    }
+
     function toggleLessonProgress(lessonKey) {
         const index = completedLessons.indexOf(lessonKey);
         if(index === -1) { completedLessons.push(lessonKey); } else { completedLessons.splice(index, 1); }
         localStorage.setItem('math_completed_lessons', JSON.stringify(completedLessons));
+        queueProgress({ [lessonKey]: completedLessons.includes(lessonKey) ? 1 : 0 }, {});
         renderLessons();
     }
 
