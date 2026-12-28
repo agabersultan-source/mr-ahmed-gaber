@@ -941,7 +941,7 @@
         }
     }
 
-    const APP_VERSION = 'v2026.12.28-phase1.9';
+    const APP_VERSION = 'v2026.12.28-phase1.11';
     let loginPickedGrade = null;
 
     function gradeTitleById(id) { const g = gradesConfig.find(x => x.id === id); return g ? g.title : id; }
@@ -1004,7 +1004,9 @@
 
         try {
             if (PLATFORM_API_URL) {
-                const r = await apiCall({ action: 'login', code });
+                let pickedGrade = loginPickedGrade;
+                if (!pickedGrade) { try { pickedGrade = (JSON.parse(localStorage.getItem('chosen_grade_' + code) || 'null') || {}).grade || null; } catch (e) {} }
+                const r = await apiCall({ action: 'login', code, grade: pickedGrade || '' });
                 if (!r.ok) {
                     if (r.error !== 'invalid_code') { (isAutoLoad ? showToast : alert)('⚠️ السيرفر مشغول، حدّث الصفحة بعد دقيقة.'); return; }
                     if (isAutoLoad) localStorage.removeItem('user_code');
@@ -1459,6 +1461,15 @@
                 const chipsHtml = chips.length ? `<div class="meta-chips">${chips.join('')}</div>` : '';
                 const isNew = l.added && ((Date.now() - new Date(l.added).getTime()) / 86400000) <= 7;
                 const showDoneBtn = !urlExam;
+                // الدرس التجريبي يعرض كل المحتوى لأي زائر، والمقفل منه يفتح تسجيل الدخول
+                const lockedFreeBtn = (cls, icon, label) => `<span onclick="handleLockedClick()" class="link-btn ${cls}" style="opacity:0.75;cursor:pointer">${icon} ${label} 🔒</span>`;
+                const freeLockedBtns = (l.isFree && !canView) ? [
+                    !urlNotes ? lockedFreeBtn('btn-notes', icons.notes, 'ورق الشرح') : '',
+                    !urlWork ? lockedFreeBtn('btn-work', icons.work, 'ورق الواجب') : '',
+                    !urlSol ? lockedFreeBtn('btn-sol', icons.sol, 'حل الواجب') : '',
+                    !urlEssay ? lockedFreeBtn('btn-essay', icons.essay, 'امتحان مقالي') : '',
+                    !urlExam ? lockedFreeBtn('btn-exam', icons.exam, 'امتحان تفاعلى') : ''
+                ].join('') : '';
                 const autoStatus = urlExam ? (l.isCompleted ? `<span class="done-status">✅ تم الإنجاز</span>` : `<span class="done-status pending">📝 يُسجَّل تلقائياً بعد حل الامتحان</span>`) : '';
 
                 grid.innerHTML += `
@@ -1485,6 +1496,7 @@
                                 ${urlSol ? `<span onclick="markLast('${safeLessonKey}');openVideoModal('${urlSol}')" class="link-btn btn-sol">${icons.sol} حل الواجب</span>` : ''}
                                 ${urlEssay ? `<a href="${urlEssay}" target="_blank" class="link-btn btn-essay">${icons.essay} امتحان مقالي</a>` : ''}
                                 ${urlExam ? `<span onclick="handleExamClick('${safeLessonKey}', '${urlExam}')" class="link-btn btn-exam">${icons.exam} امتحان تفاعلى</span>` : ''}
+                                ${freeLockedBtns}
                             </div>
                             ${currentCode ? `<button class="done-toggle-btn" style="width:100%;margin-top:10px" onclick="pickHomework(this,'${safeLessonKey}')">📤 ${hwDone ? 'إرسال الواجب تاني' : 'سلّم الواجب'}</button>` : ''}
                         </div>
