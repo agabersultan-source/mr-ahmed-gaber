@@ -999,6 +999,8 @@
             return `<button class="action-btn" style="background:#fee2e2;color:#b91c1c;border:1.5px solid #ef4444" onclick="recordManualPayment('${code}',this)">🔴 لم يدفع — سجّل دفع</button>`;
         if (info.lastDate)
             return `<button class="action-btn" style="background:#d1fae5;color:#047857;border:1.5px solid #10b981" onclick="recordManualPayment('${code}',this)">✅ دفع ${esc(info.lastAmount)} ج (${esc(info.lastDate)})</button>`;
+        if (daysLeft !== null && daysLeft >= 0)
+            return `<button class="action-btn" style="background:#d1fae5;color:#047857;border:1.5px solid #10b981" onclick="recordManualPayment('${code}',this)">✅ دافع لحد ${esc(s.nextDueDate)}</button>`;
         return `${payButtonHtml(code, s)}`;
     }
     function refreshStudentsTable() {
