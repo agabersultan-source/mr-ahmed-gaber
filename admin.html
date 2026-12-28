@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>لوحة تحكم المعلم الذكية | منصة المؤسس</title>
-    <link rel="icon" type="image/png" href="logo.jpg">
-    <link rel="apple-touch-icon" href="logo.jpg">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root { 
@@ -1025,6 +1025,7 @@
                         <button class="action-btn" style="${studentHasTerm(s,'2') ? 'background:#d1fae5; color:#059669;' : 'background:#e2e8f0; color:#64748b;'}" onclick="toggleStudentTerm('${code}','2')">الترم الثاني ${studentHasTerm(s,'2') ? '✓' : '✗'}</button>
                         <button class="action-btn" style="background:#ede9fe; color:#6d28d9;" onclick="resetStudentGrade('${code}')">إعادة ضبط الصف</button>
                         <button class="action-btn btn-edit" onclick="editStudent('${code}')">تعديل</button>
+                        <button class="action-btn" style="background:#fef08a;color:#854d0e" onclick="recordManualPayment('${code}',this)">💰 سجّل دفع</button>
                         <button class="action-btn" style="${btnColor}" onclick="toggleStudentStatus('${code}')">${toggleBtnText}</button>
                         <button class="action-btn btn-delete" onclick="deleteStudent('${code}')">حذف نهائي</button>
                     </td>
@@ -1224,6 +1225,18 @@
                 <button class="action-btn" style="background:#d1fae5;color:#059669" onclick="reviewPayment('${esc(p.id)}','approve',this)">✅ اعتماد وتمديد الاشتراك</button>
                 <button class="action-btn btn-delete" onclick="reviewPayment('${esc(p.id)}','reject',this)">رفض</button>
             </div>`).join('');
+    }
+    async function recordManualPayment(code,btn){
+        const st = students[code]; if(!st) return;
+        const amount = Number(prompt('قيمة الدفع للطالب ' + st.name + ' (جنيه):', st.dueAmount || '') || 0);
+        if(!amount || amount <= 0) return;
+        if(!confirm('تسجيل دفع ' + amount + ' جنيه لـ ' + st.name + ' وتمديد اشتراكه؟')) return;
+        if(btn) btn.disabled = true;
+        try {
+            const r = await apiCall({action:'adminRecordPayment',adminKey:ADMIN_KEY,code,amount});
+            if(r.ok){ alert('✅ اتسجل الدفع ' + r.amount + ' جنيه، الاستحقاق الجديد: ' + r.newDueDate); refreshPhase1(); }
+            else { alert('❌ '+(r.error||'حصلت مشكلة')); if(btn) btn.disabled=false; }
+        } catch(e) { alert('⚠️ الشبكة وقعت، جرّب تاني.'); if(btn) btn.disabled=false; }
     }
     async function reviewPayment(id,decision,btn){
         if(decision==='approve' && !confirm('اعتماد الدفع وتمديد الاشتراك حسب خطة الطالب وتفعيله؟')) return;
