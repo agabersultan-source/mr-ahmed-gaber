@@ -82,7 +82,7 @@ function setup() {
 }
 
 function doGet() {
-  return json_({ ok: true, service: 'almouassis-platform', version: 'phase1-v5' });
+  return json_({ ok: true, service: 'almouassis-platform', version: 'phase1-v8' });
 }
 
 function doPost(e) {
@@ -129,6 +129,14 @@ function login_(d) {
   var st = findStudent_(code);
   if (!st) return { ok: false, error: 'invalid_code' };
   var pub = publicStudent_(st);
+  // طالب منصة من غير صف مسجل: الصف اللي اختاره عند أول دخول يتربط بكوده
+  // ويتسجل في الشيت، وإلا السيرفر ما يبعتش دروسه أصلاً
+  var picked = clean_(d.grade, 20);
+  var validGrades = ['6', '1_prep', '2_prep', '3_prep'];
+  if (!pub.grades.length && validGrades.indexOf(picked) > -1) {
+    pub.grades = [picked];
+    try { updateStudent_(code, { grades: JSON.stringify([picked]) }); } catch (e) {}
+  }
   var state = readState_();
   var allowed = pub.accessAllowed;
   return {
