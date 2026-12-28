@@ -988,6 +988,19 @@
         document.getElementById('student-devices-count').textContent = '(مسجل حالياً: ' + ((s.devices || []).length) + ' جهاز)';
     }
 
+    function payButtonHtml(code, s) {
+        const info = s.payInfo || {};
+        const today = new Date(); today.setHours(0,0,0,0);
+        const due = s.nextDueDate ? new Date(s.nextDueDate + 'T00:00:00') : null;
+        const daysLeft = due ? Math.round((due - today) / 86400000) : null;
+        if (info.pending)
+            return `<button class="action-btn" style="background:#ffedd5;color:#c2410c;border:1.5px solid #f97316" onclick="recordManualPayment('${code}',this)">⏳ إيصال في المراجعة</button>`;
+        if (daysLeft !== null && daysLeft < 0)
+            return `<button class="action-btn" style="background:#fee2e2;color:#b91c1c;border:1.5px solid #ef4444" onclick="recordManualPayment('${code}',this)">🔴 لم يدفع — سجّل دفع</button>`;
+        if (info.lastDate)
+            return `<button class="action-btn" style="background:#d1fae5;color:#047857;border:1.5px solid #10b981" onclick="recordManualPayment('${code}',this)">✅ دفع ${esc(info.lastAmount)} ج (${esc(info.lastDate)})</button>`;
+        return `${payButtonHtml(code, s)}`;
+    }
     function refreshStudentsTable() {
         renderTermSwitches();
         renderStudentGradeBoxes();
