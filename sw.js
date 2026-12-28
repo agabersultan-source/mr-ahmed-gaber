@@ -2,7 +2,7 @@
    القاعدة: الشبكة أولًا دائمًا لصفحة المنصة والبيانات، والكاش احتياطي
    فقط عند انقطاع النت. لا نرجع نسخة قديمة من index.html أو data.json
    أبدًا ما دام النت شغال، عشان تحديثات المنصة توصل للطالب فورًا. */
-const CACHE_NAME = 'al-mouassis-cache-v3';
+const CACHE_NAME = 'al-mouassis-cache-v5';
 
 self.addEventListener('install', (e) => {
   /* تفعيل النسخة الجديدة فورًا بدل انتظار إغلاق كل الصفحات */

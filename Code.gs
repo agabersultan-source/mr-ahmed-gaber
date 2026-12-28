@@ -82,7 +82,7 @@ function setup() {
 }
 
 function doGet() {
-  return json_({ ok: true, service: 'almouassis-platform', version: 'phase1-v8' });
+  return json_({ ok: true, service: 'almouassis-platform', version: 'phase1-v9' });
 }
 
 function doPost(e) {

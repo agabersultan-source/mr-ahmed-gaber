@@ -17,7 +17,7 @@
     <link rel="icon" type="image/png" href="icon-192.png">
     <link rel="apple-touch-icon" href="icon-192.png">
     
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
     <style>
         :root { 
             --dark-hero: linear-gradient(135deg, #0b132b, #1c2541);
@@ -463,7 +463,7 @@
         </div>
         
         <div class="brand-center">
-            <img id="teacher-img" src="icon-512.png" alt="مستر أحمد جابر" class="teacher-avatar-lg">
+            <img id="teacher-img" src="teacher.jpg" alt="مستر أحمد جابر" class="teacher-avatar-lg">
             <h1>مستر أحمد جابر</h1>
             <p>المؤسس في الرياضيات</p>
         </div>
@@ -941,7 +941,7 @@
         }
     }
 
-    const APP_VERSION = 'v2026.12.28-phase1.12';
+    const APP_VERSION = 'v2026.12.28-phase1.13';
     let loginPickedGrade = null;
 
     function gradeTitleById(id) { const g = gradesConfig.find(x => x.id === id); return g ? g.title : id; }
@@ -1417,7 +1417,7 @@
             const urlExam = (l.url_exam || l.URL_exam || '').replace(/'/g, "\\'");
 
             const ytId = getYoutubeId(urlExpl);
-            const finalImgSrc = l.img ? l.img : (ytId ? `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg` : 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80');
+            const finalImgSrc = l.img ? l.img : (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80');
             
             let branchClass = 'bg-branch-jabr'; 
             if(l.branch === 'هندسة') branchClass = 'bg-branch-handasa'; 
