@@ -192,16 +192,16 @@ function submitPayment_(d) {
   var raw = b64.replace(/^data:[^,]+,/, '');
   var blob = Utilities.newBlob(Utilities.base64Decode(raw), mime ? mime[1] : 'image/jpeg',
     'receipt_' + code + '_' + Date.now() + '.jpg');
-  var file = receiptsFolder_().createFile(blob); // يبقى خاصاً، لا مشاركة عامة
   var id = 'pay_' + Date.now().toString(36) + Math.floor(Math.random()*1e6).toString(36);
+  if (!sendReceipt_(blob, '💳 إيصال دفع جديد\n👤 ' + st.name + ' (' + code + ')\n💰 ' + amount + ' جنيه — ' + (st.dueType || '') +
+      '\n🔖 ' + id + '\nراجعه من لوحة الأدمن.')) return { ok: false, error: 'telegram_failed' };
+  var fileId = 'telegram';
   appendRow_('payments', {
     id: id, createdAt: nowStr_(), code: code, name: st.name,
     type: st.dueType || 'مصاريف مجموعة', amount: amount,
-    receiptFileId: file.getId(), receiptUrl: file.getUrl(),
+    receiptFileId: fileId, receiptUrl: '',
     status: 'pending', reviewedAt: '', note: '', newDueDate: ''
   });
-  notify_('💳 طلب دفع جديد\n👤 ' + st.name + ' (' + code + ')\n💰 ' + amount + ' جنيه — ' + (st.dueType || '') +
-          '\nراجعه من لوحة الأدمن واعتمده أو ارفضه.');
   return { ok: true, paymentId: id, status: 'pending' };
 }
 
@@ -856,4 +856,18 @@ function saveProgress_(d) {
   if (p.row) sheet_('progress').getRange(p.row, 2, 1, 2).setValues([[text, nowStr_()]]);
   else appendRow_('progress', { code: code, data: text, updatedAt: nowStr_() });
   return { ok: true };
+}
+
+/* الإيصال بيروح تليجرام بدل Drive */
+function sendReceipt_(blob, caption) {
+  var p = PropertiesService.getScriptProperties();
+  var token = p.getProperty('TELEGRAM_BOT_TOKEN'), chat = p.getProperty('TELEGRAM_CHAT_ID');
+  if (!token || !chat) return false;
+  function send(method, field) {
+    var payload = { chat_id: chat, caption: caption };
+    payload[field] = blob;
+    return UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/' + method,
+      { method: 'post', muteHttpExceptions: true, payload: payload }).getResponseCode() === 200;
+  }
+  return send('sendPhoto', 'photo') || send('sendDocument', 'document');
 }

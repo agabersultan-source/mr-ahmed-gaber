@@ -383,7 +383,7 @@
 (function(){ var s=document.getElementById('appSplash');
   if(!(matchMedia('(display-mode: standalone)').matches || navigator.standalone)){ s.remove(); return; }
   s.style.display='block';
-  setTimeout(function(){ s.style.opacity='0'; setTimeout(function(){ s.remove(); },300); },1500);
+  setTimeout(function(){ s.style.opacity='0'; setTimeout(function(){ s.remove(); },300); },700);
 })();
 </script>
 
@@ -941,7 +941,7 @@
         }
     }
 
-    const APP_VERSION = 'v2026.12.28-phase1.11';
+    const APP_VERSION = 'v2026.12.28-phase1.12';
     let loginPickedGrade = null;
 
     function gradeTitleById(id) { const g = gradesConfig.find(x => x.id === id); return g ? g.title : id; }
@@ -1002,6 +1002,20 @@
         if(!code) { if(!isAutoLoad) alert("برجاء إدخال كود الاشتراك الخاص بك! 🔑"); return; }
         if(!isAutoLoad && !forcedCode && gradesConfig.length > 1 && !loginPickedGrade) { alert('📚 اختر صفك الدراسي أولاً من القائمة أعلى خانة الكود.'); return; }
 
+        let shownFromCache = '';
+        if (isAutoLoad && PLATFORM_API_URL) {
+            try {
+                const c = JSON.parse(localStorage.getItem('login_cache') || 'null');
+                if (c && c.code === code && c.student.accessAllowed && c.student.grades.length) {
+                    if (c.gradesConfig.length) gradesConfig = c.gradesConfig;
+                    applyTermsOpen(c);
+                    currentStudent = c.student; currentCode = code; accessBlocked = false;
+                    proceedToPlatform(code, c.lessons, c.student.name, c.student);
+                    shownFromCache = JSON.stringify([c.student, c.lessons, c.termsOpen]);
+                }
+            } catch (e) {}
+        }
+
         try {
             if (PLATFORM_API_URL) {
                 let pickedGrade = loginPickedGrade;
@@ -1010,6 +1024,8 @@
                 if (!r.ok) {
                     if (r.error !== 'invalid_code') { (isAutoLoad ? showToast : alert)('⚠️ السيرفر مشغول، حدّث الصفحة بعد دقيقة.'); return; }
                     if (isAutoLoad) localStorage.removeItem('user_code');
+                    localStorage.removeItem('login_cache');
+                    if (shownFromCache) { location.reload(); return; }
                     if (!isAutoLoad) alert('❌ كود الاشتراك غير صحيح! تأكد من كتابته بشكل سليم.');
                     return;
                 }
@@ -1026,6 +1042,10 @@
                 localStorage.setItem('hw_' + code, JSON.stringify(r.homework || []));
                 applyServerProgress(code, r.progress);
                 const fullLessons = (r.lessons && r.lessons.length) ? r.lessons : lessons;
+                try { localStorage.setItem('login_cache', JSON.stringify({ code, student, lessons: fullLessons, termsOpen: r.termsOpen || {}, gradesConfig: gradesConfig })); } catch (e) {}
+                if (shownFromCache && shownFromCache === JSON.stringify([student, fullLessons, r.termsOpen || {}])) {
+                    renderAccountBox(); renderContinueBox(); renderLessons(); return;
+                }
                 let cleared = localStorage.getItem('warning_cleared_' + code);
                 if (cleared || isAutoLoad) {
                     proceedToPlatform(code, fullLessons, student.name, student);
@@ -1161,6 +1181,7 @@
         if(confirm("هل أنت متأكد أنك تريد تسجيل الخروج؟ سيتم إغلاق الدروس الحصرية وتطلب كوداً جديداً.")) {
             localStorage.removeItem('user_code');
             localStorage.removeItem('student_info');
+            localStorage.removeItem('login_cache');
             isLoggedIn = false;
             accessGrades = null; accessTerms = null;
             currentStudent = null; currentCode = ''; accessBlocked = false; attendanceInfo = null; pendingPayment = null;
@@ -1209,7 +1230,7 @@
             const locked = isLoggedIn && accessGrades && !accessGrades.includes(String(g.id));
             view.innerHTML += `
                 <div class="grade-card ${esc(g.colorClass)} ${locked ? 'grade-locked' : ''}" onclick="viewGrade('${esc(g.id)}', gradeTitleById('${esc(g.id)}'))">
-                    <div class="grade-img-wrapper"><img class="grade-img" src="${esc(g.img)}" alt="${esc(g.title)}"></div>
+                    <div class="grade-img-wrapper"><img loading="lazy" decoding="async" class="grade-img" src="${esc(g.img)}" alt="${esc(g.title)}"></div>
                     <div class="grade-content">${locked ? '<span class="grade-lock-tag">🔒 خارج اشتراكك</span>' : ''}<h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p></div>
                 </div>`;
         });
@@ -1412,7 +1433,7 @@
                             <div class="lock-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:20px; height:20px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
                             <span class="lock-text">${termClosed ? '⏳ لم يُفتح بعد' : (isLoggedIn ? '🔒 خارج اشتراكك الحالي' : '🔐 حصري للمشتركين (اضغط لفتح المنصة)')}</span>
                         </div>
-                        <div class="card-img-wrapper"><img class="card-img" src="${finalImgSrc}"></div>
+                        <div class="card-img-wrapper"><img loading="lazy" decoding="async" class="card-img" src="${finalImgSrc}"></div>
                         <div class="card-content">
                             <div class="student-status-bar"><span class="branch-badge ${branchClass}">${esc(l.branch || 'جبر')}</span></div>
                             <h3 class="card-title">${esc(l.title)}</h3>
@@ -1434,7 +1455,7 @@
                             <div class="lock-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:20px; height:20px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
                             <span class="lock-text">🔒 مغلق حتى إنجاز الدرس السابق</span>
                         </div>
-                        <div class="card-img-wrapper"><img class="card-img" src="${finalImgSrc}"></div>
+                        <div class="card-img-wrapper"><img loading="lazy" decoding="async" class="card-img" src="${finalImgSrc}"></div>
                         <div class="card-content">
                             <div class="student-status-bar"><span class="branch-badge ${branchClass}">${esc(l.branch || 'جبر')}</span></div>
                             <h3 class="card-title">${esc(l.title)}</h3>
@@ -1475,7 +1496,7 @@
                 grid.innerHTML += `
                     <div class="card" data-key="${esc(l.lessonKey)}">
                         <div class="card-img-wrapper">
-                            <img class="card-img" src="${finalImgSrc}">
+                            <img loading="lazy" decoding="async" class="card-img" src="${finalImgSrc}">
                             ${isNew ? `<span class="new-badge">🆕 جديد</span>` : ''}
                             ${l.isFree ? `<span style="position:absolute; top:12px; right:12px; background:#10b981; color:white; font-size:0.75rem; font-weight:800; padding:4px 12px; border-radius:50px; box-shadow:0 4px 10px rgba(0,0,0,0.3);">🎁 درس تجريبي مجاني</span>` : ''}
                         </div>

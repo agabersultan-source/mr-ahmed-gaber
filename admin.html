@@ -249,10 +249,10 @@
                     <option value="platform_term">اشتراك منصة للترم — ٣٥٠ جنيه</option>
                     <option value="group">مصاريف مجموعة (شهري)</option>
                 </select>
-                <input type="number" id="student-plan-months" placeholder="مدة الاشتراك (شهور)" min="1" value="1">
+                <label style="font-weight:700">⏱️ مدة الاشتراك (شهور)<input type="number" id="student-plan-months" min="1" value="1"></label>
                 <input type="number" id="student-due-amount" placeholder="💰 المبلغ المستحق (جنيه)" min="0">
                 <label style="font-weight:700">📅 تاريخ الاستحقاق القادم<input type="date" id="student-next-due"></label>
-                <input type="number" id="student-grace" placeholder="مهلة السماح بعد الاستحقاق (أيام) — ٠ = قفل فوري" min="0" value="0">
+                <label style="font-weight:700">🕐 مهلة السماح بعد الاستحقاق (أيام) — ٠ = قفل فوري<input type="number" id="student-grace" min="0" value="0"></label>
             </div>
             <button id="save-student-btn" class="btn" style="background: linear-gradient(135deg, #059669, #10b981); width: 100%; margin-bottom: 25px;" onclick="addStudent()">
                 ☁️ إضافة الطالب لقائمة المشتركين وتحديث السيرفر
@@ -1213,7 +1213,7 @@
             <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:10px">
                 <strong>${esc(p.name)}</strong><span>(${esc(p.code)})</span>
                 <span>${esc(p.type)} — ${esc(p.amount)} جنيه</span><span style="color:#64748b">${esc(p.createdAt)}</span>
-                <a class="action-btn btn-edit" target="_blank" href="${esc(p.receiptUrl)}">👁️ الإيصال</a>
+                ${p.receiptUrl ? `<a class="action-btn btn-edit" target="_blank" href="${esc(p.receiptUrl)}">👁️ الإيصال</a>` : `<span>📨 الإيصال على تليجرام: ${esc(p.id)}</span>`}
                 <button class="action-btn" style="background:#d1fae5;color:#059669" onclick="reviewPayment('${esc(p.id)}','approve')">✅ اعتماد وتمديد الاشتراك</button>
                 <button class="action-btn btn-delete" onclick="reviewPayment('${esc(p.id)}','reject')">رفض</button>
             </div>`).join('');
