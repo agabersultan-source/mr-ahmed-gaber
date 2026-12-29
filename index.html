@@ -864,7 +864,8 @@
         const win = window.open('', '_blank');
         if (btn) btn.disabled = true;
         try {
-            const r = await apiCall({ action: 'joinClass', code: currentCode });
+            let r = await apiCall({ action: 'joinClass', code: currentCode }).catch(() => null);
+            if (!r || !r.ok) { await new Promise(res => setTimeout(res, 3000)); r = await apiCall({ action: 'joinClass', code: currentCode }).catch(() => ({ ok:false, error:'network' })); }
             if (r.ok && r.meetLink) {
                 attendanceInfo.alreadyRegistered = true; renderAccountBox();
                 showToast(r.already ? '✅ حضورك مسجل، الحصة بتفتح' : '✅ تم تسجيل حضورك، الحصة بتفتح', 5000);
@@ -941,7 +942,7 @@
         }
     }
 
-    const APP_VERSION = 'v2026.12.29-phase1.16';
+    const APP_VERSION = 'v2026.12.29-phase1.17';
     let loginPickedGrade = null;
 
     function gradeTitleById(id) { const g = gradesConfig.find(x => x.id === id); return g ? g.title : id; }
