@@ -862,6 +862,7 @@
     async function joinClass(btn) {
         // ضغطة واحدة: الحضور يتسجل والحصة تفتح
         const win = window.open('', '_blank');
+        if (win) win.document.write('<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body dir="rtl" style="font-family:sans-serif;text-align:center;padding:80px 20px;font-size:20px">⏳ بنجهّز دخولك للحصة، استنى ثواني...</body>');
         if (btn) btn.disabled = true;
         try {
             let r = await apiCall({ action: 'joinClass', code: currentCode }).catch(() => null);
