@@ -844,7 +844,7 @@
                 const wasLive = !!(attendanceInfo && attendanceInfo.classLive);
                 const prevMeetAt = attendanceInfo ? (attendanceInfo.meetUpdatedAt || '') : '';
                 currentStudent = r.student; accessBlocked = !r.student.accessAllowed;
-                attendanceInfo = r.attendance; pendingPayment = r.pendingPayment; currentStudent.rejected = r.rejectedPayment;
+                attendanceInfo = r.attendance;
                 renderAccountBox();
                 if (!wasLive && attendanceInfo && attendanceInfo.classLive) showToast('🎥 الحصة بدأت، اضغط دخول الحصة الآن', 5000);
                 else if (wasLive && attendanceInfo && attendanceInfo.classLive && prevMeetAt && attendanceInfo.meetUpdatedAt && attendanceInfo.meetUpdatedAt !== prevMeetAt)
