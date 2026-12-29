@@ -87,9 +87,10 @@ function doGet() {
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
+  var started = Date.now(), action = '';
   try {
     var d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    var action = String(d.action || '');
+    action = String(d.action || '');
     // توافق مع صيغة إرسال الدرجات القديمة (بدون action لكن فيها score)
     if (!action && d.score !== undefined) action = 'examResult';
     if (action !== 'login' && action !== 'classStatus' && action !== 'submitHomework' && action !== 'adminGetState') lock.waitLock(20000); // القراءة من غير قفل
@@ -116,9 +117,11 @@ function doPost(e) {
       default: return json_({ ok: false, error: 'unknown_action' });
     }
   } catch (err) {
+    console.log('خطأ في ' + action + ': ' + err);
     return json_({ ok: false, error: String(err && err.message || err) });
   } finally {
     try { lock.releaseLock(); } catch (x) {}
+    console.log(action + ' — ' + (Date.now() - started) / 1000 + ' ثانية');
   }
 }
 
