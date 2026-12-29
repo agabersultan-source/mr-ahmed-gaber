@@ -275,6 +275,8 @@
                 <p style="font-size:.85rem; color:#64748b; margin-bottom:12px; line-height:1.8">انسخ صفوف الطلاب من الشيت بتاعك (كود الطالب، الاسم، الحضور، مرات الدفع، آخر دفع، القيمة، الإجمالي، الحالة، تاريخ الدفع القادم) والصقها هنا. هيتاخد الكود والاسم وقيمة الدفع وتاريخ الدفع القادم، والصف والمجموعة والخطة من الاختيارات اللي فوق. الأكواد هتفضل زي ما هي بالظبط.</p>
                 <textarea id="import-sheet-input" rows="4" placeholder="الصق الصفوف المنسوخة من الشيت هنا..."></textarea>
                 <button class="btn" style="background:#d97706; width:100%; margin-top:12px;" onclick="importFromSheet()">📥 استيراد الطلاب بالأكواد الحالية</button>
+                <button class="btn" style="background:#0891b2; width:100%; margin-top:10px;" onclick="importCodesFromLive(this)">♻️ نسخ أكواد الطلاب من المنصة الشغالة تلقائياً</button>
+                <p style="font-size:.85rem; color:#64748b; margin-top:8px; line-height:1.8">بيجيب الأكواد والأسماء من المنصة الحقيقية على طول من غير نسخ ولصق، والموجود عندك أصلاً مش هيتلمس. بعدها حدد المجموعات جماعياً من قائمة الطلاب.</p>
             </div>
 
             <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:16px; margin-bottom:20px;">
@@ -300,6 +302,27 @@
                         </button>
                     </div>
                     <input type="text" id="search-student-input" oninput="refreshStudentsTable()" placeholder="🔍 ابحث عن طالب بالاسم أو الكود..." style="max-width: 300px; padding: 8px 14px; background: white;">
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#eef2ff;border:1px solid #c7d2fe;border-radius:14px;padding:12px;margin-bottom:12px">
+                    <strong>👥 تحديد مجموعة جماعي:</strong>
+                    <select id="bulk-group" style="padding:8px;border-radius:8px">
+                        <option value="">اختر المجموعة</option>
+                        <option value="g3a">تالتة إعدادي أحد/أربعاء ٨م</option>
+                        <option value="g3b">تالتة إعدادي اثنين/خميس ٨م</option>
+                        <option value="g2">تانية إعدادي سبت/ثلاثاء ٨م</option>
+                        <option value="g1">أولى إعدادي أحد/أربعاء ٦م</option>
+                        <option value="g6">سادسة ابتدائي سبت/ثلاثاء ٦م</option>
+                    </select>
+                    <select id="bulk-grade" style="padding:8px;border-radius:8px">
+                        <option value="">الصف (اختياري)</option>
+                        <option value="6">الصف السادس الابتدائي</option>
+                        <option value="1_prep">الصف الأول الإعدادي</option>
+                        <option value="2_prep">الصف الثاني الإعدادي</option>
+                        <option value="3_prep">الصف الثالث الإعدادي</option>
+                    </select>
+                    <button class="btn" style="background:#4f46e5;padding:8px 15px;font-size:.85rem" onclick="bulkAssignGroup(this)">تطبيق على المحددين</button>
+                    <button class="btn" style="background:#dc2626;padding:8px 15px;font-size:.85rem" onclick="bulkDeleteStudents(this)">🗑️ حذف المحددين</button>
+                    <span style="font-size:.85rem;color:#64748b">علّم على الطلاب من المربعات جنب أسمائهم، أو سيبها فاضية فيتطبق على الظاهرين في البحث.</span>
                 </div>
                 <!-- الحاوية القابلة للطي -->
                 <div id="students-table-container">
@@ -1001,6 +1024,33 @@
             return btn('#d1fae5', '#047857', '✅ دافع', record);
         return btn('#fee2e2', '#b91c1c', '🔴 لم يدفع', record);
     }
+    async function bulkDeleteStudents(btn){
+        const checked = Array.from(document.querySelectorAll('.bulk-check:checked')).map(x => x.value);
+        if(!checked.length) return alert('علّم على الطلاب اللي عايز تحذفهم الأول');
+        if(!confirm('هنحذف ' + checked.length + ' طالب نهائياً من التجريبي؟')) return;
+        if(!confirm('متأكد؟ الحذف نهائي ومش هيترجع.')) return;
+        checked.forEach(code => delete students[code]);
+        if(btn) btn.disabled = true;
+        refreshStudentsTable();
+        await syncWithGitHub();
+        if(btn) btn.disabled = false;
+    }
+    async function bulkAssignGroup(btn){
+        const gid = document.getElementById('bulk-group').value;
+        if(!gid) return alert('اختر المجموعة الأول');
+        const checked = Array.from(document.querySelectorAll('.bulk-check:checked')).map(x => x.value);
+        const searchVal = document.getElementById('search-student-input').value.trim().toLowerCase();
+        let keys = checked.length ? checked : Object.keys(students);
+        if (!checked.length && searchVal) keys = keys.filter(code => code.toLowerCase().includes(searchVal) || students[code].name.toLowerCase().includes(searchVal));
+        if(!keys.length) return alert('مفيش طلاب محددين');
+        const grade = document.getElementById('bulk-grade').value;
+        if(!confirm('هنحدد مجموعة «' + GROUP_LABELS[gid] + '»' + (grade ? ' وصفهم الدراسي' : '') + ' لـ ' + keys.length + ' طالب؟')) return;
+        keys.forEach(code => { students[code].groupId = gid; students[code].studentType = 'group'; if (grade) students[code].grades = [grade]; });
+        if(btn) btn.disabled = true;
+        refreshStudentsTable();
+        await syncWithGitHub();
+        if(btn) btn.disabled = false;
+    }
     function refreshStudentsTable() {
         renderTermSwitches();
         renderStudentGradeBoxes();
@@ -1027,7 +1077,7 @@
 
             tbody.innerHTML += `
                 <tr>
-                    <td style="text-align: center; font-weight: 800; color: #64748b;">${index + 1}</td>
+                    <td style="text-align: center; font-weight: 800; color: #64748b;"><input type="checkbox" class="bulk-check" value="${esc(code)}" style="width:18px;height:18px;vertical-align:middle"> ${index + 1}</td>
                     <td><strong>${esc(s.name)}</strong></td>
                     <td><code style="background:#f1f5f9; padding:4px 8px; border-radius:6px; font-family:monospace; font-weight:700;">${esc(code)}</code></td>
                     <td style="font-size:0.85rem; font-weight:700;">${accessSummary(s)}</td>
@@ -1379,6 +1429,39 @@
         if(!secureMode){ alert('فعّل الوضع الآمن الأول بمفتاح الأدمن.'); return; }
         const r=await apiCall({action:'adminRefreshSummary',adminKey:ADMIN_KEY});
         alert(r.ok ? '✅ اتحدث شيت «ملخص_الطلاب» في نفس ملف الشيت: حضور الشهر والإجمالي ومرات الدفع وآخر دفع والإجمالي وحالة الاشتراك وتاريخ الدفع القادم.' : '❌ '+(r.error||'حصلت مشكلة'));
+    }
+    async function importCodesFromLive(btn){
+        if(!secureMode){ alert('فعّل الوضع الآمن الأول بمفتاح الأدمن.'); return; }
+        if(btn) btn.disabled = true;
+        try {
+            const res = await fetch('https://raw.githubusercontent.com/architect1010a-source/AHMED_SULTAN/main/data.json?t=' + Date.now());
+            if(!res.ok) throw new Error('fetch_failed');
+            const data = await res.json();
+            const codes = data.allowedCodes || {};
+            const all = Object.keys(codes);
+            if(!all.length){ alert('ما لقيناش أكواد في المنصة الشغالة.'); return; }
+            const fresh = all.filter(c => !students[c]);
+            if(!fresh.length){ alert('كل الأكواد موجودة عندك أصلاً (' + all.length + ' كود).'); return; }
+            if(!confirm('هننسخ ' + fresh.length + ' كود طالب من المنصة الشغالة للتجريبي؟ الموجود أصلاً (' + (all.length - fresh.length) + ') مش هيتلمس.')) return;
+            fresh.forEach(code => {
+                const old = codes[code] || {};
+                students[code] = {
+                    name: old.name || code,
+                    status: old.status === 'inactive' ? 'inactive' : 'active',
+                    grades: Array.isArray(old.grades) ? old.grades : [],
+                    terms: Array.isArray(old.terms) && old.terms.length ? old.terms : ['1','2'],
+                    groupId: '', studentType: 'platform',
+                    phone: old.phone || '', parentPhone: old.parentPhone || '',
+                    plan: 'platform_monthly', planMonths: 1,
+                    dueType: 'اشتراك منصة شهري', dueAmount: 80,
+                    nextDueDate: '', lastPaidAt: '', graceDays: 0, maxDevices: 0, devices: []
+                };
+            });
+            refreshStudentsTable();
+            await syncWithGitHub();
+            alert('✅ اتنسخ ' + fresh.length + ' كود. دلوقتي حدد مجموعاتهم جماعياً من قائمة الطلاب.');
+        } catch(e) { alert('⚠️ ما قدرناش نجيب الأكواد من المنصة الشغالة، جرّب تاني.'); }
+        if(btn) btn.disabled = false;
     }
     async function importFromSheet(){
         const text=document.getElementById('import-sheet-input').value.trim();
