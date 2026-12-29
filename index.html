@@ -941,7 +941,7 @@
         }
     }
 
-    const APP_VERSION = 'v2026.12.28-phase1.14';
+    const APP_VERSION = 'v2026.12.29-phase1.16';
     let loginPickedGrade = null;
 
     function gradeTitleById(id) { const g = gradesConfig.find(x => x.id === id); return g ? g.title : id; }
@@ -1612,7 +1612,18 @@
         }
     });
 
+    const isSamsungBrowser = /SamsungBrowser/i.test(navigator.userAgent);
+    if (isSamsungBrowser && !window.matchMedia('(display-mode: standalone)').matches) {
+        const b = document.getElementById('custom-install-btn');
+        if (b) { b.style.display = 'flex'; b.textContent = '📲 افتح المنصة في Chrome عشان تثبّتها كتطبيق'; }
+    }
     function triggerPwaInstall() {
+        if (isSamsungBrowser) {
+            // متصفح سامسونج بيولّد تطبيق بإصدار قديم وPlay Protect بيحظره، فنحوّل الطالب لكروم
+            location.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+            setTimeout(() => alert('لو Chrome ما فتحش، انسخ لينك المنصة والصقه في Chrome وثبّتها منه.'), 1500);
+            return;
+        }
         if (!deferredPrompt) return;
         deferredPrompt.prompt();
         deferredPrompt.userChoice.then((choiceResult) => {
