@@ -121,6 +121,27 @@
     </div>
 
     <div id="admin-workspace">
+        <div class="admin-panel" id="attendance-panel">
+            <div class="admin-header"><h2>🎥 الحصة والحضور — لينك Google Meet</h2></div>
+            <h3 style="font-weight:900;margin:0 0 10px">✋ حضور الحصص</h3>
+            <div class="input-group">
+                <select id="att-group">
+                    <option value="g3a">تالتة إعدادي — الأحد والأربعاء ٨م</option>
+                    <option value="g3b">تالتة إعدادي — الاثنين والخميس ٨م</option>
+                    <option value="g2">تانية إعدادي — السبت والثلاثاء ٨م</option>
+                    <option value="g1">أولى إعدادي — الأحد والأربعاء ٦م</option>
+                    <option value="g6">سادسة ابتدائي — السبت والثلاثاء ٦م</option>
+                </select>
+                <input type="date" id="att-date">
+                <input type="url" id="att-meet-link" placeholder="الصق لينك حصة Google Meet الجديدة هنا" dir="ltr" style="text-align:left">
+                <button class="btn" style="background:linear-gradient(135deg,#059669,#10b981)" onclick="openAttendanceSession()">🎥 بدء الحصة وإظهار زرار الدخول للطلاب</button>
+                <button class="btn" style="background:linear-gradient(135deg,#b91c1c,#dc2626)" onclick="closeAttendanceSession()">⏹️ إنهاء الحصة وإخفاء زرار الدخول</button>
+                <button class="btn" style="background:#475569" onclick="loadAttendance()">📋 عرض حضور اليوم</button>
+            </div>
+            <div id="att-session-code" style="font-size:1.3rem;font-weight:900;text-align:center;line-height:2"></div>
+            <div id="att-list"></div>
+        </div>
+
         <div class="admin-panel">
             <div class="admin-header">
                 <h2>لوحة تحكم المعلم الذكية ⚙️</h2>
@@ -365,23 +386,6 @@
             <div id="pending-payments">—</div>
             <h3 style="font-weight:900;margin:24px 0 10px">🔔 قرب معاد دفعهم أو متأخرين (٧ أيام)</h3>
             <div id="due-list">—</div>
-            <h3 style="font-weight:900;margin:24px 0 10px">✋ حضور الحصص</h3>
-            <div class="input-group">
-                <select id="att-group">
-                    <option value="g3a">تالتة إعدادي — الأحد والأربعاء ٨م</option>
-                    <option value="g3b">تالتة إعدادي — الاثنين والخميس ٨م</option>
-                    <option value="g2">تانية إعدادي — السبت والثلاثاء ٨م</option>
-                    <option value="g1">أولى إعدادي — الأحد والأربعاء ٦م</option>
-                    <option value="g6">سادسة ابتدائي — السبت والثلاثاء ٦م</option>
-                </select>
-                <input type="date" id="att-date">
-                <input type="url" id="att-meet-link" placeholder="الصق لينك حصة Google Meet الجديدة هنا" dir="ltr" style="text-align:left">
-                <button class="btn" style="background:linear-gradient(135deg,#059669,#10b981)" onclick="openAttendanceSession()">🎥 بدء الحصة وإظهار زرار الدخول للطلاب</button>
-                <button class="btn" style="background:linear-gradient(135deg,#b91c1c,#dc2626)" onclick="closeAttendanceSession()">⏹️ إنهاء الحصة وإخفاء زرار الدخول</button>
-                <button class="btn" style="background:#475569" onclick="loadAttendance()">📋 عرض حضور اليوم</button>
-            </div>
-            <div id="att-session-code" style="font-size:1.3rem;font-weight:900;text-align:center;line-height:2"></div>
-            <div id="att-list"></div>
         </div>
 
         <div class="preview-section">
