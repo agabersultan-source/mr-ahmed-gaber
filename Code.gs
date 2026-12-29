@@ -29,7 +29,7 @@ var HEADERS = {
   attendance: ['id','createdAt','date','sessionId','groupId','code','name','minutesAfterStart'],
   sessions: ['id','date','groupId','code','openedAt','closesAt','status','meetLink','meetUpdatedAt'],
   exams: ['التاريخ والوقت','اسم الطالب (المسجل)','الكود','الصف','الامتحان','الدرجة','من','النسبة %','الاسم المكتوب في الامتحان'],
-  summary: ['كود الطالب','اسم الطالب','نوع الطالب','المجموعة','الخطة','حالة الاشتراك','عدد مرات الحضور (الشهر الحالي)','عدد مرات الحضور (الإجمالي)','عدد مرات الدفع','تاريخ آخر دفع','قيمة آخر دفع','إجمالي المبلغ المدفوع','تاريخ الدفع القادم','عدد مرات تسليم الواجب']
+  summary: ['كود الطالب','اسم الطالب','نوع الطالب','المجموعة','الخطة','حالة الاشتراك','عدد مرات الحضور (الشهر الحالي)','عدد مرات الحضور (الإجمالي)','عدد مرات الدفع','تاريخ آخر دفع','قيمة آخر دفع','إجمالي المبلغ المدفوع','تاريخ الدفع القادم','عدد مرات تسليم الواجب','تاريخ آخر حضور']
 };
 /* عناوين الأعمدة والقيم الظاهرة في الشيت بالعربي، والكود بيترجمها داخلياً */
 var HEADER_AR = {
@@ -82,7 +82,7 @@ function setup() {
 }
 
 function doGet() {
-  return json_({ ok: true, service: 'almouassis-platform', version: 'phase1-v10' });
+  return json_({ ok: true, service: 'almouassis-platform', version: 'phase1-v12' });
 }
 
 function doPost(e) {
@@ -92,7 +92,7 @@ function doPost(e) {
     var action = String(d.action || '');
     // توافق مع صيغة إرسال الدرجات القديمة (بدون action لكن فيها score)
     if (!action && d.score !== undefined) action = 'examResult';
-    if (action !== 'login' && action !== 'classStatus' && action !== 'submitHomework') lock.waitLock(20000); // القراءة من غير قفل
+    if (action !== 'login' && action !== 'classStatus' && action !== 'submitHomework' && action !== 'adminGetState') lock.waitLock(20000); // القراءة من غير قفل
 
     switch (action) {
       case 'login': return json_(login_(d));
@@ -107,6 +107,7 @@ function doPost(e) {
       case 'adminSaveAll': requireAdmin_(d); return json_(adminSaveAll_(d));
       case 'adminListPayments': requireAdmin_(d); return json_({ ok: true, payments: rows_(sheet_('payments')).reverse() });
       case 'adminReviewPayment': requireAdmin_(d); return json_(reviewPayment_(d));
+      case 'adminRecordPayment': requireAdmin_(d); return json_(recordManualPayment_(d));
       case 'adminOpenSession': requireAdmin_(d); return json_(openSession_(d));
       case 'adminCloseSession': requireAdmin_(d); return json_(closeSession_(d));
       case 'adminAttendance': requireAdmin_(d); return json_(adminAttendance_(d));
@@ -295,13 +296,27 @@ function requireAdmin_(d) {
 
 function adminGetState_() {
   var state = readState_();
+  var students = studentsObject_();
+  var pays = rows_(sheet_('payments'));
+  // حالة دفع كل طالب عشان زرار التسجيل يتلون في الأدمن
+  Object.keys(students).forEach(function(code){
+    var mine = pays.filter(function(p){ return String(p.code) === code; });
+    var approved = mine.filter(function(p){ return p.status === 'approved'; })
+      .sort(function(a,b){ return String(a.reviewedAt||a.createdAt) < String(b.reviewedAt||b.createdAt) ? -1 : 1; });
+    var last = approved.length ? approved[approved.length - 1] : null;
+    students[code].payInfo = {
+      pending: mine.some(function(p){ return p.status === 'pending'; }),
+      lastAmount: last ? Number(last.amount || 0) : 0,
+      lastDate: last ? String(last.reviewedAt || last.createdAt).slice(0, 10) : ''
+    };
+  });
   return {
     ok: true,
     lessons: state.lessons || [],
     gradesConfig: state.gradesConfig || [],
     termsOpen: state.termsOpen || {},
-    students: studentsObject_(),
-    payments: rows_(sheet_('payments')).filter(function(p){ return p.status === 'pending'; }).reverse()
+    students: students,
+    payments: pays.filter(function(p){ return p.status === 'pending'; }).reverse()
   };
 }
 
@@ -324,48 +339,42 @@ function adminSaveAll_(d) {
   };
   writeState_(state);
   patchStudents_(d.studentPatch || {}, d.removed || []);
-  refreshSummary_();
+  
   return { ok: true, savedAt: nowStr_() };
 }
 
 /* بنعدّل الحقول اللي اتغيرت بس، فنسخة قديمة في المتصفح ما تمسحش اعتماد دفع */
 function patchStudents_(patch, removed) {
   if (!Object.keys(patch).length && !removed.length) return;
-  var sh = sheet_('students');
-  var list = rows_(sh);
-  var rowOf = {};
-  list.forEach(function(r, i){ if (r.code) rowOf[String(r.code)] = i + 2; });
-  // حذف من تحت لفوق عشان أرقام الصفوف ما تتلخبطش
-  removed.map(function(c){ return rowOf[String(c)]; }).filter(Boolean)
-    .sort(function(a, b){ return b - a; })
-    .forEach(function(row){ sh.deleteRow(row); });
+  // قراءة مرة وكتابة مرة، بدل الكتابة خلية خلية
+  var sh = sheet_('students'), head = HEADERS.students, width = head.length, last = sh.getLastRow();
+  var values = last > 1 ? sh.getRange(2, 1, last - 1, width).getValues() : [];
+  var gone = {}; removed.forEach(function(c){ gone[String(c)] = true; });
+  var rows = values.filter(function(r){ return r[0] !== '' && !gone[String(r[0])]; });
+  var rowOf = {}; rows.forEach(function(r){ rowOf[String(r[0])] = r; });
   Object.keys(patch).forEach(function(code){
-    var fields = patch[code] || {};
-    if (rowOf[code] && removed.indexOf(code) < 0) {
-      // تحديث الحقول المرسلة بس في صف الطالب نفسه
-      Object.keys(fields).forEach(function(k){
-        var c = HEADERS.students.indexOf(k);
-        if (c < 0) return;
-        var v = fields[k];
-        if (k === 'grades' || k === 'terms' || k === 'devices') v = JSON.stringify(v || []);
-        sh.getRange(rowOf[code], c + 1).setValue(arValue_(k, v));
-      });
-    } else {
-      var s = Object.assign({ name:'', status:'active', grades:[], terms:['1','2'], groupId:'',
+    if (gone[code]) return;
+    var fields = patch[code] || {}, row = rowOf[code];
+    if (!row) {
+      fields = Object.assign({ name:'', status:'active', grades:[], terms:['1','2'], groupId:'',
         phone:'', parentPhone:'', dueType:'', dueAmount:0, nextDueDate:'', lastPaidAt:'',
         graceDays:0, resetAt:0, plan:'', planMonths:1, studentType:'', maxDevices:0, devices:[] }, fields);
-      sh.appendRow([code, clean_(s.name, 80), arValue_('status', s.status || 'active'),
-        JSON.stringify(s.grades || []), JSON.stringify(s.terms || ['1','2']),
-        s.groupId || '', String(s.phone || ''), String(s.parentPhone || ''),
-        s.dueType || '', Number(s.dueAmount || 0), s.nextDueDate || '',
-        s.lastPaidAt || '', Number(s.graceDays || 0), Number(s.resetAt || 0),
-        arValue_('plan', s.plan || ''), Math.max(1, Number(s.planMonths || 1)),
-        arValue_('studentType', s.studentType || ''), Number(s.maxDevices || 0),
-        JSON.stringify(s.devices || [])]);
-      var last = sh.getLastRow();
-      sh.getRange(last, 7, 1, 2).setNumberFormat('@');
+      row = head.map(function(){ return ''; });
+      row[0] = code; rows.push(row); rowOf[code] = row;
     }
+    Object.keys(fields).forEach(function(k){
+      var c = head.indexOf(k);
+      if (c < 1) return;
+      var v = fields[k];
+      if (k === 'grades' || k === 'terms' || k === 'devices') v = JSON.stringify(v || []);
+      else if (k === 'name') v = clean_(v, 80);
+      row[c] = arValue_(k, v == null ? '' : v);
+    });
   });
+  if (last > 1) sh.getRange(2, 1, last - 1, width).clearContent();
+  if (!rows.length) return;
+  sh.getRange(2, head.indexOf('phone') + 1, rows.length, 2).setNumberFormat('@');
+  sh.getRange(2, 1, rows.length, width).setValues(rows);
 }
 
 function reviewPayment_(d) {
@@ -392,8 +401,25 @@ function reviewPayment_(d) {
       sh.getRange(rowNum, col.newDueDate).setValue(newDue);
     }
   }
-  refreshSummary_();
+  
   return { ok: true, decision: approve ? 'approved' : 'rejected', newDueDate: newDue };
+}
+
+/* تسجيل دفع يدوي (كاش/تحويل خارج المنصة): يتسجل بقيمته ويمد الاشتراك */
+function recordManualPayment_(d) {
+  var code = clean_(d.code, 40);
+  var st = findStudent_(code);
+  if (!st) return { ok: false, error: 'student_not_found' };
+  var amount = Number(d.amount || st.dueAmount || 0);
+  if (!amount || amount <= 0) return { ok: false, error: 'amount_required' };
+  var base = st.nextDueDate && st.nextDueDate > todayStr_() ? st.nextDueDate : todayStr_();
+  var newDue = addMonths_(base, Math.max(1, Number(st.planMonths || 1)));
+  var id = 'pay_' + Utilities.getUuid().replace(/-/g,'').slice(0, 12);
+  sheet_('payments').appendRow([id, nowStr_(), code, st.name, st.dueType || 'دفع يدوي',
+    amount, 'manual', '', 'تم الاعتماد', nowStr_(), 'دفع يدوي من الأدمن', newDue]);
+  updateStudent_(code, { status: 'active', lastPaidAt: todayStr_(), nextDueDate: newDue });
+  
+  return { ok: true, amount: amount, newDueDate: newDue };
 }
 
 function openSession_(d) {
@@ -503,12 +529,22 @@ function refreshSummary_() {
       st.dueType || '', status, myAttMonth.length, myAtt.length, myPays.length,
       last ? String(last.reviewedAt||last.createdAt).slice(0,10) : (st.lastPaidAt || 'لم يدفع'),
       last ? Number(last.amount||0) : '', total, st.nextDueDate || '',
-      hws.filter(function(r){ return String(r.code) === code; }).length];
+      hws.filter(function(r){ return String(r.code) === code; }).length,
+      myAtt.length ? myAtt.map(function(r){ return String(r.date); }).sort().pop() : 'لم يحضر'];
   });
   var sh = sheet_('summary');
   var lastRow = sh.getLastRow();
   if (lastRow > 1) sh.getRange(2, 1, lastRow - 1, HEADERS.summary.length).clearContent();
   if (values.length) sh.getRange(2, 1, values.length, HEADERS.summary.length).setValues(values);
+  // سطر الإجماليات زي شيت الإدارة: إيرادات الشهر الحالي والإجمالي
+  var monthTotal = pays.filter(function(p){ return String(p.reviewedAt||p.createdAt).slice(0,7) === monthPrefix; })
+    .reduce(function(sum,p){ return sum + Number(p.amount||0); }, 0);
+  var grandTotal = pays.reduce(function(sum,p){ return sum + Number(p.amount||0); }, 0);
+  var totalsRow = values.length + 2;
+  sh.getRange(totalsRow, 1).setValue('💰 الإجماليات');
+  sh.getRange(totalsRow, 2).setValue('إيرادات الشهر الحالي: ' + monthTotal + ' جنيه');
+  sh.getRange(totalsRow, 4).setValue('الإيرادات الكلية: ' + grandTotal + ' جنيه');
+  sh.getRange(totalsRow, 1, 1, 5).setFontWeight('bold').setBackground('#fef08a');
 }
 
 /* تصفير بيانات الطلاب للبدء النظيف (الدروس تفضل زي ما هي) */
@@ -517,7 +553,7 @@ function resetStudents_() {
     var sh = sheet_(k), last = sh.getLastRow();
     if (last > 1) sh.getRange(2, 1, last - 1, sh.getLastColumn()).clearContent();
   });
-  refreshSummary_();
+  
   return { ok: true };
 }
 
