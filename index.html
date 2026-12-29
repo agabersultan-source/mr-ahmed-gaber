@@ -873,7 +873,7 @@
                 if (win) win.close();
                 if (r.error === 'class_not_started') alert('⏳ الحصة لسه ما بدأتش، استنى مستر أحمد يبدأها وحدّث الصفحة.');
                 else if (r.error === 'subscription_not_active') alert('🔒 اشتراكك منتهي، جدّد مصاريف المجموعة عشان تدخل الحصة.');
-                else alert('❌ ما قدرناش ندخّلك الحصة، جرّب تاني.');
+                else alert('❌ ما قدرناش ندخّلك الحصة، جرّب تاني.\nالسبب: ' + r.error);
             }
         } catch (e) { if (win) win.close(); alert('❌ تعذر الاتصال، تأكد من الإنترنت وجرّب تاني.'); }
         if (btn) btn.disabled = false;
