@@ -773,7 +773,9 @@
             if (accessBlocked) {
                 attHtml = `<span class="acc-line">🔒 دخول الحصة مقفول لحد ما تجدد مصاريف المجموعة.</span>`;
             } else if (attendanceInfo.classLive) {
-                attHtml = `<button class="acc-btn acc-btn-att" onclick="joinClass(this)">🎥 دخول الحصة الآن${attendanceInfo.alreadyRegistered ? ' (حضورك مسجل ✅)' : ''}</button>`;
+                attHtml = attendanceInfo.meetLink
+                ? `<a class="acc-btn acc-btn-att" style="display:block;text-align:center;text-decoration:none" href="${esc(attendanceInfo.meetLink)}" target="_blank" rel="noopener" onclick="markAttendance()">🎥 دخول الحصة الآن${attendanceInfo.alreadyRegistered ? ' (حضورك مسجل ✅)' : ''}</a>`
+                : `<button class="acc-btn acc-btn-att" onclick="joinClass(this)">🎥 دخول الحصة الآن${attendanceInfo.alreadyRegistered ? ' (حضورك مسجل ✅)' : ''}</button>`;
             } else {
                 attHtml = `<span class="acc-line">🎥 زرار دخول الحصة هيظهر هنا أول ما مستر أحمد يبدأ الحصة.</span>
                            <button class="acc-btn" onclick="refreshClassStatus(this)">🔄 تحديث</button>`;
@@ -859,6 +861,34 @@
             refreshClassStatus(null);
         }
     }, 60000);
+    // الحصة بتفتح فورًا من اللينك، والحضور بيتسجل في الخلفية ويعيد المحاولة لو فشل
+    let markingAttendance = false;
+    async function markAttendance() {
+        const info = attendanceInfo, code = currentCode;
+        if (!info || info.alreadyRegistered || markingAttendance) return;
+        markingAttendance = true;
+        localStorage.setItem('att_pending', code + '|' + info.sessionId);
+        for (let i = 0; i < 4; i++) {
+            try {
+                const res = await fetch(PLATFORM_API_URL, { method: 'POST', keepalive: true,
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'joinClass', code }) });
+                if ((await res.json()).ok) {
+                    localStorage.removeItem('att_pending');
+                    info.alreadyRegistered = true; renderAccountBox();
+                    showToast('✅ تم تسجيل حضورك');
+                    break;
+                }
+            } catch (e) {}
+            await new Promise(r => setTimeout(r, 4000 + Math.random() * 6000));
+        }
+        markingAttendance = false;
+    }
+    // لو الموبايل وقف التسجيل وهو في الميت، يكمله أول ما يرجع للمنصة
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && attendanceInfo && localStorage.getItem('att_pending') === currentCode + '|' + attendanceInfo.sessionId) markAttendance();
+    });
+
     async function joinClass(btn) {
         // ضغطة واحدة: الحضور يتسجل والحصة تفتح
         const win = window.open('', '_blank');
